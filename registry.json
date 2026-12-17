@@ -1270,6 +1270,84 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "Slide-over side inspector drawer on Base UI Dialog with right/left/top/bottom placement, size presets, sticky header/footer, and scrollable body.",
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@kumi/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context Menu",
+      "description": "Pointer-anchored context menu on Base UI ContextMenu with shortcuts, checkbox/radio items, danger actions, and nested submenus.",
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@kumi/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/context-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "banner",
+      "type": "registry:ui",
+      "title": "Banner",
+      "description": "Full-width contextual inline message bar with semantic tint variants, compact size, and accent-aware Banner.Action controls.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@kumi/utils",
+        "@kumi/button"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/banner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stat-card",
+      "type": "registry:ui",
+      "title": "Stat Card",
+      "description": "Compact KPI and metric card with tabular numerals, semantic trend deltas (including inverse metrics), and zero-dependency SVG sparklines.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@kumi/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/stat-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

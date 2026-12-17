@@ -35,12 +35,12 @@ export const GUIDES: GuideItem[] = [
   {
     path: "/components",
     title: "All Components",
-    description: "Browse and filter all 58 Kumi UI components and blocks.",
+    description: "Browse and filter all Kumi UI components and blocks.",
   },
   {
     path: "/llms.txt",
     title: "llms.txt",
-    description: "Machine-readable plain-text catalog of Kumi docs and all 60 registry items.",
+    description: "Machine-readable plain-text catalog of Kumi docs and all registry items.",
     external: true,
     href: LLMS_TXT_URL,
   },
@@ -124,17 +124,21 @@ const CATEGORY_BY_SLUG: Record<string, CategoryId> = {
   link: "navigation",
   "table-of-contents": "navigation",
 
-  // Overlays & Actions (5)
+  // Overlays & Actions (7)
   dialog: "overlays-actions",
   "layer-dialog": "overlays-actions",
+  sheet: "overlays-actions",
   popover: "overlays-actions",
   "dropdown-menu": "overlays-actions",
+  "context-menu": "overlays-actions",
   toolbar: "overlays-actions",
 
-  // Data & Feedback (13)
+  // Data & Feedback (15)
   alert: "data-feedback",
+  banner: "data-feedback",
   badge: "data-feedback",
   avatar: "data-feedback",
+  "stat-card": "data-feedback",
   table: "data-feedback",
   progress: "data-feedback",
   meter: "data-feedback",
@@ -159,9 +163,13 @@ const CATEGORY_BY_SLUG: Record<string, CategoryId> = {
 };
 
 const ALIASES_BY_SLUG: Record<string, string[]> = {
-  "layer-dialog": ["modal", "sheet", "popup", "confirmation"],
+  "layer-dialog": ["modal", "popup", "confirmation"],
+  sheet: ["drawer", "side panel", "inspector", "slide-over"],
   dialog: ["modal", "popup"],
-  "dropdown-menu": ["menu", "context", "actions"],
+  "dropdown-menu": ["menu", "actions"],
+  "context-menu": ["right-click", "menu", "popup-menu"],
+  banner: ["notice", "announcement", "callout", "alert bar"],
+  "stat-card": ["kpi", "metric", "sparkline", "stats", "counter"],
   "command-palette": ["cmdk", "spotlight", "search", "palette", "quick jump"],
   "sensitive-input": ["password", "secret", "api key", "token"],
   "inline-copy-text": ["copy", "clipboard"],

@@ -52,9 +52,9 @@ project so you own and can edit the source — there is no runtime Kumi package.
    - `@kumi/utils` provides `cn()` at `@/lib/utils` and is pulled in
      automatically as a registry dependency.
 
-## Catalog (60 items)
+## Catalog (64 items)
 
-Includes **2** foundation items, **54** UI components, and **4** composed
+Includes **2** foundation items, **58** UI components, and **4** composed
 blocks (`page-header`, `resource-list`, `delete-resource`, `artifacts`).
 
 | Category | Count | Items |
@@ -64,8 +64,8 @@ blocks (`page-header`, `resource-list`, `delete-resource`, `artifacts`).
 | **Selection & Search** | 5 | `select`, `combobox`, `autocomplete`, `command-palette`, `date-picker` |
 | **Layout & Surfaces** | 7 | `card`, `layer-card`, `grid`, `separator`, `scroll-area`, `collapsible`, `accordion` |
 | **Navigation** | 6 | `sidebar`, `tabs`, `breadcrumbs`, `pagination`, `link`, `table-of-contents` |
-| **Overlays & Actions** | 5 | `dialog`, `layer-dialog`, `popover`, `dropdown-menu`, `toolbar` |
-| **Data & Feedback** | 13 | `alert`, `badge`, `avatar`, `table`, `progress`, `meter`, `loader`, `skeleton`, `toast`, `tooltip`, `empty`, `text`, `kbd` |
+| **Overlays & Actions** | 7 | `dialog`, `layer-dialog`, `sheet`, `popover`, `dropdown-menu`, `context-menu`, `toolbar` |
+| **Data & Feedback** | 15 | `alert`, `banner`, `badge`, `avatar`, `stat-card`, `table`, `progress`, `meter`, `loader`, `skeleton`, `toast`, `tooltip`, `empty`, `text`, `kbd` |
 | **Utilities, Code & Blocks** | 9 | `clipboard-text`, `inline-copy-text`, `code-highlighted`, `chart`, `flow`, `page-header`, `resource-list`, `delete-resource`, `artifacts` |
 
 ## Agent Skills

@@ -193,21 +193,21 @@ only if a consumer app itself uses `dark:` utilities — Kumi components don't.
 - Base UI: <https://base-ui.com>
 - Phosphor Icons: <https://phosphoricons.com>
 
-## Catalog Overview (60 Registry Items)
+## Catalog Overview (64 Registry Items)
 
 `P` = Base UI primitive wrapper. `C` = composed component or block (declares
 `registryDependencies` on the `@kumi/*` items it composes).
 
 - **Tier 1 — Core (built):** `utils`, `theme`, `button`, `input`, `textarea`, `label`,
-  `field`, `badge`, `card`, `dialog`, `alert`, `separator`, `skeleton`.
+  `field`, `badge`, `card`, `dialog`, `alert`, `banner` (C), `separator`, `skeleton`.
 - **Tier 2 — Selection & Disclosure (built):** `checkbox` (P), `radio-group` (P),
   `switch` (P), `progress` (P), `tooltip` (P), `avatar` (P), `accordion` (P),
   `tabs` (P).
-- **Custom Foundations (built):** `layer-card` (C), `layer-dialog` (C), `empty` (C),
-  `sensitive-input` (C), `inline-copy-text` (C).
+- **Custom Foundations (built):** `layer-card` (C), `layer-dialog` (C), `sheet` (P),
+  `stat-card` (C), `empty` (C), `sensitive-input` (C), `inline-copy-text` (C).
 - **Tier 3 — Overlays, Navigation & Layout (built):** `popover` (P), `dropdown-menu`
-  (P), `select` (P), `slider` (P), `collapsible` (P), `scroll-area` (P), `toolbar` (P),
-  `meter` (P), `input-group` (C), `button-group` (C), `link` (C), `loader` (C),
+  (P), `context-menu` (P), `select` (P), `slider` (P), `collapsible` (P), `scroll-area` (P),
+  `toolbar` (P), `meter` (P), `input-group` (C), `button-group` (C), `link` (C), `loader` (C),
   `kbd` (C), `text` (C), `grid` (C), `breadcrumbs` (C), `pagination` (C),
   `clipboard-text` (C), `page-header` (block, C).
 - **Tier 4 — Complex Widgets & Blocks (built):** `combobox` (P), `autocomplete` (P),

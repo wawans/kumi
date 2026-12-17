@@ -9,7 +9,7 @@ description: >-
 
 # Kumi UI Skill
 
-Kumi is a copy-paste UI component registry (shadcn/ui-compatible) for compact dashboards and developer tools. It ships **60 registry items** (2 foundation items, 54 UI components, and 4 composed blocks) built on **Base UI**, **Tailwind CSS v4**, and **Phosphor icons**.
+Kumi is a copy-paste UI component registry (shadcn/ui-compatible) for compact dashboards and developer tools. It ships **64 registry items** (2 foundation items, 58 UI components, and 4 composed blocks) built on **Base UI**, **Tailwind CSS v4**, and **Phosphor icons**.
 
 ## 1. Quick Setup & CLI Workflow
 
@@ -49,6 +49,6 @@ Before writing custom UI primitives from scratch, inspect `components.json` and 
 
 Read the targeted reference file when you need deeper details:
 
-- [references/catalog.md](./references/catalog.md) — Complete list of all 60 `@kumi/*` registry items, categories, dependencies, and exported symbols.
+- [references/catalog.md](./references/catalog.md) — Complete list of all 64 `@kumi/*` registry items, categories, dependencies, and exported symbols.
 - [references/tokens.md](./references/tokens.md) — Surface hierarchy, OKLCH light/dark token table, status/chart tokens, radius, and typography scale.
 - [references/patterns.md](./references/patterns.md) — Composition guides for `Field`, `LayerDialog`, `DeleteResourceDialog`, `Tabs`, `Sidebar`, `Toast`, `CommandPalette`, `Chart`, and `CodeHighlighted`.

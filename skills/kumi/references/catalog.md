@@ -1,4 +1,4 @@
-# Kumi Component Catalog (60 Registry Items)
+# Kumi Component Catalog (64 Registry Items)
 
 Install any item with `pnpm dlx shadcn@latest add @kumi/<name>` (or `npx shadcn@latest add @kumi/<name>`).
 
@@ -60,23 +60,27 @@ Install any item with `pnpm dlx shadcn@latest add @kumi/<name>` (or `npx shadcn@
 | `@kumi/link` | `Link`, `linkVariants` | `inline` (default underlined prose) / `subtle` / `plain`, optional external icon |
 | `@kumi/table-of-contents` | `TableOfContents`, `useTableOfContentsActiveId` | Sticky outline with SSR-safe scrollspy hook and click-pinning |
 
-## Overlays & Actions (5)
+## Overlays & Actions (7)
 
 | Item | Primary Exports | Key Notes |
 |---|---|---|
 | `@kumi/dialog` | `Dialog`, `DialogTrigger`, `DialogContent`, `DialogHeader`, `DialogTitle`, `DialogDescription`, `DialogFooter`, `DialogClose` | Standard Base UI Dialog |
 | `@kumi/layer-dialog` | `LayerDialog` (`Root`, `Alert`, `Trigger`, `Content`, `Title`, `Description`, `Body`, `Actions`, `Action`) | Strict layered modal with `ScrollArea` body, sticky header, actions outside white card surface, `dismissDisabled`, `verticalAlign` |
+| `@kumi/sheet` | `Sheet`, `SheetTrigger`, `SheetClose`, `SheetContent`, `SheetHeader`, `SheetTitle`, `SheetDescription`, `SheetBody`, `SheetFooter` | Slide-over side inspector drawer (`right`/`left`/`top`/`bottom`, sizes `sm`–`full`) on Base UI Dialog |
 | `@kumi/popover` | `Popover`, `PopoverTrigger`, `PopoverContent`, `PopoverTitle`, `PopoverDescription`, `PopoverClose` | Base UI Popover with smart positioning |
 | `@kumi/dropdown-menu` | `DropdownMenu`, `DropdownMenuTrigger`, `DropdownMenuContent`, `DropdownMenuItem`, `DropdownMenuCheckboxItem`, `DropdownMenuRadioGroup`, `DropdownMenuRadioItem`, `DropdownMenuSub`, `DropdownMenuSubTrigger`, `DropdownMenuSubContent`, `DropdownMenuGroup`, `DropdownMenuLabel`, `DropdownMenuSeparator`, `DropdownMenuShortcut` | Full menu with checkbox, radio, submenus, and `variant="danger"` |
+| `@kumi/context-menu` | `ContextMenu`, `ContextMenuTrigger`, `ContextMenuContent`, `ContextMenuItem`, `ContextMenuCheckboxItem`, `ContextMenuRadioGroup`, `ContextMenuRadioItem`, `ContextMenuSub`, `ContextMenuSubTrigger`, `ContextMenuSubContent`, `ContextMenuGroup`, `ContextMenuLabel`, `ContextMenuSeparator`, `ContextMenuShortcut` | Pointer-anchored right-click menu on Base UI ContextMenu |
 | `@kumi/toolbar` | `Toolbar`, `ToolbarButton`, `ToolbarLink`, `ToolbarSeparator`, `ToolbarGroup` | Keyboard roving-focus action toolbar |
 
-## Data & Feedback (13)
+## Data & Feedback (15)
 
 | Item | Primary Exports | Key Notes |
 |---|---|---|
 | `@kumi/alert` | `Alert`, `alertVariants` | Semantic tint fills (`default`, `info`, `success`, `warning`, `destructive`), `title` & `icon` props; `role="alert"` on warning/destructive, `role="status"` otherwise |
+| `@kumi/banner` | `Banner`, `BannerAction`, `bannerVariants` | Full-width contextual message bar (`default`/`alert`/`error`/`success`/`secondary`, `base`/`sm`) with accent-aware `Banner.Action` |
 | `@kumi/badge` | `Badge`, `badgeVariants` | `default`, `secondary`, `neutral`, `outline`, `beta`, `info`, `success`, `warning`, `destructive`, `danger`, `error`; `appearance="filled" \| "dot"` |
 | `@kumi/avatar` | `Avatar`, `AvatarImage`, `AvatarFallback`, `AvatarGroup` | Image with initials fallback on Base UI Avatar |
+| `@kumi/stat-card` | `StatCard`, `StatCardHeader`, `StatCardLabel`, `StatCardValue`, `StatCardDelta`, `StatCardDescription`, `StatCardSparkline`, `StatCardFooter` | Compact KPI metric card with tabular numbers, inverse-aware trend deltas, and pure-SVG sparklines |
 | `@kumi/table` | `Table`, `TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead`, `TableCell`, `TableCaption` | Scrollable card container, `default` / `compact` density |
 | `@kumi/progress` | `Progress`, `ProgressLabel`, `ProgressValue` | Determinate & indeterminate progress bar |
 | `@kumi/meter` | `Meter` | Quota/capacity meter with `showValue` and `customValue` |
