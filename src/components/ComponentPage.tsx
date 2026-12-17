@@ -96,7 +96,7 @@ export function ComponentPage({ item }: { item: ComponentCatalogItem }) {
 
   return (
     <div className="grid grid-cols-1 gap-10 xl:grid-cols-[minmax(0,1fr)_13rem]">
-      <article className="grid min-w-0 gap-8">
+      <article className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-8">
         {/* 1. Header & Metadata */}
         <PageHeader>
           <PageHeaderRow>
@@ -156,7 +156,7 @@ export function ComponentPage({ item }: { item: ComponentCatalogItem }) {
         ) : (
           <>
             {/* 2. Hero Preview */}
-            <section id="preview" className="grid gap-3">
+            <section id="preview" className="grid min-w-0 gap-3">
               <h2 className="text-base font-semibold tracking-tight text-foreground">
                 Preview
               </h2>
@@ -175,7 +175,7 @@ export function ComponentPage({ item }: { item: ComponentCatalogItem }) {
             </section>
 
             {/* 3. Installation */}
-            <section id="installation" className="grid gap-3">
+            <section id="installation" className="grid min-w-0 gap-3">
               <h2 className="text-base font-semibold tracking-tight text-foreground">
                 Installation
               </h2>
@@ -183,7 +183,7 @@ export function ComponentPage({ item }: { item: ComponentCatalogItem }) {
             </section>
 
             {/* 4. Usage */}
-            <section id="usage" className="grid gap-3">
+            <section id="usage" className="grid min-w-0 gap-3">
               <h2 className="text-base font-semibold tracking-tight text-foreground">
                 Usage
               </h2>
@@ -197,7 +197,7 @@ export function ComponentPage({ item }: { item: ComponentCatalogItem }) {
 
             {/* 5. Examples & Variations */}
             {doc.examples.length > 0 && (
-              <section id="examples" className="grid gap-6">
+              <section id="examples" className="grid min-w-0 gap-6">
                 <h2 className="text-base font-semibold tracking-tight text-foreground">
                   Examples
                 </h2>
@@ -205,7 +205,7 @@ export function ComponentPage({ item }: { item: ComponentCatalogItem }) {
                   <div
                     key={example.id}
                     id={`example-${example.id}`}
-                    className="grid gap-2.5"
+                    className="grid min-w-0 gap-2.5"
                   >
                     <div className="grid gap-0.5">
                       <h3 className="text-sm font-semibold text-foreground">
@@ -230,7 +230,7 @@ export function ComponentPage({ item }: { item: ComponentCatalogItem }) {
             )}
 
             {/* 6. API Reference */}
-            <section id="api-reference" className="grid gap-4">
+            <section id="api-reference" className="grid min-w-0 gap-4">
               <div className="grid gap-1.5">
                 <h2 className="text-base font-semibold tracking-tight text-foreground">
                   API Reference
@@ -257,7 +257,7 @@ export function ComponentPage({ item }: { item: ComponentCatalogItem }) {
 
             {/* 7. Accessibility & Composition Notes */}
             {doc.notes.length > 0 && (
-              <section id="accessibility" className="grid gap-3">
+              <section id="accessibility" className="grid min-w-0 gap-3">
                 <h2 className="text-base font-semibold tracking-tight text-foreground">
                   Accessibility &amp; Composition
                 </h2>

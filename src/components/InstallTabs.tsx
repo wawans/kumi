@@ -6,6 +6,7 @@ import { CodeHighlighted } from "@/components/ui/code-highlighted";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { ComponentCatalogItem } from "@/components/types";
+import { getComponentBySlug, getItemPath } from "@/data/catalog";
 import { loadComponentSource } from "@/data/source-loader";
 import { RouteLink } from "@/router";
 
@@ -93,21 +94,32 @@ export function InstallTabs({ item }: { item: ComponentCatalogItem }) {
     .filter((dep) => dep !== "utils");
 
   return (
-    <Tabs value={mode} onValueChange={(v) => setMode(String(v))}>
+    <Tabs
+      value={mode}
+      onValueChange={(v) => setMode(String(v))}
+      className="min-w-0"
+    >
       <TabsList variant="underline" size="sm">
         <TabsTrigger value="cli">CLI</TabsTrigger>
         <TabsTrigger value="manual">Manual</TabsTrigger>
       </TabsList>
 
-      <TabsContent value="cli" className="grid gap-3 pt-1">
-        <Tabs value={pm} onValueChange={(v) => handlePmChange(String(v))}>
+      <TabsContent
+        value="cli"
+        className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3 pt-1"
+      >
+        <Tabs
+          value={pm}
+          onValueChange={(v) => handlePmChange(String(v))}
+          className="min-w-0"
+        >
           <TabsList variant="default" size="sm">
             <TabsTrigger value="pnpm">pnpm</TabsTrigger>
             <TabsTrigger value="npm">npm</TabsTrigger>
             <TabsTrigger value="yarn">yarn</TabsTrigger>
             <TabsTrigger value="bun">bun</TabsTrigger>
           </TabsList>
-          <TabsContent value={pm} className="mt-0">
+          <TabsContent value={pm} className="mt-0 min-w-0">
             <ClipboardText text={formatShadcnCmd(pm, `@kumi/${item.slug}`)} />
           </TabsContent>
         </Tabs>
@@ -125,9 +137,12 @@ export function InstallTabs({ item }: { item: ComponentCatalogItem }) {
         </p>
       </TabsContent>
 
-      <TabsContent value="manual" className="grid gap-4 pt-1">
+      <TabsContent
+        value="manual"
+        className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4 pt-1"
+      >
         {item.dependencies.length > 0 && (
-          <div className="grid gap-1.5">
+          <div className="grid min-w-0 gap-1.5">
             <p className="text-xs font-medium text-foreground">
               1. Install npm dependencies
             </p>
@@ -136,27 +151,33 @@ export function InstallTabs({ item }: { item: ComponentCatalogItem }) {
         )}
 
         {regDeps.length > 0 && (
-          <div className="grid gap-1.5">
+          <div className="grid min-w-0 gap-1.5">
             <p className="text-xs font-medium text-foreground">
               {item.dependencies.length > 0 ? "2." : "1."} Ensure required Kumi
               components are installed
             </p>
             <div className="flex flex-wrap gap-1.5">
-              {regDeps.map((dep) => (
-                <RouteLink key={dep} to={`/components/${dep}`}>
-                  <Badge
-                    variant="outline"
-                    className="cursor-pointer font-mono transition-colors hover:bg-accent"
-                  >
-                    @kumi/{dep}
-                  </Badge>
-                </RouteLink>
-              ))}
+              {regDeps.map((dep) => {
+                const depItem = getComponentBySlug(dep);
+                const depPath = depItem
+                  ? getItemPath(depItem)
+                  : `/components/${dep}`;
+                return (
+                  <RouteLink key={dep} to={depPath}>
+                    <Badge
+                      variant="outline"
+                      className="cursor-pointer font-mono transition-colors hover:bg-accent"
+                    >
+                      @kumi/{dep}
+                    </Badge>
+                  </RouteLink>
+                );
+              })}
             </div>
           </div>
         )}
 
-        <div className="grid gap-1.5">
+        <div className="grid min-w-0 gap-1.5">
           <p className="text-xs font-medium text-foreground">
             Copy into{" "}
             <code className="font-mono">

@@ -257,3 +257,41 @@ describe("[P1] ComponentsIndexPage tablet overflow prevention & getItemPath link
     expect(buttonLink).toBeDefined();
   });
 });
+
+describe("[v0.4.0 QA DEF-01 & DEF-03] Mobile block grid containment & embedded ConsoleShell container queries", () => {
+  it("constrains ComponentPage sections with min-w-0 to prevent mobile ClipboardText overflow", async () => {
+    window.history.replaceState(null, "", "/blocks/resource-inspector");
+
+    const { container } = render(
+      <TestProviders>
+        <App />
+      </TestProviders>,
+    );
+
+    await screen.findByRole("heading", { level: 1, name: /Resource Inspector/i });
+    const installSection = await waitFor(() => {
+      const el = container.querySelector("#installation");
+      expect(el).not.toBeNull();
+      return el!;
+    });
+
+    expect(installSection.className).toContain("min-w-0");
+    const article = container.querySelector("article");
+    expect(article?.className).toContain("grid-cols-[minmax(0,1fr)]");
+  });
+
+  it("uses @container queries and collapsed sidebar default in embedded ConsoleShell", async () => {
+    const { ConsoleShell } = await import("@/components/ui/console-shell");
+    const { container } = render(<ConsoleShell embedded />);
+
+    const inset = container.querySelector('[data-slot="sidebar-inset"]');
+    expect(inset?.className).toContain("@container");
+
+    const kpiSection = container.querySelector('section[aria-label="Key metrics"]');
+    expect(kpiSection?.className).toContain("@md:grid-cols-2");
+    expect(kpiSection?.className).toContain("@4xl:grid-cols-4");
+
+    const sidebar = container.querySelector('[data-slot="sidebar"]');
+    expect(sidebar).toHaveAttribute("data-state", "collapsed");
+  });
+});

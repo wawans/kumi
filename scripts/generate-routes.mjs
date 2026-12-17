@@ -75,8 +75,9 @@ function renderStub({ title, description, routePath }) {
   return html;
 }
 
-function renderRedirectStub({ title, targetUrl }) {
-  const safeTarget = escapeHtml(targetUrl);
+function renderRedirectStub({ title, redirectHref, canonicalUrl }) {
+  const safeHref = escapeHtml(redirectHref);
+  const safeCanonical = escapeHtml(canonicalUrl);
   const safeTitle = escapeHtml(title);
   return [
     "<!doctype html>",
@@ -86,11 +87,11 @@ function renderRedirectStub({ title, targetUrl }) {
     '    <meta name="viewport" content="width=device-width, initial-scale=1.0" />',
     `    <title>Redirecting — ${safeTitle}</title>`,
     '    <meta name="robots" content="noindex" />',
-    `    <meta http-equiv="refresh" content="0; url=${safeTarget}" />`,
-    `    <link rel="canonical" href="${safeTarget}" />`,
+    `    <meta http-equiv="refresh" content="0; url=${safeHref}" />`,
+    `    <link rel="canonical" href="${safeCanonical}" />`,
     "  </head>",
     "  <body>",
-    `    <p>Redirecting to <a href="${safeTarget}">${safeTarget}</a>…</p>`,
+    `    <p>Redirecting to <a href="${safeHref}">${safeHref}</a>…</p>`,
     "  </body>",
     "</html>",
     "",
@@ -565,10 +566,16 @@ for (const route of canonicalRoutes) {
 }
 
 // 2. Write lightweight legacy redirect stubs for blocks at /components/<slug>/index.html
+const basePath = (process.env.VITE_BASE_PATH ?? "/").replace(/\/?$/, "/");
 let redirectCount = 0;
 for (const redir of legacyBlockRedirects) {
-  const targetUrl = `${SITE_ORIGIN}${redir.toPath}`;
-  const html = renderRedirectStub({ title: redir.title, targetUrl });
+  const redirectHref = `${basePath}${redir.toPath.replace(/^\//, "")}`;
+  const canonicalUrl = `${SITE_ORIGIN}${redir.toPath}`;
+  const html = renderRedirectStub({
+    title: redir.title,
+    redirectHref,
+    canonicalUrl,
+  });
   const relDir = redir.fromPath.replace(/^\//, "");
   const outDir = path.join(distDir, relDir);
   fs.mkdirSync(outDir, { recursive: true });

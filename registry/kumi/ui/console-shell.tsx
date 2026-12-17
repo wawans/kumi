@@ -172,6 +172,8 @@ export interface ConsoleShellProps
    * disables global keyboard shortcuts unless `enableShortcuts` is set.
    */
   embedded?: boolean;
+  /** Initial desktop sidebar open state (defaults to `!embedded`). */
+  defaultSidebarOpen?: boolean;
   /** Enable global `⌘B` / `⌘K` shortcuts (defaults to `!embedded`). */
   enableShortcuts?: boolean;
 }
@@ -506,6 +508,7 @@ function ConsoleShell({
   onDeploy,
   renderView,
   embedded = false,
+  defaultSidebarOpen,
   enableShortcuts,
   className,
   ...props
@@ -522,6 +525,7 @@ function ConsoleShell({
   const isControlled = controlledActiveView !== undefined;
   const activeView = isControlled ? controlledActiveView : uncontrolledView;
   const shortcutsEnabled = enableShortcuts ?? !embedded;
+  const sidebarInitiallyOpen = defaultSidebarOpen ?? !embedded;
   const gradientId = React.useId().replace(/:/g, "");
 
   const setActiveView = React.useCallback(
@@ -626,12 +630,21 @@ function ConsoleShell({
   );
 
   const renderKpiRow = () => (
-    <section aria-label="Key metrics" className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+    <section
+      aria-label="Key metrics"
+      className="grid min-w-0 grid-cols-1 gap-3 @md:grid-cols-2 @4xl:grid-cols-4"
+    >
       {kpis.map((kpi) => (
-        <StatCard key={kpi.id} density="compact">
-          <StatCardHeader>
-            <StatCardLabel>{kpi.label}</StatCardLabel>
-            <StatCardDelta trend={kpi.trend} tone={kpi.tone}>
+        <StatCard key={kpi.id} density="compact" className="min-w-0">
+          <StatCardHeader className="flex-wrap gap-1.5">
+            <StatCardLabel className="min-w-0 truncate">
+              {kpi.label}
+            </StatCardLabel>
+            <StatCardDelta
+              trend={kpi.trend}
+              tone={kpi.tone}
+              className="shrink-0"
+            >
               {kpi.delta}
             </StatCardDelta>
           </StatCardHeader>
@@ -829,7 +842,7 @@ function ConsoleShell({
       {...props}
     >
       <SidebarProvider
-        defaultOpen
+        defaultOpen={sidebarInitiallyOpen}
         shortcut={shortcutsEnabled}
         className={embedded ? "min-h-[600px]" : "min-h-svh"}
       >
@@ -887,28 +900,35 @@ function ConsoleShell({
           <SidebarRail />
         </Sidebar>
 
-        <SidebarInset className="min-w-0">
+        <SidebarInset className="min-w-0 @container">
           <div
             data-slot="console-shell-topbar"
-            className="flex h-12 shrink-0 items-center justify-between gap-3 border-b border-border bg-card px-4"
+            className="flex h-12 shrink-0 items-center justify-between gap-2 border-b border-border bg-card px-3 @md:px-4"
           >
             <div className="flex min-w-0 items-center gap-2">
               <SidebarTrigger className="md:hidden" />
-              <span className="truncate text-xs font-medium text-muted-foreground">
+              <span className="hidden truncate text-xs font-medium text-muted-foreground @sm:inline">
                 {workspaceName}
               </span>
-              <span aria-hidden className="text-xs text-muted-foreground">
+              <span
+                aria-hidden
+                className="hidden text-xs text-muted-foreground @sm:inline"
+              >
                 /
               </span>
               <span className="truncate text-xs font-semibold text-foreground">
                 {currentNavItem.label}
               </span>
-              <Badge appearance="dot" variant="success" className="hidden sm:inline-flex">
+              <Badge
+                appearance="dot"
+                variant="success"
+                className="hidden shrink-0 @lg:inline-flex"
+              >
                 {environment}
               </Badge>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex shrink-0 items-center gap-2">
               <CommandPalette
                 open={paletteOpen}
                 onOpenChange={setPaletteOpen}
@@ -919,10 +939,11 @@ function ConsoleShell({
                     <Button
                       variant="secondary"
                       size="sm"
+                      aria-label="Quick jump"
                       className="gap-2 text-muted-foreground hover:text-foreground"
                     >
                       <MagnifyingGlassIcon aria-hidden className="size-3.5" />
-                      <span className="hidden sm:inline">Quick jump…</span>
+                      <span className="hidden @sm:inline">Quick jump…</span>
                       <Kbd>⌘K</Kbd>
                     </Button>
                   }
@@ -987,12 +1008,12 @@ function ConsoleShell({
 
           <div
             data-slot="console-shell-body"
-            className="flex min-w-0 flex-1 flex-col gap-5 p-4 sm:p-6"
+            className="flex min-w-0 flex-1 flex-col gap-5 p-4 @md:p-6"
           >
             <PageHeader>
-              <PageHeaderRow>
-                <PageHeaderHeading>
-                  <PageHeaderTitle>
+              <PageHeaderRow className="flex-wrap gap-3">
+                <PageHeaderHeading className="min-w-0">
+                  <PageHeaderTitle className="flex-wrap">
                     <span>{currentNavItem.label}</span>
                     <Badge variant="info" className="font-normal">
                       {environment}
@@ -1004,7 +1025,7 @@ function ConsoleShell({
                     </PageHeaderDescription>
                   )}
                 </PageHeaderHeading>
-                <PageHeaderActions>
+                <PageHeaderActions className="flex-wrap">
                   <Button
                     variant="secondary"
                     size="sm"
