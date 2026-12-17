@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import {
   CalendarBlankIcon,
@@ -6,8 +8,8 @@ import {
   XIcon,
 } from "@phosphor-icons/react";
 
-import { Button } from "./button";
-import { Popover, PopoverContent, PopoverTrigger } from "./popover";
+import { Button } from "@/components/ui/button";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 
 export interface DateRange {

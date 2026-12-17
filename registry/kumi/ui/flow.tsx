@@ -1,6 +1,11 @@
+"use client";
+
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
+
+const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? React.useLayoutEffect : React.useEffect;
 
 type FlowOrientation = "horizontal" | "vertical";
 type FlowAlign = "start" | "center";
@@ -182,7 +187,7 @@ function FlowRoot({
     setEdges(nextEdges);
   }, [orientation]);
 
-  React.useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     recompute();
     const canvas = canvasRef.current;
     if (!canvas || typeof ResizeObserver === "undefined") return;

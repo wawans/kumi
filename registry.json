@@ -26,7 +26,7 @@
       "description": "Kumi semantic tokens (@theme inline + :root/.dark). Dark mode via .dark class.",
       "cssVars": {
         "theme": {
-          "--font-sans": "ui-sans-system, system-ui, -apple-system, \"Segoe UI\", Roboto,",
+          "--font-sans": "ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
           "--radius-sm": "calc(var(--radius) - 4px)",
           "--radius-md": "calc(var(--radius) - 2px)",
           "--radius-lg": "var(--radius)",
@@ -180,7 +180,7 @@
         }
       },
       "css": {
-        "#root": {
+        "#root, #__next, .root": {
           "isolation": "isolate"
         },
         ".scrollbar-hide": {
@@ -549,17 +549,13 @@
       "title": "Layer Card",
       "description": "Layered card: elevated secondary header strip over a ringed base sheet.",
       "registryDependencies": [
-        "@kumi/utils",
-        "@kumi/card"
+        "@kumi/utils"
       ],
       "files": [
         {
           "path": "registry/kumi/ui/layer-card.tsx",
           "type": "registry:ui"
         }
-      ],
-      "dependencies": [
-        "class-variance-authority"
       ]
     },
     {

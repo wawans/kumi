@@ -1,10 +1,12 @@
+"use client";
+
 import * as React from "react";
 
-import { Alert } from "./alert";
-import { FieldLabel, FieldRoot } from "./field";
-import { InlineCopyText } from "./inline-copy-text";
-import { Input } from "./input";
-import { LayerDialog } from "./layer-dialog";
+import { Alert } from "@/components/ui/alert";
+import { FieldLabel, FieldRoot } from "@/components/ui/field";
+import { InlineCopyText } from "@/components/ui/inline-copy-text";
+import { Input } from "@/components/ui/input";
+import { LayerDialog } from "@/components/ui/layer-dialog";
 
 export interface DeleteResourceDialogProps {
   /** Exact name of the resource being deleted (used for typed confirmation). */
@@ -96,7 +98,7 @@ function DeleteResourceDialog({
       dismissDisabled={busy}
     >
       {trigger && <LayerDialog.Trigger render={trigger} />}
-      <LayerDialog.Content size={size}>
+      <LayerDialog.Content size={size} data-slot="delete-resource-dialog">
         <LayerDialog.Title>
           {title ?? `Delete ${resourceType}`}
         </LayerDialog.Title>

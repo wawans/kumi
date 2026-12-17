@@ -81,5 +81,5 @@
 
 ## Foundation Registry Items (2 items)
 
-- `@kumi/theme` (`registry:theme`): OKLCH semantic, surface, status, and chart CSS variables + Tailwind v4 `@theme inline` mappings + `#root { isolation: isolate; }`.
+- `@kumi/theme` (`registry:theme`): OKLCH semantic, surface, status, and chart CSS variables + Tailwind v4 `@theme inline` mappings + `#root, #__next, .root { isolation: isolate; }`.
 - `@kumi/utils` (`registry:lib`): `cn()` class merge helper (`clsx` + `tailwind-merge`).

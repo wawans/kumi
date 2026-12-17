@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import {
   CheckIcon,
@@ -6,7 +8,7 @@ import {
   EyeSlashIcon,
 } from "@phosphor-icons/react";
 
-import { Button } from "./button";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 export interface ClipboardTextProps
@@ -57,8 +59,13 @@ function ClipboardText({
 
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(payload);
+      if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(payload);
+      } else {
+        throw new Error("Clipboard API unavailable");
+      }
     } catch {
+      if (typeof document === "undefined") return;
       const ta = document.createElement("textarea");
       ta.value = payload;
       document.body.appendChild(ta);

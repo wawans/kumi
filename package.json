@@ -2,7 +2,7 @@
   "name": "kumi",
   "description": "Copy-paste UI component registry (shadcn/ui-compatible) for compact dashboards and developer tools, built on Base UI, Tailwind CSS v4, and Phosphor icons.",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
   "homepage": "https://wawans.github.io/kumi",
   "repository": {
@@ -15,6 +15,11 @@
     "build": "tsc -p tsconfig.app.json && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.registry.json",
+    "theme:sync": "node scripts/sync-theme.mjs",
+    "theme:check": "node scripts/sync-theme.mjs --check",
+    "verify:registry": "node scripts/verify-registry.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "registry:build": "pnpm dlx shadcn@latest build",
     "build:site": "pnpm registry:build && pnpm build && node scripts/generate-routes.mjs"
   },
@@ -31,12 +36,19 @@
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.17",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
     "@types/node": "^24.10.1",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^5.1.1",
+    "axe-core": "^4.14.1",
+    "jsdom": "^31.3.0",
     "tailwindcss": "^4.1.17",
     "typescript": "^5.9.3",
-    "vite": "^7.2.6"
+    "vite": "^7.2.6",
+    "vitest": "^5.1.2",
+    "vitest-axe": "^0.1.0"
   }
 }

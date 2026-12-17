@@ -5,7 +5,7 @@ import {
   DotsThreeIcon,
 } from "@phosphor-icons/react";
 
-import { Button, type ButtonProps } from "./button";
+import { Button, type ButtonProps } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 /**

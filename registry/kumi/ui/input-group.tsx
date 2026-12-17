@@ -1,6 +1,6 @@
 import * as React from "react";
 
-import { Input, type InputProps } from "./input";
+import { Input, type InputProps } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
 /**

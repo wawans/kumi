@@ -1,8 +1,10 @@
+"use client";
+
 import * as React from "react";
 import { Field as BaseField } from "@base-ui/react/field";
 import { InfoIcon } from "@phosphor-icons/react";
 
-import { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 
 /**

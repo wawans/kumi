@@ -1,8 +1,10 @@
+"use client";
+
 import * as React from "react";
 import { EyeIcon, EyeSlashIcon } from "@phosphor-icons/react";
 
-import { Button } from "./button";
-import { Input, type InputProps } from "./input";
+import { Button } from "@/components/ui/button";
+import { Input, type InputProps } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
 /**

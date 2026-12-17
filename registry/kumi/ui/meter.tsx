@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { Meter as BaseMeter } from "@base-ui/react/meter";
 import { cva, type VariantProps } from "class-variance-authority";

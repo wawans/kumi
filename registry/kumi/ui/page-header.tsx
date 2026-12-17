@@ -1,6 +1,6 @@
 import * as React from "react";
 
-import { Separator } from "./separator";
+import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 
 /**

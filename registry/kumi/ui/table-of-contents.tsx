@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
@@ -45,7 +47,12 @@ function useTableOfContentsActiveId({
   }, []);
 
   React.useEffect(() => {
-    if (typeof window === "undefined" || ids.length === 0) return;
+    if (
+      typeof window === "undefined" ||
+      typeof document === "undefined" ||
+      ids.length === 0
+    )
+      return;
 
     const readHash = (): boolean => {
       if (!trackHash) return false;

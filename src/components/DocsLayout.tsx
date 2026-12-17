@@ -58,6 +58,7 @@ import {
   getComponentsByCategory,
 } from "@/data/catalog";
 import { RouteLink, useRouter, withBasePath } from "@/router";
+import pkg from "../../package.json";
 
 function GuideIcon({ path }: { path: string }) {
   switch (path) {
@@ -95,16 +96,18 @@ function DocsSidebarNav({ onOpenSearch }: { onOpenSearch: () => void }) {
           }}
           className="flex items-center gap-2.5 rounded-md outline-none focus-visible:ring-[1.5px] focus-visible:ring-ring/50"
         >
-          <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-md bg-[#d97706] text-[10px] font-bold tracking-tight text-white">
-            KU
-          </span>
+          <img
+            src={withBasePath("/icon.svg")}
+            alt=""
+            className="size-7 shrink-0 rounded-md"
+          />
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-1.5">
               <span className="text-sm font-semibold tracking-tight text-foreground">
                 Kumi
               </span>
               <Badge variant="neutral" className="px-1.5 py-0 text-[10px]">
-                v0.1
+                v{pkg.version}
               </Badge>
             </div>
             <p className="truncate text-[11px] text-muted-foreground">

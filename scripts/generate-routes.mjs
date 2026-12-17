@@ -55,6 +55,18 @@ function renderStub({ title, description, routePath }) {
   return html;
 }
 
+const totalCount = registry.items.length;
+const uiComponentCount = registry.items.filter(
+  (item) => item.type === "registry:ui",
+).length;
+const blockCount = registry.items.filter(
+  (item) => item.type === "registry:block",
+).length;
+const uiItems = registry.items.filter(
+  (item) => item.type === "registry:ui" || item.type === "registry:block",
+);
+const foundationCount = totalCount - uiItems.length;
+
 const guideRoutes = [
   {
     routePath: "/",
@@ -88,14 +100,9 @@ const guideRoutes = [
     routePath: "/components",
     label: "Components",
     title: "Components — Kumi UI",
-    description:
-      "Browse all 58 Kumi UI components and composed blocks built on Base UI primitives and Tailwind CSS v4.",
+    description: `Browse all ${uiItems.length} Kumi UI components and composed blocks built on Base UI primitives and Tailwind CSS v4.`,
   },
 ];
-
-const uiItems = registry.items.filter(
-  (item) => item.type === "registry:ui" || item.type === "registry:block",
-);
 
 const componentRoutes = uiItems.map((item) => ({
   routePath: `/components/${item.name}`,
@@ -152,7 +159,7 @@ const llmsLines = [
   "# Kumi UI",
   "",
   "> Copy-paste UI component registry (shadcn/ui-compatible) for compact dashboards and developer tools.",
-  "> 60 registry items (theme, utils, 54 UI components, and 4 blocks) built on Base UI (@base-ui/react), Tailwind CSS v4, and Phosphor icons (@phosphor-icons/react). MIT licensed.",
+  `> ${totalCount} registry items (theme, utils, ${uiComponentCount} UI components, and ${blockCount} blocks) built on Base UI (@base-ui/react), Tailwind CSS v4, and Phosphor icons (@phosphor-icons/react). MIT licensed.`,
   "",
   "## Quick Install",
   "",
@@ -176,9 +183,9 @@ const llmsLines = [
     return `- [${item.title ?? item.name}](${SITE_ORIGIN}/components/${item.name})${typeLabel} (\`@kumi/${item.name}\`): ${item.description ?? ""}`;
   }),
   "",
-  "## Foundation Registry Items (2 items)",
+  `## Foundation Registry Items (${foundationCount} items)`,
   "",
-  "- `@kumi/theme` (`registry:theme`): OKLCH semantic, surface, status, and chart CSS variables + Tailwind v4 `@theme inline` mappings + `#root { isolation: isolate; }`.",
+  "- `@kumi/theme` (`registry:theme`): OKLCH semantic, surface, status, and chart CSS variables + Tailwind v4 `@theme inline` mappings + `#root, #__next, .root { isolation: isolate; }`.",
   "- `@kumi/utils` (`registry:lib`): `cn()` class merge helper (`clsx` + `tailwind-merge`).",
   "",
 ];

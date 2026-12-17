@@ -4,6 +4,7 @@
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
+      "@/components/ui/*": ["./registry/kumi/ui/*"],
       "@/lib/utils": ["./registry/kumi/lib/utils.ts"]
     }
   }

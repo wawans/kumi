@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { Autocomplete as BaseAutocomplete } from "@base-ui/react/autocomplete";
 import { CaretDownIcon, XIcon } from "@phosphor-icons/react";

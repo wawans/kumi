@@ -1,7 +1,9 @@
+"use client";
+
 import * as React from "react";
 import { CheckIcon, CopyIcon } from "@phosphor-icons/react";
 
-import { Button } from "./button";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 /**
@@ -32,8 +34,13 @@ function InlineCopyText({
 
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(text);
+      if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        throw new Error("Clipboard API unavailable");
+      }
     } catch {
+      if (typeof document === "undefined") return;
       const ta = document.createElement("textarea");
       ta.value = text;
       document.body.appendChild(ta);

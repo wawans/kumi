@@ -1,10 +1,12 @@
+"use client";
+
 import * as React from "react";
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
 import { SidebarSimpleIcon, XIcon } from "@phosphor-icons/react";
 import { cva, type VariantProps } from "class-variance-authority";
 
-import { Button } from "./button";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const SIDEBAR_WIDTH = "15rem";
@@ -73,7 +75,8 @@ function SidebarProvider({
   );
 
   React.useEffect(() => {
-    if (typeof window === "undefined") return;
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function")
+      return;
     const mq = window.matchMedia(`(max-width: ${mobileBreakpoint - 1}px)`);
     const update = () => setIsMobile(mq.matches);
     update();
@@ -90,7 +93,7 @@ function SidebarProvider({
   }, [isMobile, open, setOpen]);
 
   React.useEffect(() => {
-    if (!shortcut) return;
+    if (!shortcut || typeof window === "undefined") return;
     function onKeyDown(e: KeyboardEvent) {
       if (e.key.toLowerCase() === "b" && (e.metaKey || e.ctrlKey)) {
         e.preventDefault();

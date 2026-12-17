@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { CheckIcon, CopyIcon } from "@phosphor-icons/react";
 import { cva, type VariantProps } from "class-variance-authority";
@@ -6,7 +8,7 @@ import { createJavaScriptRegexEngine } from "shiki/engine/javascript";
 import { bundledLanguages, type BundledLanguage } from "shiki/langs";
 import { bundledThemes } from "shiki/themes";
 
-import { Button } from "./button";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 /* Singleton JS-engine highlighter (zero WASM) ------------------------------ */
@@ -345,8 +347,13 @@ function CodeHighlighted({
 
   const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText(trimmed);
+      if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(trimmed);
+      } else {
+        throw new Error("Clipboard API unavailable");
+      }
     } catch {
+      if (typeof document === "undefined") return;
       const ta = document.createElement("textarea");
       ta.value = trimmed;
       document.body.appendChild(ta);

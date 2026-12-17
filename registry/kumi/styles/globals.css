@@ -118,7 +118,7 @@
 }
 
 @theme inline {
-  --font-sans: ui-sans-system, system-ui, -apple-system, "Segoe UI", Roboto,
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
 
   --radius-sm: calc(var(--radius) - 4px);
@@ -198,7 +198,7 @@
 
   /* Portal layering: isolate the app root instead of escalating z-indexes.
      See DESIGN.md §5. */
-  #root {
+  #root, #__next, .root {
     isolation: isolate;
   }
 }

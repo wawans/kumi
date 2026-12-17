@@ -38,6 +38,13 @@ import {
 } from "@/data/catalog";
 import { RouteLink, usePageTitle, useRouter } from "@/router";
 
+const UI_COMPONENT_COUNT = COMPONENTS.filter(
+  (c) => c.type === "registry:ui",
+).length;
+const BLOCK_COUNT = COMPONENTS.filter(
+  (c) => c.type === "registry:block",
+).length;
+
 const FLAGSHIP_SLUGS = [
   "layer-dialog",
   "delete-resource",
@@ -100,9 +107,10 @@ export function OverviewPage() {
           </h1>
           <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
             Kumi is a copy-paste component registry (shadcn/ui-compatible)
-            shipping 60 items — theme tokens, utils, 54 UI components, and 4
-            composed blocks — built on Base UI primitives, Tailwind CSS v4, and
-            Phosphor icons.
+            shipping {TOTAL_REGISTRY_COUNT} items — theme tokens, utils,{" "}
+            {UI_COMPONENT_COUNT} UI components, and {BLOCK_COUNT} composed
+            blocks — built on Base UI primitives, Tailwind CSS v4, and Phosphor
+            icons.
           </p>
         </div>
 

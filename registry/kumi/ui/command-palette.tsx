@@ -1,9 +1,11 @@
+"use client";
+
 import * as React from "react";
 import { Autocomplete as BaseAutocomplete } from "@base-ui/react/autocomplete";
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import { MagnifyingGlassIcon, XIcon } from "@phosphor-icons/react";
 
-import { Kbd } from "./kbd";
+import { Kbd } from "@/components/ui/kbd";
 import { cn } from "@/lib/utils";
 
 interface CommandPaletteContextValue {
@@ -57,7 +59,7 @@ function CommandPalette({
   );
 
   React.useEffect(() => {
-    if (!shortcut) return;
+    if (!shortcut || typeof window === "undefined") return;
     function onKeyDown(e: KeyboardEvent) {
       if (e.key.toLowerCase() === "k" && (e.metaKey || e.ctrlKey)) {
         e.preventDefault();

@@ -50,6 +50,20 @@ export function Providers({ children }: { children: React.ReactNode }) {
 const DARK_MODE_CODE = `// Toggle dark mode anywhere by toggling the .dark class on <html>
 document.documentElement.classList.toggle("dark");`;
 
+const NEXTJS_LAYOUT_CODE = `export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="en">
+      <body>
+        <div className="root">{children}</div>
+      </body>
+    </html>
+  );
+}`;
+
 export function InstallationPage() {
   usePageTitle("Installation — Kumi UI");
 
@@ -118,7 +132,9 @@ export function InstallationPage() {
           first. It merges all OKLCH <code className="font-mono">:root</code>{" "}
           and <code className="font-mono">.dark</code> tokens, Tailwind v4{" "}
           <code className="font-mono">@theme inline</code> mappings, and{" "}
-          <code className="font-mono">#root {"{ isolation: isolate; }"}</code>{" "}
+          <code className="font-mono">
+            #root, #__next, .root {"{ isolation: isolate; }"}
+          </code>{" "}
           for clean Base UI portal layering into your global stylesheet.
         </p>
         <ClipboardText text="pnpm dlx shadcn@latest add @kumi/theme" />
@@ -185,6 +201,37 @@ export function InstallationPage() {
         <CodeHighlighted
           code={DARK_MODE_CODE}
           lang="typescript"
+          showCopyButton
+          className="text-xs"
+        />
+      </section>
+
+      {/* Step 6 */}
+      <section id="nextjs-app-router" className="grid gap-3">
+        <h2 className="text-base font-semibold tracking-tight text-foreground">
+          6. Next.js App Router
+        </h2>
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          Interactive <code className="font-mono text-foreground">@kumi/*</code>{" "}
+          components ship with a{" "}
+          <code className="font-mono text-foreground">&quot;use client&quot;</code>{" "}
+          directive (handled automatically by{" "}
+          <code className="font-mono text-foreground">shadcn add</code>).
+          Because App Router layouts do not render a{" "}
+          <code className="font-mono">#root</code> or{" "}
+          <code className="font-mono">#__next</code> container, wrap your root
+          layout in a{" "}
+          <code className="font-mono text-foreground">
+            className=&quot;root&quot;
+          </code>{" "}
+          element so <code className="font-mono">@kumi/theme</code>&apos;s portal
+          isolation rule keeps Base UI dialogs, popovers, and menus stacked
+          cleanly above page content:
+        </p>
+        <CodeHighlighted
+          title="app/layout.tsx"
+          code={NEXTJS_LAYOUT_CODE}
+          lang="tsx"
           showCopyButton
           className="text-xs"
         />

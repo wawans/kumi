@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import {
   ArrowLeftIcon,
@@ -15,8 +17,8 @@ import {
   TrashIcon,
 } from "@phosphor-icons/react";
 
-import { Avatar, AvatarFallback } from "./avatar";
-import { Badge } from "./badge";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
 import {
   BreadcrumbItem,
   BreadcrumbLink,
@@ -24,26 +26,26 @@ import {
   BreadcrumbPage,
   Breadcrumbs,
   BreadcrumbSeparator,
-} from "./breadcrumbs";
-import { Button } from "./button";
-import { ClipboardText } from "./clipboard-text";
-import { CodeHighlighted, ShikiProvider } from "./code-highlighted";
-import { DeleteResourceDialog } from "./delete-resource";
-import { Empty } from "./empty";
-import { InlineCopyText } from "./inline-copy-text";
-import { InputGroup, InputGroupAddon, InputGroupInput } from "./input-group";
-import { Kbd } from "./kbd";
-import { LayerCard } from "./layer-card";
-import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from "./popover";
-import { ScrollArea } from "./scroll-area";
+} from "@/components/ui/breadcrumbs";
+import { Button } from "@/components/ui/button";
+import { ClipboardText } from "@/components/ui/clipboard-text";
+import { CodeHighlighted, ShikiProvider } from "@/components/ui/code-highlighted";
+import { DeleteResourceDialog } from "@/components/ui/delete-resource";
+import { Empty } from "@/components/ui/empty";
+import { InlineCopyText } from "@/components/ui/inline-copy-text";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
+import { Kbd } from "@/components/ui/kbd";
+import { LayerCard } from "@/components/ui/layer-card";
+import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from "@/components/ui/popover";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "./select";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "./tabs";
+} from "@/components/ui/select";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
 
 /* Types -------------------------------------------------------------------- */
@@ -470,12 +472,14 @@ function Artifacts({
 
   // Press `/` inside the repo browser to focus the fuzzy file finder.
   const handleContainerKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const activeTag =
+      typeof document !== "undefined" ? document.activeElement?.tagName : undefined;
     if (
       e.key === "/" &&
       activeRepo &&
       (location?.tab ?? "code") === "code" &&
-      document.activeElement?.tagName !== "INPUT" &&
-      document.activeElement?.tagName !== "TEXTAREA"
+      activeTag !== "INPUT" &&
+      activeTag !== "TEXTAREA"
     ) {
       e.preventDefault();
       fileSearchRef.current?.focus();
