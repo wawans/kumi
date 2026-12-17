@@ -1,7 +1,7 @@
 # Kumi UI
 
 > Copy-paste UI component registry (shadcn/ui-compatible) for compact dashboards and developer tools.
-> 64 registry items (theme, utils, 58 UI components, and 4 blocks) built on Base UI (@base-ui/react), Tailwind CSS v4, and Phosphor icons (@phosphor-icons/react). MIT licensed.
+> 67 registry items (theme, utils, 60 UI components, and 5 blocks) built on Base UI (@base-ui/react), Tailwind CSS v4, and Phosphor icons (@phosphor-icons/react). MIT licensed.
 
 ## Quick Install
 
@@ -16,9 +16,9 @@
 - [Installation](https://wawans.github.io/kumi/docs/installation): Register the @kumi namespace in components.json, install @kumi/theme, and add copy-paste components with the shadcn CLI.
 - [Design Tokens](https://wawans.github.io/kumi/docs/tokens): Explore Kumi's OKLCH semantic surface hierarchy, hairline borders, status tokens, chart palette, and dark mode variables.
 - [Agent Skills](https://wawans.github.io/kumi/docs/skills): Install the Kumi Agent Skill via `npx skills add wawans/kumi` to provide coding agents with Kumi's component catalog, OKLCH tokens, and Base UI composition rules.
-- [Components](https://wawans.github.io/kumi/components): Browse all 62 Kumi UI components and composed blocks built on Base UI primitives and Tailwind CSS v4.
+- [Components](https://wawans.github.io/kumi/components): Browse all 65 Kumi UI components and composed blocks built on Base UI primitives and Tailwind CSS v4.
 
-## Components & Blocks (62 items)
+## Components & Blocks (65 items)
 
 - [Button](https://wawans.github.io/kumi/components/button) (`@kumi/button`): Secondary-default button on Base UI Button with Phosphor loading spinner.
 - [Input](https://wawans.github.io/kumi/components/input) (`@kumi/input`): Text input on Base UI Input; composes with Field.
@@ -82,6 +82,9 @@
 - [Context Menu](https://wawans.github.io/kumi/components/context-menu) (`@kumi/context-menu`): Pointer-anchored context menu on Base UI ContextMenu with shortcuts, checkbox/radio items, danger actions, and nested submenus.
 - [Banner](https://wawans.github.io/kumi/components/banner) (`@kumi/banner`): Full-width contextual inline message bar with semantic tint variants, compact size, and accent-aware Banner.Action controls.
 - [Stat Card](https://wawans.github.io/kumi/components/stat-card) (`@kumi/stat-card`): Compact KPI and metric card with tabular numerals, semantic trend deltas (including inverse metrics), and zero-dependency SVG sparklines.
+- [Data Table](https://wawans.github.io/kumi/components/data-table) [block] (`@kumi/data-table`): TanStack Table v9 dashboard data table block with search, sorting, multi-select faceted filters, column visibility, row selection + bulk actions, and pagination.
+- [Diff Viewer](https://wawans.github.io/kumi/components/diff-viewer) (`@kumi/diff-viewer`): Standalone unified and side-by-side split code diff viewer with collapsible file cards, status badges, line numbers, and hunk headers.
+- [File Tree](https://wawans.github.io/kumi/components/file-tree) (`@kumi/file-tree`): Accessible WAI-ARIA hierarchical file and directory explorer with search filtering, controlled expansion, and roving-tabindex keyboard navigation.
 
 ## Foundation Registry Items (2 items)
 

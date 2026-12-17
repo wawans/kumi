@@ -1254,7 +1254,9 @@
         "@kumi/clipboard-text",
         "@kumi/code-highlighted",
         "@kumi/delete-resource",
+        "@kumi/diff-viewer",
         "@kumi/empty",
+        "@kumi/file-tree",
         "@kumi/inline-copy-text",
         "@kumi/input-group",
         "@kumi/kbd",
@@ -1345,6 +1347,73 @@
       "files": [
         {
           "path": "registry/kumi/ui/stat-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:block",
+      "title": "Data Table",
+      "description": "TanStack Table v9 dashboard data table block with search, sorting, multi-select faceted filters, column visibility, row selection + bulk actions, and pagination.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "@tanstack/react-table"
+      ],
+      "registryDependencies": [
+        "@kumi/utils",
+        "@kumi/badge",
+        "@kumi/button",
+        "@kumi/checkbox",
+        "@kumi/dropdown-menu",
+        "@kumi/empty",
+        "@kumi/input-group",
+        "@kumi/table"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/data-table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "diff-viewer",
+      "type": "registry:ui",
+      "title": "Diff Viewer",
+      "description": "Standalone unified and side-by-side split code diff viewer with collapsible file cards, status badges, line numbers, and hunk headers.",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@kumi/utils",
+        "@kumi/badge",
+        "@kumi/button",
+        "@kumi/empty",
+        "@kumi/layer-card"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/diff-viewer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "file-tree",
+      "type": "registry:ui",
+      "title": "File Tree",
+      "description": "Accessible WAI-ARIA hierarchical file and directory explorer with search filtering, controlled expansion, and roving-tabindex keyboard navigation.",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@kumi/utils",
+        "@kumi/badge"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/file-tree.tsx",
           "type": "registry:ui"
         }
       ]

@@ -1,4 +1,4 @@
-# Kumi Component Catalog (64 Registry Items)
+# Kumi Component Catalog (67 Registry Items)
 
 Install any item with `pnpm dlx shadcn@latest add @kumi/<name>` (or `npx shadcn@latest add @kumi/<name>`).
 
@@ -72,7 +72,7 @@ Install any item with `pnpm dlx shadcn@latest add @kumi/<name>` (or `npx shadcn@
 | `@kumi/context-menu` | `ContextMenu`, `ContextMenuTrigger`, `ContextMenuContent`, `ContextMenuItem`, `ContextMenuCheckboxItem`, `ContextMenuRadioGroup`, `ContextMenuRadioItem`, `ContextMenuSub`, `ContextMenuSubTrigger`, `ContextMenuSubContent`, `ContextMenuGroup`, `ContextMenuLabel`, `ContextMenuSeparator`, `ContextMenuShortcut` | Pointer-anchored right-click menu on Base UI ContextMenu |
 | `@kumi/toolbar` | `Toolbar`, `ToolbarButton`, `ToolbarLink`, `ToolbarSeparator`, `ToolbarGroup` | Keyboard roving-focus action toolbar |
 
-## Data & Feedback (15)
+## Data & Feedback (16)
 
 | Item | Primary Exports | Key Notes |
 |---|---|---|
@@ -82,6 +82,7 @@ Install any item with `pnpm dlx shadcn@latest add @kumi/<name>` (or `npx shadcn@
 | `@kumi/avatar` | `Avatar`, `AvatarImage`, `AvatarFallback`, `AvatarGroup` | Image with initials fallback on Base UI Avatar |
 | `@kumi/stat-card` | `StatCard`, `StatCardHeader`, `StatCardLabel`, `StatCardValue`, `StatCardDelta`, `StatCardDescription`, `StatCardSparkline`, `StatCardFooter` | Compact KPI metric card with tabular numbers, inverse-aware trend deltas, and pure-SVG sparklines |
 | `@kumi/table` | `Table`, `TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead`, `TableCell`, `TableCaption` | Scrollable card container, `default` / `compact` density |
+| `@kumi/data-table` | `DataTable`, `DataTableColumnHeader`, `dataTableFeatures` | TanStack Table v9 dashboard block with search, sorting, multi-select faceted filter, column visibility, row selection + bulk actions, and pagination |
 | `@kumi/progress` | `Progress`, `ProgressLabel`, `ProgressValue` | Determinate & indeterminate progress bar |
 | `@kumi/meter` | `Meter` | Quota/capacity meter with `showValue` and `customValue` |
 | `@kumi/loader` | `Loader` | `xs` / `sm` / `base` / `lg` or numeric pixel size |
@@ -92,16 +93,18 @@ Install any item with `pnpm dlx shadcn@latest add @kumi/<name>` (or `npx shadcn@
 | `@kumi/text` | `Text`, `Heading`, `Code` | Dense typography scale (`heading1`–`heading3`, `body`, `secondary`, `mono`, `caption`) |
 | `@kumi/kbd` | `Kbd`, `KbdGroup` | Keyboard shortcut keycap |
 
-## Utilities, Code & Blocks (9)
+## Utilities, Code & Blocks (11)
 
 | Item | Type | Primary Exports | Key Notes |
 |---|---|---|---|
 | `@kumi/clipboard-text` | `registry:ui` | `ClipboardText` | Block monospace copy surface with optional `title` and `masked` reveal toggle |
 | `@kumi/inline-copy-text` | `registry:ui` | `InlineCopyText` | Inline copyable `<code>` pill (`text` prop) |
 | `@kumi/code-highlighted` | `registry:ui` | `ShikiProvider`, `CodeHighlighted`, `useShikiHighlighter` | WASM-free `shiki/core` JS regex engine; `github-light` / `vesper` dual themes |
+| `@kumi/diff-viewer` | `registry:ui` | `DiffViewer` | Standalone unified & side-by-side split code diff viewer with collapsible files, status badges, and hunk headers |
+| `@kumi/file-tree` | `registry:ui` | `FileTree`, `buildFileTree` | Accessible WAI-ARIA file/folder tree explorer with search filter and keyboard navigation |
 | `@kumi/chart` | `registry:ui` | `ChartContainer`, `ChartTooltip`, `ChartTooltipContent`, `ChartLegend`, `ChartLegendContent`, `ChartStyle` | Recharts v3 wrapper wired to `--chart-1..5` |
 | `@kumi/flow` | `registry:ui` | `Flow`, `FlowList`, `FlowNode`, `FlowParallel`, `FlowAnchor` | Automatic SVG cubic-Bézier workflow diagrams with drag-to-pan |
 | `@kumi/page-header` | `registry:block` | `PageHeader`, `PageHeaderRow`, `PageHeaderHeading`, `PageHeaderTitle`, `PageHeaderDescription`, `PageHeaderActions` | Page title, description, actions, and bottom divider |
 | `@kumi/resource-list` | `registry:block` | `ResourceList`, `ResourceListHeader`, `ResourceListItem`, `ResourceListIcon`, `ResourceListContent`, `ResourceListTitle`, `ResourceListDescription`, `ResourceListMeta`, `ResourceListActions`, `ResourceListEmpty` | Structured resource directory rows |
 | `@kumi/delete-resource` | `registry:block` | `DeleteResourceDialog`, `DeleteResource` | Typed-confirmation destructive modal using `LayerDialog.Alert`, `InlineCopyText`, `errorMessage`, `isDeleting`, `caseSensitive` |
-| `@kumi/artifacts` | `registry:block` | `ArtifactsBrowser` | Composed Git/repository browser with file tree, `/` fuzzy finder, Shiki preview, commits, unified/split diff, and Compare tab |
+| `@kumi/artifacts` | `registry:block` | `Artifacts`, `ArtifactsDiff` | Composed Git/repository browser composing `@kumi/file-tree`, `@kumi/diff-viewer`, and `@kumi/code-highlighted` |

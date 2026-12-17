@@ -193,7 +193,7 @@ only if a consumer app itself uses `dark:` utilities — Kumi components don't.
 - Base UI: <https://base-ui.com>
 - Phosphor Icons: <https://phosphoricons.com>
 
-## Catalog Overview (64 Registry Items)
+## Catalog Overview (67 Registry Items)
 
 `P` = Base UI primitive wrapper. `C` = composed component or block (declares
 `registryDependencies` on the `@kumi/*` items it composes).
@@ -212,7 +212,9 @@ only if a consumer app itself uses `dark:` utilities — Kumi components don't.
   `clipboard-text` (C), `page-header` (block, C).
 - **Tier 4 — Complex Widgets & Blocks (built):** `combobox` (P), `autocomplete` (P),
   `toast` (P), `command-palette` (P), `date-picker` (P), `tag-input` (C), `table` (C),
-  `sidebar` (C), `resource-list` (block, C), `delete-resource` (block, C).
+  `data-table` (TanStack Table v9 block, C), `sidebar` (C), `resource-list` (block, C),
+  `delete-resource` (block, C).
 - **Tier 5 — Specialized Surfaces (built):** `table-of-contents` (C), `flow` (C),
   `chart` (Recharts, C), `code-highlighted` (WASM-free `shiki/core` JS engine, C),
-  `artifacts` (Git/repo browser block, C).
+  `diff-viewer` (C), `file-tree` (C), `artifacts` (Git/repo browser block composing
+  `diff-viewer` + `file-tree`, C).

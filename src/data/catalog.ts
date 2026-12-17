@@ -133,13 +133,14 @@ const CATEGORY_BY_SLUG: Record<string, CategoryId> = {
   "context-menu": "overlays-actions",
   toolbar: "overlays-actions",
 
-  // Data & Feedback (15)
+  // Data & Feedback (16)
   alert: "data-feedback",
   banner: "data-feedback",
   badge: "data-feedback",
   avatar: "data-feedback",
   "stat-card": "data-feedback",
   table: "data-feedback",
+  "data-table": "data-feedback",
   progress: "data-feedback",
   meter: "data-feedback",
   loader: "data-feedback",
@@ -150,10 +151,12 @@ const CATEGORY_BY_SLUG: Record<string, CategoryId> = {
   text: "data-feedback",
   kbd: "data-feedback",
 
-  // Utilities, Code & Blocks (9)
+  // Utilities, Code & Blocks (11)
   "clipboard-text": "utilities-blocks",
   "inline-copy-text": "utilities-blocks",
   "code-highlighted": "utilities-blocks",
+  "diff-viewer": "utilities-blocks",
+  "file-tree": "utilities-blocks",
   chart: "utilities-blocks",
   flow: "utilities-blocks",
   "page-header": "utilities-blocks",
@@ -170,6 +173,9 @@ const ALIASES_BY_SLUG: Record<string, string[]> = {
   "context-menu": ["right-click", "menu", "popup-menu"],
   banner: ["notice", "announcement", "callout", "alert bar"],
   "stat-card": ["kpi", "metric", "sparkline", "stats", "counter"],
+  "data-table": ["tanstack", "grid", "sort", "filter", "bulk actions", "table"],
+  "diff-viewer": ["git diff", "patch", "unified", "split", "code review"],
+  "file-tree": ["directory", "explorer", "folder", "tree", "files"],
   "command-palette": ["cmdk", "spotlight", "search", "palette", "quick jump"],
   "sensitive-input": ["password", "secret", "api key", "token"],
   "inline-copy-text": ["copy", "clipboard"],

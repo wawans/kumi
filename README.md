@@ -52,10 +52,10 @@ project so you own and can edit the source — there is no runtime Kumi package.
    - `@kumi/utils` provides `cn()` at `@/lib/utils` and is pulled in
      automatically as a registry dependency.
 
-## Catalog (64 items)
+## Catalog (67 items)
 
-Includes **2** foundation items, **58** UI components, and **4** composed
-blocks (`page-header`, `resource-list`, `delete-resource`, `artifacts`).
+Includes **2** foundation items, **60** UI components, and **5** composed
+blocks (`page-header`, `resource-list`, `delete-resource`, `data-table`, `artifacts`).
 
 | Category | Count | Items |
 | --- | ---: | --- |
@@ -65,8 +65,8 @@ blocks (`page-header`, `resource-list`, `delete-resource`, `artifacts`).
 | **Layout & Surfaces** | 7 | `card`, `layer-card`, `grid`, `separator`, `scroll-area`, `collapsible`, `accordion` |
 | **Navigation** | 6 | `sidebar`, `tabs`, `breadcrumbs`, `pagination`, `link`, `table-of-contents` |
 | **Overlays & Actions** | 7 | `dialog`, `layer-dialog`, `sheet`, `popover`, `dropdown-menu`, `context-menu`, `toolbar` |
-| **Data & Feedback** | 15 | `alert`, `banner`, `badge`, `avatar`, `stat-card`, `table`, `progress`, `meter`, `loader`, `skeleton`, `toast`, `tooltip`, `empty`, `text`, `kbd` |
-| **Utilities, Code & Blocks** | 9 | `clipboard-text`, `inline-copy-text`, `code-highlighted`, `chart`, `flow`, `page-header`, `resource-list`, `delete-resource`, `artifacts` |
+| **Data & Feedback** | 16 | `alert`, `banner`, `badge`, `avatar`, `stat-card`, `table`, `data-table`, `progress`, `meter`, `loader`, `skeleton`, `toast`, `tooltip`, `empty`, `text`, `kbd` |
+| **Utilities, Code & Blocks** | 11 | `clipboard-text`, `inline-copy-text`, `code-highlighted`, `diff-viewer`, `file-tree`, `chart`, `flow`, `page-header`, `resource-list`, `delete-resource`, `artifacts` |
 
 ## Agent Skills
 
@@ -86,10 +86,13 @@ Skill files live in [`skills/kumi/`](skills/kumi/SKILL.md).
 
 ```bash
 pnpm install
-pnpm dev            # run the docs & component showcase locally
-pnpm typecheck      # typecheck the docs app and registry sources
-pnpm registry:build # build public/r/*.json from registry.json
-pnpm build:site     # build registry + docs + static route stubs + sitemap.xml + llms.txt
+pnpm dev             # run the docs & component showcase locally
+pnpm typecheck       # typecheck the docs app and registry sources
+pnpm verify:registry # validate DESIGN.md rules, imports, theme parity, and catalog sync
+pnpm test            # run Vitest SSR, interaction, and axe accessibility suites
+pnpm registry:build  # build public/r/*.json from registry.json
+pnpm build:site      # build registry + docs + static route stubs + sitemap.xml + llms.txt
+pnpm test:e2e        # run Vite + Next.js App Router consumer CLI install smoke tests
 ```
 
 To test installing components from a local registry build, serve `public/`

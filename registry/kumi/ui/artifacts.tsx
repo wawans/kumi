@@ -6,10 +6,6 @@ import {
   ArrowsLeftRightIcon,
   CodeIcon,
   DownloadSimpleIcon,
-  FileCodeIcon,
-  FileTextIcon,
-  FolderIcon,
-  FolderOpenIcon,
   GitBranchIcon,
   GitCommitIcon,
   GitForkIcon,
@@ -31,7 +27,9 @@ import { Button } from "@/components/ui/button";
 import { ClipboardText } from "@/components/ui/clipboard-text";
 import { CodeHighlighted, ShikiProvider } from "@/components/ui/code-highlighted";
 import { DeleteResourceDialog } from "@/components/ui/delete-resource";
+import { DiffViewer } from "@/components/ui/diff-viewer";
 import { Empty } from "@/components/ui/empty";
+import { FileTree } from "@/components/ui/file-tree";
 import { InlineCopyText } from "@/components/ui/inline-copy-text";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import { Kbd } from "@/components/ui/kbd";
@@ -141,47 +139,6 @@ function inferLang(path: string, explicit?: string): string {
   return map[ext] ?? "typescript";
 }
 
-interface TreeNode {
-  name: string;
-  path: string;
-  type: "dir" | "file";
-  children?: TreeNode[];
-}
-
-function buildFileTree(files: ArtifactFile[]): TreeNode[] {
-  const root: TreeNode[] = [];
-  for (const file of files) {
-    const parts = file.path.split("/");
-    let current = root;
-    parts.forEach((part, idx) => {
-      const fullPath = parts.slice(0, idx + 1).join("/");
-      const isFile = idx === parts.length - 1;
-      let node = current.find((n) => n.name === part);
-      if (!node) {
-        node = {
-          name: part,
-          path: fullPath,
-          type: isFile ? "file" : "dir",
-          children: isFile ? undefined : [],
-        };
-        current.push(node);
-      }
-      if (node.children) current = node.children;
-    });
-  }
-  const sortNodes = (nodes: TreeNode[]): TreeNode[] =>
-    nodes
-      .sort((a, b) =>
-        a.type === b.type
-          ? a.name.localeCompare(b.name)
-          : a.type === "dir"
-            ? -1
-            : 1,
-      )
-      .map((n) => (n.children ? { ...n, children: sortNodes(n.children) } : n));
-  return sortNodes(root);
-}
-
 /* Diff Viewer -------------------------------------------------------------- */
 
 function ArtifactsDiff({
@@ -193,225 +150,16 @@ function ArtifactsDiff({
   mode: "unified" | "split";
   onModeChange: (mode: "unified" | "split") => void;
 }) {
-  if (diffs.length === 0) {
-    return (
-      <Empty
-        icon={<ArrowsLeftRightIcon aria-hidden />}
-        title="No file differences"
-        description="The selected refs have identical file contents."
-      />
-    );
-  }
-
   return (
-    <div data-slot="artifacts-diff" className="grid gap-3">
-      <div className="flex items-center justify-between gap-2">
-        <span className="text-xs text-muted-foreground">
-          Showing {diffs.length} changed{" "}
-          {diffs.length === 1 ? "file" : "files"}
-        </span>
-        <div className="inline-flex rounded-md bg-accent p-0.5 ring-1 ring-border">
-          <Button
-            type="button"
-            size="xs"
-            aria-pressed={mode === "unified"}
-            variant={mode === "unified" ? "secondary" : "ghost"}
-            onClick={() => onModeChange("unified")}
-          >
-            Unified
-          </Button>
-          <Button
-            type="button"
-            size="xs"
-            aria-pressed={mode === "split"}
-            variant={mode === "split" ? "secondary" : "ghost"}
-            onClick={() => onModeChange("split")}
-          >
-            Split
-          </Button>
-        </div>
-      </div>
-
-      {diffs.map((file) => (
-        <LayerCard key={file.path}>
-          <LayerCard.Secondary className="justify-between text-xs">
-            <span className="flex items-center gap-2 font-mono text-foreground">
-              <FileCodeIcon className="size-3.5 text-muted-foreground" aria-hidden />
-              {file.path}
-              <Badge
-                variant={
-                  file.status === "added"
-                    ? "success"
-                    : file.status === "deleted"
-                      ? "danger"
-                      : "info"
-                }
-              >
-                {file.status}
-              </Badge>
-            </span>
-            <span className="flex items-center gap-2 font-mono tabular-nums">
-              <span className="text-success-tint-foreground">
-                +{file.additions}
-              </span>
-              <span className="text-destructive-tint-foreground">
-                -{file.deletions}
-              </span>
-            </span>
-          </LayerCard.Secondary>
-          <LayerCard.Primary className="gap-0 p-0">
-            <div className="overflow-x-auto font-mono text-xs leading-relaxed">
-              {mode === "unified" ? (
-                <div className="grid min-w-full">
-                  {file.lines.map((line, idx) => (
-                    <div
-                      key={idx}
-                      className={cn(
-                        "flex px-3 py-0.5 whitespace-pre",
-                        line.type === "add" &&
-                          "bg-success-tint text-success-tint-foreground",
-                        line.type === "del" &&
-                          "bg-destructive-tint text-destructive-tint-foreground",
-                      )}
-                    >
-                      <span className="w-8 shrink-0 text-right text-muted-foreground/60 tabular-nums select-none">
-                        {line.oldLine ?? ""}
-                      </span>
-                      <span className="mr-3 w-8 shrink-0 text-right text-muted-foreground/60 tabular-nums select-none">
-                        {line.newLine ?? ""}
-                      </span>
-                      <span className="mr-2 w-3 shrink-0 select-none">
-                        {line.type === "add"
-                          ? "+"
-                          : line.type === "del"
-                            ? "-"
-                            : " "}
-                      </span>
-                      <span className="min-w-0 flex-1">{line.content}</span>
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <div className="grid min-w-[540px] grid-cols-2 divide-x divide-border">
-                  <div className="grid">
-                    {file.lines.map((line, idx) => (
-                      <div
-                        key={`l-${idx}`}
-                        className={cn(
-                          "flex min-h-5 px-2.5 py-0.5 whitespace-pre",
-                          line.type === "del" &&
-                            "bg-destructive-tint text-destructive-tint-foreground",
-                          line.type === "add" && "bg-muted/40",
-                        )}
-                      >
-                        <span className="mr-2 w-7 shrink-0 text-right text-muted-foreground/60 tabular-nums select-none">
-                          {line.type !== "add" ? (line.oldLine ?? "") : ""}
-                        </span>
-                        <span className="min-w-0 flex-1 truncate">
-                          {line.type !== "add" ? line.content : ""}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="grid">
-                    {file.lines.map((line, idx) => (
-                      <div
-                        key={`r-${idx}`}
-                        className={cn(
-                          "flex min-h-5 px-2.5 py-0.5 whitespace-pre",
-                          line.type === "add" &&
-                            "bg-success-tint text-success-tint-foreground",
-                          line.type === "del" && "bg-muted/40",
-                        )}
-                      >
-                        <span className="mr-2 w-7 shrink-0 text-right text-muted-foreground/60 tabular-nums select-none">
-                          {line.type !== "del" ? (line.newLine ?? "") : ""}
-                        </span>
-                        <span className="min-w-0 flex-1 truncate">
-                          {line.type !== "del" ? line.content : ""}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          </LayerCard.Primary>
-        </LayerCard>
-      ))}
-    </div>
-  );
-}
-
-/* File Tree ---------------------------------------------------------------- */
-
-function FileTreeBranch({
-  nodes,
-  depth = 0,
-  selectedFile,
-  openDirs,
-  forceExpand = false,
-  onToggleDir,
-  onSelectFile,
-}: {
-  nodes: TreeNode[];
-  depth?: number;
-  selectedFile?: string;
-  openDirs: Set<string>;
-  forceExpand?: boolean;
-  onToggleDir: (path: string) => void;
-  onSelectFile: (path: string) => void;
-}) {
-  return (
-    <ul className="grid gap-0.5">
-      {nodes.map((node) => {
-        const isDir = node.type === "dir";
-        const isOpen = forceExpand || openDirs.has(node.path);
-        const isSelected = !isDir && selectedFile === node.path;
-
-        return (
-          <li key={node.path} className="list-none">
-            <button
-              type="button"
-              aria-expanded={isDir ? isOpen : undefined}
-              aria-current={isSelected ? "page" : undefined}
-              onClick={() =>
-                isDir ? onToggleDir(node.path) : onSelectFile(node.path)
-              }
-              style={{ paddingLeft: `${depth * 12 + 8}px` }}
-              className={cn(
-                "flex w-full cursor-pointer items-center gap-1.5 rounded-md py-1 pr-2 text-left text-xs transition-colors outline-none focus-visible:ring-[1.5px] focus-visible:ring-ring/50",
-                isSelected
-                  ? "bg-accent font-medium text-foreground"
-                  : "text-muted-foreground hover:bg-muted hover:text-foreground",
-              )}
-            >
-              {isDir ? (
-                isOpen ? (
-                  <FolderOpenIcon className="size-3.5 shrink-0" aria-hidden />
-                ) : (
-                  <FolderIcon className="size-3.5 shrink-0" aria-hidden />
-                )
-              ) : (
-                <FileTextIcon className="size-3.5 shrink-0" aria-hidden />
-              )}
-              <span className="truncate">{node.name}</span>
-            </button>
-            {isDir && isOpen && node.children && (
-              <FileTreeBranch
-                nodes={node.children}
-                depth={depth + 1}
-                selectedFile={selectedFile}
-                openDirs={openDirs}
-                forceExpand={forceExpand}
-                onToggleDir={onToggleDir}
-                onSelectFile={onSelectFile}
-              />
-            )}
-          </li>
-        );
-      })}
-    </ul>
+    <DiffViewer
+      data-slot="artifacts-diff"
+      files={diffs}
+      view={mode}
+      onViewChange={onModeChange}
+      showViewToggle
+      emptyTitle="No file differences"
+      emptyDescription="The selected refs have identical file contents."
+    />
   );
 }
 
@@ -442,9 +190,11 @@ function Artifacts({
   const [diffMode, setDiffMode] = React.useState<"unified" | "split">("unified");
   const [compareBase, setCompareBase] = React.useState<string>("");
   const [compareHead, setCompareHead] = React.useState<string>("");
-  const [openDirs, setOpenDirs] = React.useState<Set<string>>(
-    () => new Set(["src", "src/routes", "registry"]),
-  );
+  const [openDirs, setOpenDirs] = React.useState<string[]>([
+    "src",
+    "src/routes",
+    "registry",
+  ]);
   const fileSearchRef = React.useRef<HTMLInputElement>(null);
 
   const location =
@@ -485,14 +235,6 @@ function Artifacts({
       fileSearchRef.current?.focus();
     }
   };
-
-  const toggleDir = (dir: string) =>
-    setOpenDirs((prev) => {
-      const next = new Set(prev);
-      if (next.has(dir)) next.delete(dir);
-      else next.add(dir);
-      return next;
-    });
 
   return (
     <ShikiProvider languages={["typescript", "tsx", "json", "bash", "markdown", "css"]}>
@@ -604,7 +346,7 @@ function Artifacts({
             setFileQuery={setFileQuery}
             fileSearchRef={fileSearchRef}
             openDirs={openDirs}
-            onToggleDir={toggleDir}
+            onOpenDirsChange={setOpenDirs}
             diffMode={diffMode}
             setDiffMode={setDiffMode}
             compareBase={compareBase}
@@ -629,7 +371,7 @@ function RepoBrowserView({
   setFileQuery,
   fileSearchRef,
   openDirs,
-  onToggleDir,
+  onOpenDirsChange,
   diffMode,
   setDiffMode,
   compareBase,
@@ -646,8 +388,8 @@ function RepoBrowserView({
   fileQuery: string;
   setFileQuery: (q: string) => void;
   fileSearchRef: React.RefObject<HTMLInputElement | null>;
-  openDirs: Set<string>;
-  onToggleDir: (path: string) => void;
+  openDirs: string[];
+  onOpenDirsChange: (dirs: string[]) => void;
   diffMode: "unified" | "split";
   setDiffMode: (mode: "unified" | "split") => void;
   compareBase: string;
@@ -664,15 +406,9 @@ function RepoBrowserView({
   const selectedFile = repo.files.find((f) => f.path === selectedFilePath);
   const selectedCommit = repo.commits.find((c) => c.sha === location.commit);
 
-  const filteredFiles = React.useMemo(() => {
-    const q = fileQuery.trim().toLowerCase();
-    if (!q) return repo.files;
-    return repo.files.filter((f) => f.path.toLowerCase().includes(q));
-  }, [fileQuery, repo.files]);
-
-  const tree = React.useMemo(
-    () => buildFileTree(filteredFiles),
-    [filteredFiles],
+  const fileTreeItems = React.useMemo(
+    () => repo.files.map((f) => ({ path: f.path })),
+    [repo.files],
   );
 
   const cloneUrl =
@@ -840,22 +576,18 @@ function RepoBrowserView({
                   </InputGroup>
 
                   <ScrollArea className="max-h-72 rounded-lg bg-elevated p-1.5 ring-1 ring-border">
-                    {tree.length === 0 ? (
-                      <p className="px-2 py-4 text-center text-xs text-muted-foreground">
-                        No matching files
-                      </p>
-                    ) : (
-                      <FileTreeBranch
-                        nodes={tree}
-                        selectedFile={selectedFile?.path}
-                        openDirs={openDirs}
-                        forceExpand={Boolean(fileQuery.trim())}
-                        onToggleDir={onToggleDir}
-                        onSelectFile={(path) =>
-                          onLocationChange({ ...location, file: path })
-                        }
-                      />
-                    )}
+                    <FileTree
+                      items={fileTreeItems}
+                      selectedPath={selectedFile?.path}
+                      expanded={openDirs}
+                      onExpandedChange={onOpenDirsChange}
+                      filter={fileQuery}
+                      emptyMessage="No matching files"
+                      aria-label={`${repo.name} files`}
+                      onSelect={(path) =>
+                        onLocationChange({ ...location, file: path })
+                      }
+                    />
                   </ScrollArea>
                 </div>
 
