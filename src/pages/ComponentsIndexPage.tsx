@@ -17,7 +17,12 @@ import {
   PageHeaderRow,
   PageHeaderTitle,
 } from "@/components/ui/page-header";
-import { CATEGORIES, COMPONENTS, getCategoryMeta } from "@/data/catalog";
+import {
+  CATEGORIES,
+  COMPONENTS,
+  getCategoryMeta,
+  getItemPath,
+} from "@/data/catalog";
 import { RouteLink, usePageTitle } from "@/router";
 
 export function ComponentsIndexPage() {
@@ -47,7 +52,7 @@ export function ComponentsIndexPage() {
   }, [query, selectedCategory]);
 
   return (
-    <div className="grid gap-6">
+    <div className="grid min-w-0 gap-6">
       <PageHeader>
         <PageHeaderRow>
           <PageHeaderHeading>
@@ -64,7 +69,7 @@ export function ComponentsIndexPage() {
         </PageHeaderRow>
       </PageHeader>
 
-      <div className="grid gap-3">
+      <div className="grid min-w-0 gap-3">
         <InputGroup className="max-w-md">
           <InputGroupAddon>
             <MagnifyingGlassIcon className="size-4" aria-hidden />
@@ -108,24 +113,25 @@ export function ComponentsIndexPage() {
           description="Try clearing your filter or searching with ⌘K."
         />
       ) : (
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 lg:grid-cols-2 xl:grid-cols-3">
           {filtered.map((item) => {
             const cat = getCategoryMeta(item.category);
             return (
               <RouteLink
                 key={item.slug}
-                to={`/components/${item.slug}`}
-                className="group flex flex-col justify-between gap-3 rounded-lg bg-card p-4 ring-1 ring-border transition-colors hover:bg-muted/50"
+                to={getItemPath(item)}
+                className="group flex min-w-0 flex-col justify-between gap-3 overflow-hidden rounded-lg bg-card p-4 ring-1 ring-border transition-colors hover:bg-muted/50"
               >
-                <div className="grid gap-1.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-sm font-semibold text-foreground group-hover:underline">
+                <div className="grid min-w-0 gap-1.5">
+                  <div className="flex min-w-0 flex-wrap items-center justify-between gap-1.5">
+                    <span className="min-w-0 truncate text-sm font-semibold text-foreground group-hover:underline">
                       {item.title}
                     </span>
                     <Badge
                       variant={
                         item.type === "registry:block" ? "beta" : "neutral"
                       }
+                      className="max-w-full shrink-0 truncate"
                     >
                       {item.type === "registry:block" ? "Block" : cat.label}
                     </Badge>
@@ -134,10 +140,12 @@ export function ComponentsIndexPage() {
                     {item.description}
                   </p>
                 </div>
-                <div className="flex items-center justify-between text-[11px] text-muted-foreground">
-                  <code className="font-mono">@kumi/{item.slug}</code>
+                <div className="flex min-w-0 items-center justify-between gap-2 text-[11px] text-muted-foreground">
+                  <code className="min-w-0 truncate font-mono">
+                    @kumi/{item.slug}
+                  </code>
                   <ArrowRightIcon
-                    className="size-3.5 transition-transform group-hover:translate-x-0.5"
+                    className="size-3.5 shrink-0 transition-transform group-hover:translate-x-0.5"
                     aria-hidden
                   />
                 </div>

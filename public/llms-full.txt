@@ -1,0 +1,2208 @@
+# Kumi UI (v0.4.0) — Full LLM Reference
+
+> Copy-paste UI component registry (shadcn/ui-compatible) for compact dashboards and developer tools.
+> v0.4.0 — 71 registry items (2 foundation items, 60 UI components, and 9 blocks) built on Base UI (@base-ui/react), Tailwind CSS v4, and Phosphor icons (@phosphor-icons/react). MIT licensed.
+> Site: https://wawans.github.io/kumi
+> Compact index: https://wawans.github.io/kumi/llms.txt
+
+## 1. Quick Install & shadcn MCP Setup
+
+Register the `@kumi` namespace in `components.json`:
+
+```json
+{
+  "registries": {
+    "@kumi": "https://wawans.github.io/kumi/r/{name}.json"
+  }
+}
+```
+
+CLI commands:
+
+```bash
+# 1. Register @kumi namespace
+pnpm dlx shadcn@latest registry add @kumi=https://wawans.github.io/kumi/r/{name}.json
+
+# 2. Install OKLCH theme tokens + portal isolation rule
+pnpm dlx shadcn@latest add @kumi/theme
+
+# 3. Install components or blocks (transitive @kumi/* deps resolve automatically)
+pnpm dlx shadcn@latest add @kumi/button @kumi/input @kumi/field @kumi/layer-dialog
+
+# 4. Optional: Install the Kumi Agent Skill (agentskills.io)
+pnpm dlx skills add wawans/kumi
+
+# 5. Optional: Initialize the shadcn MCP server for live search & install in coding agents
+pnpm dlx shadcn@latest mcp init
+```
+
+Once `@kumi` is registered in `components.json` and `shadcn mcp init` is configured, MCP-capable coding agents (Claude Code, Cursor, Codex, Antigravity) can browse, search, inspect, and install `@kumi/*` components live.
+
+## 2. Core Rules (Non-Negotiable — DESIGN.md Summary)
+
+1. **Base UI only — never Radix:** All interactive primitives come from `@base-ui/react`. Compose custom elements with Base UI's `render` prop (`render={<a href="..." />}` or `render={<Button />}`). NEVER write Radix `asChild` or import `@radix-ui/*`.
+2. **Phosphor icons only — never Lucide:** Import icons from `@phosphor-icons/react` (e.g. `PlusIcon`, `TrashIcon`). Mark decorative icons with `aria-hidden` and provide `aria-label` on icon-only controls.
+3. **Semantic tokens only — zero raw Tailwind colors and zero `dark:` classes:** Use semantic tokens (`bg-background`, `bg-card`, `bg-popover`, `bg-accent`, `bg-muted`, `text-foreground`, `text-muted-foreground`, `border-border`, `ring-input`, `bg-success-tint`, `text-destructive-tint-foreground`, etc.). Never use raw palette colors (`bg-blue-500`, `text-zinc-900`, `bg-white`) or `dark:*` utilities inside Kumi components; dark mode is driven purely by `.dark` CSS variable overrides.
+4. **Surfaces over shadows:** Use the surface hierarchy (`canvas`/`--background` -> `base`/`--card` -> `elevated`/`--popover`, plus `recessed`/`--accent` and `tint`/`--muted`) with hairline rings (`--border` / `--input`). Reserve shadows for popovers and dialogs.
+5. **Secondary-default buttons:** `Button` defaults to `variant="secondary"`. Reserve `variant="primary"` for the single main action per view; use `destructive` or `secondary-destructive` for irreversible actions.
+6. **Form fields via `Field`:** Pair form controls (`Input`, `Textarea`, `Select`, `Switch`, `Checkbox`, `SensitiveInput`, `TagInput`) with `Field` (`label`, `description`, `error`, `required`) for automatic `id`, `aria-describedby`, and `aria-invalid` wiring.
+7. **Portal isolation:** Keep `#root, #__next, .root { isolation: isolate; }` in global CSS (installed by `@kumi/theme`) so Base UI portals layer cleanly without escalating `z-index`.
+8. **Import alias contract:** Registry components import `cn` from `@/lib/utils` and peer components from `@/components/ui/<name>` — never relative `./` or `../` paths.
+
+## 3. OKLCH Design Tokens (`registry/kumi/styles/globals.css`)
+
+| Token | Light (`:root`) | Dark (`.dark`) |
+|---|---|---|
+| `--radius` | `0.5rem` | `0.5rem (inherited)` |
+| `--background` | `oklch(98.75% 0 0)` | `oklch(10% 0 0)` |
+| `--foreground` | `oklch(21% 0.006 285.885)` | `oklch(97% 0 0)` |
+| `--card` | `#fff` | `oklch(17% 0 0)` |
+| `--card-foreground` | `oklch(21% 0.006 285.885)` | `oklch(97% 0 0)` |
+| `--popover` | `oklch(98% 0 0)` | `oklch(12% 0 0)` |
+| `--popover-foreground` | `oklch(21% 0.006 285.885)` | `oklch(97% 0 0)` |
+| `--primary` | `oklch(0.5772 0.2324 260)` | `color-mix(in oklch, oklch(0.5772 0.2324 260), black 10%)` |
+| `--primary-foreground` | `#fff` | `#fff` |
+| `--secondary` | `#fff` | `oklch(21% 0.006 285.885)` |
+| `--secondary-foreground` | `oklch(21% 0.006 285.885)` | `oklch(97% 0 0)` |
+| `--muted` | `oklch(97% 0 0)` | `oklch(26.9% 0 0)` |
+| `--muted-foreground` | `oklch(55.6% 0 0)` | `oklch(70.8% 0 0)` |
+| `--accent` | `oklch(96% 0 0)` | `oklch(15% 0 0)` |
+| `--accent-foreground` | `oklch(21% 0.006 285.885)` | `oklch(97% 0 0)` |
+| `--destructive` | `oklch(63.7% 0.237 25.331)` | `oklch(57.7% 0.245 27.325)` |
+| `--destructive-foreground` | `#fff` | `#fff` |
+| `--destructive-tint` | `oklch(93.6% 0.032 17.7 / 0.42)` | `oklch(42.9% 0.176 28.7 / 0.17)` |
+| `--destructive-tint-foreground` | `oklch(50.5% 0.213 27.518)` | `oklch(70.4% 0.191 22.216)` |
+| `--border` | `oklch(93.5% 0 0)` | `oklch(26.9% 0 0)` |
+| `--input` | `oklch(14.5% 0 0 / 0.1)` | `oklch(32% 0 0)` |
+| `--ring` | `oklch(15% 0 0)` | `oklch(93.5% 0 0)` |
+| `--success` | `oklch(59.6% 0.145 163.225)` | `oklch(76.5% 0.177 163.223)` |
+| `--success-foreground` | `#fff` | `oklch(20.5% 0 0)` |
+| `--success-tint` | `oklch(96.2% 0.043 156.7 / 0.57)` | `oklch(39.3% 0.096 152.3 / 0.2)` |
+| `--success-tint-foreground` | `oklch(43.2% 0.095 166.913)` | `oklch(90.5% 0.093 164.15)` |
+| `--warning` | `oklch(73.9% 0.177 58.2)` | `oklch(64.5% 0.168 50)` |
+| `--warning-foreground` | `oklch(20.5% 0 0)` | `oklch(20.5% 0 0)` |
+| `--warning-tint` | `oklch(93.1% 0.107 94.6 / 0.2)` | `oklch(35.3% 0.079 65 / 0.37)` |
+| `--warning-tint-foreground` | `oklch(59.7% 0.144 57.5)` | `oklch(75% 0.183 55.934)` |
+| `--info` | `oklch(68.5% 0.169 237.323)` | `oklch(68.5% 0.169 237.323)` |
+| `--info-foreground` | `#fff` | `#fff` |
+| `--info-tint` | `oklch(93.2% 0.032 255.6 / 0.45)` | `oklch(38% 0.145 265.5 / 0.22)` |
+| `--info-tint-foreground` | `oklch(42.4% 0.199 265.638)` | `oklch(70.7% 0.165 254.624)` |
+| `--canvas` | `oklch(98.75% 0 0)` | `oklch(10% 0 0)` |
+| `--elevated` | `oklch(98% 0 0)` | `oklch(12% 0 0)` |
+| `--recessed` | `oklch(96% 0 0)` | `oklch(15% 0 0)` |
+| `--tint` | `oklch(97% 0 0)` | `oklch(26.9% 0 0)` |
+| `--contrast` | `oklch(8.5% 0 0)` | `oklch(98.5% 0 0)` |
+| `--hairline` | `oklch(93.5% 0 0)` | `oklch(26.9% 0 0)` |
+| `--line` | `oklch(14.5% 0 0 / 0.1)` | `oklch(32% 0 0)` |
+| `--brand` | `oklch(0.5772 0.2324 260)` | `color-mix(in oklch, oklch(0.5772 0.2324 260), black 10%)` |
+| `--brand-hover` | `oklch(48.8% 0.243 264.376)` | `oklch(48.8% 0.243 264.376)` |
+| `--chart-1` | `var(--primary)` | `var(--primary)` |
+| `--chart-2` | `var(--info)` | `var(--info)` |
+| `--chart-3` | `var(--success)` | `var(--success)` |
+| `--chart-4` | `var(--warning)` | `var(--warning)` |
+| `--chart-5` | `var(--destructive)` | `var(--destructive)` |
+
+### `@theme inline` Mappings
+
+- `--font-sans`: `ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif`
+- `--radius-sm`: `calc(var(--radius) - 4px)`
+- `--radius-md`: `calc(var(--radius) - 2px)`
+- `--radius-lg`: `var(--radius)`
+- `--radius-xl`: `calc(var(--radius) + 4px)`
+- Color utilities: 47 semantic `--color-*` mappings wired to CSS variables for Tailwind v4 utility classes.
+
+## 4. Foundation Registry Items (2 items)
+
+- `@kumi/utils` (`registry:lib`): cn() helper (clsx + tailwind-merge). Required by every kumi component via @/lib/utils. (Dependencies: `clsx`, `tailwind-merge`)
+- `@kumi/theme` (`registry:theme`): Kumi semantic tokens (@theme inline + :root/.dark). Dark mode via .dark class. (Dependencies: none)
+
+## 5. UI Components (60 items)
+
+### Button (`@kumi/button`)
+
+- URL: https://wawans.github.io/kumi/components/button
+- Registry: `@kumi/button` (`registry:ui`)
+- Category: Inputs & Forms
+- Install: `pnpm dlx shadcn@latest add @kumi/button`
+- Description: Secondary-default button on Base UI Button with Phosphor loading spinner.
+- Dependencies: `@base-ui/react`, `@phosphor-icons/react`, `class-variance-authority`
+- Registry Dependencies: `@kumi/utils`
+- Exports: `Button`, `buttonVariants`
+
+```tsx
+import { Button } from "@/components/ui/button";
+
+export function Example() {
+  return <Button variant="primary">Save changes</Button>;
+}
+```
+
+### Button Group (`@kumi/button-group`)
+
+- URL: https://wawans.github.io/kumi/components/button-group
+- Registry: `@kumi/button-group` (`registry:ui`)
+- Category: Inputs & Forms
+- Install: `pnpm dlx shadcn@latest add @kumi/button-group`
+- Description: Joined buttons sharing edges.
+- Dependencies: `class-variance-authority`
+- Registry Dependencies: `@kumi/utils`
+- Exports: `ButtonGroup`, `buttonGroupVariants`
+
+```tsx
+import { Button } from "@/components/ui/button";
+import { ButtonGroup } from "@/components/ui/button-group";
+
+export function Example() {
+  return (
+    <ButtonGroup aria-label="Time range">
+      <Button size="sm">Day</Button>
+      <Button size="sm">Week</Button>
+      <Button size="sm">Month</Button>
+    </ButtonGroup>
+  );
+}
+```
+
+### Input (`@kumi/input`)
+
+- URL: https://wawans.github.io/kumi/components/input
+- Registry: `@kumi/input` (`registry:ui`)
+- Category: Inputs & Forms
+- Install: `pnpm dlx shadcn@latest add @kumi/input`
+- Description: Text input on Base UI Input; composes with Field.
+- Dependencies: `@base-ui/react`, `class-variance-authority`
+- Registry Dependencies: `@kumi/utils`
+- Exports: `Input`, `inputVariants`
+
+```tsx
+import { Input } from "@/components/ui/input";
+
+export function Example() {
+  return <Input placeholder="you@example.com" type="email" />;
+}
+```
+
+### Input Group (`@kumi/input-group`)
+
+- URL: https://wawans.github.io/kumi/components/input-group
+- Registry: `@kumi/input-group` (`registry:ui`)
+- Category: Inputs & Forms
+- Install: `pnpm dlx shadcn@latest add @kumi/input-group`
+- Description: Input with leading/trailing addons in one shared ring.
+- Dependencies: none
+- Registry Dependencies: `@kumi/utils`, `@kumi/input`
+- Exports: `InputGroup`, `InputGroupInput`, `InputGroupAddon`
+
+```tsx
+import { MagnifyingGlassIcon } from "@phosphor-icons/react";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "@/components/ui/input-group";
+
+export function Example() {
+  return (
+    <InputGroup>
+      <InputGroupAddon>
+        <MagnifyingGlassIcon aria-hidden />
+      </InputGroupAddon>
+      <InputGroupInput placeholder="Search…" className="px-0" />
+    </InputGroup>
+  );
+}
+```
+
+### Textarea (`@kumi/textarea`)
+
+- URL: https://wawans.github.io/kumi/components/textarea
+- Registry: `@kumi/textarea` (`registry:ui`)
+- Category: Inputs & Forms
+- Install: `pnpm dlx shadcn@latest add @kumi/textarea`
+- Description: Multi-line text input with Base UI Field wiring and size variants.
+- Dependencies: `@base-ui/react`, `class-variance-authority`
+- Registry Dependencies: `@kumi/utils`
+- Exports: `Textarea`, `InputArea`, `textareaVariants`
+
+```tsx
+import { Textarea } from "@/components/ui/textarea";
+
+export function Example() {
+  return <Textarea placeholder="Write your message…" rows={4} />;
+}
+```
+
+### Label (`@kumi/label`)
+
+- URL: https://wawans.github.io/kumi/components/label
+- Registry: `@kumi/label` (`registry:ui`)
+- Category: Inputs & Forms
+- Install: `pnpm dlx shadcn@latest add @kumi/label`
+- Description: Plain label for controls not wrapped in Field.
+- Dependencies: none
+- Registry Dependencies: `@kumi/utils`
+- Exports: `Label`
+
+```tsx
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+
+export function Example() {
+  return (
+    <div className="grid gap-1.5">
+      <Label htmlFor="display-name">Display name</Label>
+      <Input id="display-name" placeholder="Ada Lovelace" />
+    </div>
+  );
+}
+```
+
+### Field (`@kumi/field`)
+
+- URL: https://wawans.github.io/kumi/components/field
+- Registry: `@kumi/field` (`registry:ui`)
+- Category: Inputs & Forms
+- Install: `pnpm dlx shadcn@latest add @kumi/field`
+- Description: Field wrapper: label, optional tooltip, description, and error on Base UI Field.
+- Dependencies: `@base-ui/react`, `@phosphor-icons/react`
+- Registry Dependencies: `@kumi/utils`, `@kumi/tooltip`
+- Exports: `Field`, `FieldRoot`, `FieldLabel`, `FieldDescription`, `FieldError`
+
+```tsx
+import { Field } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+
+export function Example() {
+  return (
+    <Field label="Email" description="We only use this for account notices." required>
+      <Input name="email" type="email" required />
+    </Field>
+  );
+}
+```
+
+### Checkbox (`@kumi/checkbox`)
+
+- URL: https://wawans.github.io/kumi/components/checkbox
+- Registry: `@kumi/checkbox` (`registry:ui`)
+- Category: Inputs & Forms
+- Install: `pnpm dlx shadcn@latest add @kumi/checkbox`
+- Description: Checkbox on Base UI with Field-friendly hidden input; indeterminate state.
+- Dependencies: `@base-ui/react`, `@phosphor-icons/react`, `class-variance-authority`
+- Registry Dependencies: `@kumi/utils`
+- Exports: `Checkbox`, `checkboxVariants`
+
+```tsx
+import { Checkbox } from "@/components/ui/checkbox";
+import { Field } from "@/components/ui/field";
+
+export function Example() {
+  return (
+    <Field controlFirst label="Email notifications">
+      <Checkbox defaultChecked />
+    </Field>
+  );
+}
+```
+
+### Radio Group (`@kumi/radio-group`)
+
+- URL: https://wawans.github.io/kumi/components/radio-group
+- Registry: `@kumi/radio-group` (`registry:ui`)
+- Category: Inputs & Forms
+- Install: `pnpm dlx shadcn@latest add @kumi/radio-group`
+- Description: Radio group on Base UI (RadioGroup + item).
+- Dependencies: `@base-ui/react`, `class-variance-authority`
+- Registry Dependencies: `@kumi/utils`
+- Exports: `RadioGroup`, `RadioGroupItem`, `radioGroupVariants`, `radioVariants`
+
+```tsx
+import { Label } from "@/components/ui/label";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+
+export function Example() {
+  return (
+    <RadioGroup defaultValue="monthly" aria-label="Billing interval">
+      <div className="flex items-center gap-2">
+        <RadioGroupItem id="r-monthly" value="monthly" />
+        <Label htmlFor="r-monthly">Monthly</Label>
+      </div>
+      <div className="flex items-center gap-2">
+        <RadioGroupItem id="r-yearly" value="yearly" />
+        <Label htmlFor="r-yearly">Yearly</Label>
+      </div>
+    </RadioGroup>
+  );
+}
+```
+
+### Switch (`@kumi/switch`)
+
+- URL: https://wawans.github.io/kumi/components/switch
+- Registry: `@kumi/switch` (`registry:ui`)
+- Category: Inputs & Forms
+- Install: `pnpm dlx shadcn@latest add @kumi/switch`
+- Description: Switch on Base UI; pairs with Field controlFirst.
+- Dependencies: `@base-ui/react`, `class-variance-authority`
+- Registry Dependencies: `@kumi/utils`
+- Exports: `Switch`, `switchVariants`, `thumbVariants`
+
+```tsx
+import { Field } from "@/components/ui/field";
+import { Switch } from "@/components/ui/switch";
+
+export function Example() {
+  return (
+    <Field controlFirst label="Enable notifications">
+      <Switch defaultChecked />
+    </Field>
+  );
+}
+```
+
+### Slider (`@kumi/slider`)
+
+- URL: https://wawans.github.io/kumi/components/slider
+- Registry: `@kumi/slider` (`registry:ui`)
+- Category: Inputs & Forms
+- Install: `pnpm dlx shadcn@latest add @kumi/slider`
+- Description: Slider on Base UI (horizontal/vertical, range).
+- Dependencies: `@base-ui/react`
+- Registry Dependencies: `@kumi/utils`
+- Exports: `Slider`, `SliderControl`, `SliderTrack`, `SliderIndicator`, `SliderThumb`, `SliderLabel`, `SliderValue`
+
+```tsx
+import {
+  Slider,
+  SliderControl,
+  SliderIndicator,
+  SliderThumb,
+  SliderTrack,
+} from "@/components/ui/slider";
+
+export function Example() {
+  return (
+    <Slider defaultValue={50}>
+      <SliderControl>
+        <SliderTrack>
+          <SliderIndicator />
+          <SliderThumb aria-label="Volume" />
+        </SliderTrack>
+      </SliderControl>
+    </Slider>
+  );
+}
+```
+
+### Sensitive Input (`@kumi/sensitive-input`)
+
+- URL: https://wawans.github.io/kumi/components/sensitive-input
+- Registry: `@kumi/sensitive-input` (`registry:ui`)
+- Category: Inputs & Forms
+- Install: `pnpm dlx shadcn@latest add @kumi/sensitive-input`
+- Description: Password input with show/hide toggle (Input + Button composition).
+- Dependencies: `@phosphor-icons/react`
+- Registry Dependencies: `@kumi/utils`, `@kumi/input`, `@kumi/button`
+- Exports: `SensitiveInput`
+
+```tsx
+import { SensitiveInput } from "@/components/ui/sensitive-input";
+
+export function Example() {
+  return <SensitiveInput placeholder="Enter password…" />;
+}
+```
+
+### Tag Input (`@kumi/tag-input`)
+
+- URL: https://wawans.github.io/kumi/components/tag-input
+- Registry: `@kumi/tag-input` (`registry:ui`)
+- Category: Inputs & Forms
+- Install: `pnpm dlx shadcn@latest add @kumi/tag-input`
+- Description: Token editing input supporting Enter/comma entry, paste splitting, and Backspace removal.
+- Dependencies: `@phosphor-icons/react`
+- Registry Dependencies: `@kumi/utils`
+- Exports: `TagInput`
+
+```tsx
+import { TagInput } from "@/components/ui/tag-input";
+
+export function Example() {
+  return <TagInput defaultValue={["frontend", "docs"]} placeholder="Add tag…" />;
+}
+```
+
+### Select (`@kumi/select`)
+
+- URL: https://wawans.github.io/kumi/components/select
+- Registry: `@kumi/select` (`registry:ui`)
+- Category: Selection & Search
+- Install: `pnpm dlx shadcn@latest add @kumi/select`
+- Description: Select on Base UI; trigger styled like Input for Field.
+- Dependencies: `@base-ui/react`, `@phosphor-icons/react`
+- Registry Dependencies: `@kumi/utils`
+- Exports: `Select`, `SelectTrigger`, `SelectValue`, `SelectContent`, `SelectItem`, `SelectGroup`, `SelectGroupLabel`, `SelectLabel`, `SelectSeparator`
+
+```tsx
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+
+export function Example() {
+  return (
+    <Select defaultValue="daily">
+      <SelectTrigger aria-label="Digest frequency">
+        <SelectValue placeholder="Choose frequency…" />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectItem value="daily">Daily</SelectItem>
+        <SelectItem value="weekly">Weekly</SelectItem>
+        <SelectItem value="monthly">Monthly</SelectItem>
+      </SelectContent>
+    </Select>
+  );
+}
+```
+
+### Combobox (`@kumi/combobox`)
+
+- URL: https://wawans.github.io/kumi/components/combobox
+- Registry: `@kumi/combobox` (`registry:ui`)
+- Category: Selection & Search
+- Install: `pnpm dlx shadcn@latest add @kumi/combobox`
+- Description: Base UI Combobox with filtering, keyboard navigation, clear button, and chips.
+- Dependencies: `@base-ui/react`, `@phosphor-icons/react`
+- Registry Dependencies: `@kumi/utils`
+- Exports: `Combobox`, `ComboboxInput`, `ComboboxContent`, `ComboboxList`, `ComboboxEmpty`, `ComboboxItem`, `ComboboxGroup`, `ComboboxGroupLabel`, `ComboboxSeparator`, `ComboboxChips`, `ComboboxChip`, `ComboboxValue`, `ComboboxCollection`, `useComboboxFilter`
+
+```tsx
+import {
+  Combobox,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+} from "@/components/ui/combobox";
+
+const items = ["Next.js", "Astro", "Vite", "Hono"];
+
+export function Example() {
+  return (
+    <Combobox items={items}>
+      <ComboboxInput placeholder="Search frameworks…" showClear />
+      <ComboboxContent>
+        <ComboboxEmpty>No results.</ComboboxEmpty>
+        <ComboboxList>
+          {(item: string) => (
+            <ComboboxItem key={item} value={item}>
+              {item}
+            </ComboboxItem>
+          )}
+        </ComboboxList>
+      </ComboboxContent>
+    </Combobox>
+  );
+}
+```
+
+### Autocomplete (`@kumi/autocomplete`)
+
+- URL: https://wawans.github.io/kumi/components/autocomplete
+- Registry: `@kumi/autocomplete` (`registry:ui`)
+- Category: Selection & Search
+- Install: `pnpm dlx shadcn@latest add @kumi/autocomplete`
+- Description: Base UI Autocomplete free-form input with filtered suggestion dropdown, groups, and size variants.
+- Dependencies: `@base-ui/react`, `@phosphor-icons/react`, `class-variance-authority`
+- Registry Dependencies: `@kumi/utils`
+- Exports: `Autocomplete`, `AutocompleteInput`, `AutocompleteContent`, `AutocompleteList`, `AutocompleteItem`, `AutocompleteEmpty`, `AutocompleteGroup`, `AutocompleteGroupLabel`, `AutocompleteSeparator`, `AutocompleteValue`, `AutocompleteCollection`, `useAutocompleteFilter`, `autocompleteInputVariants`
+
+```tsx
+import {
+  Autocomplete,
+  AutocompleteContent,
+  AutocompleteEmpty,
+  AutocompleteInput,
+  AutocompleteItem,
+  AutocompleteList,
+} from "@/components/ui/autocomplete";
+
+const suggestions = ["api.example.com/v1/*", "auth.example.com/*"];
+
+export function Example() {
+  return (
+    <Autocomplete items={suggestions}>
+      <AutocompleteInput placeholder="Type or pick a route…" showClear />
+      <AutocompleteContent>
+        <AutocompleteEmpty>No suggestions.</AutocompleteEmpty>
+        <AutocompleteList>
+          {(item: string) => (
+            <AutocompleteItem key={item} value={item}>
+              {item}
+            </AutocompleteItem>
+          )}
+        </AutocompleteList>
+      </AutocompleteContent>
+    </Autocomplete>
+  );
+}
+```
+
+### Command Palette (`@kumi/command-palette`)
+
+- URL: https://wawans.github.io/kumi/components/command-palette
+- Registry: `@kumi/command-palette` (`registry:ui`)
+- Category: Selection & Search
+- Install: `pnpm dlx shadcn@latest add @kumi/command-palette`
+- Description: Modal spotlight search and command palette built on Base UI Dialog and inline Autocomplete with ⌘K/Ctrl+K shortcut.
+- Dependencies: `@base-ui/react`, `@phosphor-icons/react`
+- Registry Dependencies: `@kumi/utils`, `@kumi/kbd`
+- Exports: `CommandPalette`, `CommandPaletteTrigger`, `CommandPaletteContent`, `CommandPaletteInput`, `CommandPaletteList`, `CommandPaletteEmpty`, `CommandPaletteGroup`, `CommandPaletteGroupLabel`, `CommandPaletteItem`, `CommandPaletteShortcut`, `CommandPaletteSeparator`, `CommandPaletteFooter`, `CommandPaletteCollection`, `useCommandPaletteFilter`
+
+```tsx
+import {
+  CommandPalette,
+  CommandPaletteContent,
+  CommandPaletteEmpty,
+  CommandPaletteInput,
+  CommandPaletteItem,
+  CommandPaletteList,
+  CommandPaletteTrigger,
+} from "@/components/ui/command-palette";
+
+const actions = ["New project", "Invite member", "Billing settings"];
+
+export function Example() {
+  return (
+    <CommandPalette>
+      <CommandPaletteTrigger />
+      <CommandPaletteContent items={actions}>
+        <CommandPaletteInput placeholder="Search commands…" />
+        <CommandPaletteEmpty />
+        <CommandPaletteList>
+          {(item: string) => (
+            <CommandPaletteItem key={item} value={item} onSelect={() => {}}>
+              {item}
+            </CommandPaletteItem>
+          )}
+        </CommandPaletteList>
+      </CommandPaletteContent>
+    </CommandPalette>
+  );
+}
+```
+
+### Date Picker (`@kumi/date-picker`)
+
+- URL: https://wawans.github.io/kumi/components/date-picker
+- Registry: `@kumi/date-picker` (`registry:ui`)
+- Category: Selection & Search
+- Install: `pnpm dlx shadcn@latest add @kumi/date-picker`
+- Description: Pure TypeScript Calendar grid and Popover DatePicker supporting single and range selection, disabled dates, and month/year navigation.
+- Dependencies: `@phosphor-icons/react`
+- Registry Dependencies: `@kumi/utils`, `@kumi/button`, `@kumi/popover`
+- Exports: `Calendar`, `DatePicker`
+
+```tsx
+import * as React from "react";
+import { DatePicker } from "@/components/ui/date-picker";
+
+export function Example() {
+  const [date, setDate] = React.useState<Date | undefined>(() => new Date());
+
+  return <DatePicker mode="single" selected={date} onChange={setDate} showClear />;
+}
+```
+
+### Card (`@kumi/card`)
+
+- URL: https://wawans.github.io/kumi/components/card
+- Registry: `@kumi/card` (`registry:ui`)
+- Category: Layout & Surfaces
+- Install: `pnpm dlx shadcn@latest add @kumi/card`
+- Description: Surface hierarchy card (base/elevated/recessed) with hairline ring.
+- Dependencies: `class-variance-authority`
+- Registry Dependencies: `@kumi/utils`
+- Exports: `Card`, `CardHeader`, `CardFooter`, `CardTitle`, `CardAction`, `CardDescription`, `CardContent`, `CardSecondary`, `cardVariants`
+
+```tsx
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardContent,
+  CardFooter,
+} from "@/components/ui/card";
+
+export function Example() {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Production API</CardTitle>
+        <CardDescription>Last deployed 12 minutes ago</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <p className="text-xs text-muted-foreground">All regions healthy.</p>
+      </CardContent>
+      <CardFooter>
+        <Button size="sm">View logs</Button>
+      </CardFooter>
+    </Card>
+  );
+}
+```
+
+### Layer Card (`@kumi/layer-card`)
+
+- URL: https://wawans.github.io/kumi/components/layer-card
+- Registry: `@kumi/layer-card` (`registry:ui`)
+- Category: Layout & Surfaces
+- Install: `pnpm dlx shadcn@latest add @kumi/layer-card`
+- Description: Layered card: elevated secondary header strip over a ringed base sheet.
+- Dependencies: none
+- Registry Dependencies: `@kumi/utils`
+- Exports: `LayerCard`, `LayerCardPrimary`, `LayerCardSecondary`
+
+```tsx
+import { LayerCard } from "@/components/ui/layer-card";
+
+export function Example() {
+  return (
+    <LayerCard>
+      <LayerCard.Secondary>Release Notes</LayerCard.Secondary>
+      <LayerCard.Primary>
+        <p className="text-sm text-foreground">Version 2.4.0 deployed cleanly.</p>
+      </LayerCard.Primary>
+    </LayerCard>
+  );
+}
+```
+
+### Grid (`@kumi/grid`)
+
+- URL: https://wawans.github.io/kumi/components/grid
+- Registry: `@kumi/grid` (`registry:ui`)
+- Category: Layout & Surfaces
+- Install: `pnpm dlx shadcn@latest add @kumi/grid`
+- Description: Responsive CSS grid layout presets and GridItem span helper.
+- Dependencies: `class-variance-authority`
+- Registry Dependencies: `@kumi/utils`
+- Exports: `Grid`, `GridItem`, `gridVariants`, `gridItemVariants`
+
+```tsx
+import { Grid, GridItem } from "@/components/ui/grid";
+
+export function Example() {
+  return (
+    <Grid variant="3up" gap="base">
+      <GridItem>Column 1</GridItem>
+      <GridItem>Column 2</GridItem>
+      <GridItem>Column 3</GridItem>
+    </Grid>
+  );
+}
+```
+
+### Separator (`@kumi/separator`)
+
+- URL: https://wawans.github.io/kumi/components/separator
+- Registry: `@kumi/separator` (`registry:ui`)
+- Category: Layout & Surfaces
+- Install: `pnpm dlx shadcn@latest add @kumi/separator`
+- Description: Hairline separator on Base UI Separator.
+- Dependencies: `@base-ui/react`
+- Registry Dependencies: `@kumi/utils`
+- Exports: `Separator`
+
+```tsx
+import { Separator } from "@/components/ui/separator";
+
+export function Example() {
+  return (
+    <div className="grid gap-3">
+      <div>Section A</div>
+      <Separator />
+      <div>Section B</div>
+    </div>
+  );
+}
+```
+
+### Scroll Area (`@kumi/scroll-area`)
+
+- URL: https://wawans.github.io/kumi/components/scroll-area
+- Registry: `@kumi/scroll-area` (`registry:ui`)
+- Category: Layout & Surfaces
+- Install: `pnpm dlx shadcn@latest add @kumi/scroll-area`
+- Description: Base UI ScrollArea with fading overlay scrollbar thumb.
+- Dependencies: `@base-ui/react`
+- Registry Dependencies: `@kumi/utils`
+- Exports: `ScrollArea`, `ScrollAreaRoot`, `ScrollAreaViewport`, `ScrollAreaContent`, `ScrollAreaScrollbar`, `ScrollAreaThumb`, `ScrollAreaCorner`
+
+```tsx
+import { ScrollArea } from "@/components/ui/scroll-area";
+
+export function Example() {
+  return (
+    <ScrollArea className="h-48 w-72 rounded-lg bg-card ring-1 ring-border">
+      <div className="p-4">Long scrollable content…</div>
+    </ScrollArea>
+  );
+}
+```
+
+### Collapsible (`@kumi/collapsible`)
+
+- URL: https://wawans.github.io/kumi/components/collapsible
+- Registry: `@kumi/collapsible` (`registry:ui`)
+- Category: Layout & Surfaces
+- Install: `pnpm dlx shadcn@latest add @kumi/collapsible`
+- Description: Collapsible on Base UI with height animation.
+- Dependencies: `@base-ui/react`, `@phosphor-icons/react`
+- Registry Dependencies: `@kumi/utils`
+- Exports: `Collapsible`, `CollapsibleTrigger`, `CollapsibleContent`
+
+```tsx
+import {
+  Collapsible,
+  CollapsibleTrigger,
+  CollapsibleContent,
+} from "@/components/ui/collapsible";
+
+export function Example() {
+  return (
+    <Collapsible>
+      <CollapsibleTrigger>Advanced options</CollapsibleTrigger>
+      <CollapsibleContent>
+        <p className="pt-2 text-xs text-muted-foreground">
+          Hidden settings revealed when expanded.
+        </p>
+      </CollapsibleContent>
+    </Collapsible>
+  );
+}
+```
+
+### Accordion (`@kumi/accordion`)
+
+- URL: https://wawans.github.io/kumi/components/accordion
+- Registry: `@kumi/accordion` (`registry:ui`)
+- Category: Layout & Surfaces
+- Install: `pnpm dlx shadcn@latest add @kumi/accordion`
+- Description: Accordion on Base UI with height animation.
+- Dependencies: `@base-ui/react`, `@phosphor-icons/react`
+- Registry Dependencies: `@kumi/utils`
+- Exports: `Accordion`, `AccordionItem`, `AccordionTrigger`, `AccordionContent`
+
+```tsx
+import {
+  Accordion,
+  AccordionItem,
+  AccordionTrigger,
+  AccordionContent,
+} from "@/components/ui/accordion";
+
+export function Example() {
+  return (
+    <Accordion defaultValue={["item-1"]}>
+      <AccordionItem value="item-1">
+        <AccordionTrigger>What is Kumi UI?</AccordionTrigger>
+        <AccordionContent>
+          A compact React component library built on Base UI and Tailwind CSS.
+        </AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  );
+}
+```
+
+### Sidebar (`@kumi/sidebar`)
+
+- URL: https://wawans.github.io/kumi/components/sidebar
+- Registry: `@kumi/sidebar` (`registry:ui`)
+- Category: Navigation
+- Install: `pnpm dlx shadcn@latest add @kumi/sidebar`
+- Description: Composable desktop aside and mobile overlay sidebar with collapsible icon-rail mode and keyboard shortcut.
+- Dependencies: `@base-ui/react`, `@phosphor-icons/react`, `class-variance-authority`
+- Registry Dependencies: `@kumi/utils`, `@kumi/button`
+- Exports: `SidebarProvider`, `Sidebar`, `SidebarHeader`, `SidebarContent`, `SidebarFooter`, `SidebarGroup`, `SidebarGroupLabel`, `SidebarMenu`, `SidebarMenuItem`, `SidebarMenuButton`, `SidebarTrigger`, `SidebarRail`, `SidebarInset`, `useSidebar`, `sidebarMenuButtonVariants`
+
+```tsx
+import {
+  SidebarProvider,
+  Sidebar,
+  SidebarHeader,
+  SidebarContent,
+  SidebarGroup,
+  SidebarGroupLabel,
+  SidebarMenu,
+  SidebarMenuItem,
+  SidebarMenuButton,
+  SidebarTrigger,
+  SidebarInset,
+} from "@/components/ui/sidebar";
+
+export function Example() {
+  return (
+    <SidebarProvider>
+      <Sidebar>
+        <SidebarHeader>
+          <SidebarTrigger />
+        </SidebarHeader>
+        <SidebarContent>
+          <SidebarGroup>
+            <SidebarGroupLabel>App</SidebarGroupLabel>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton isActive>Overview</SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroup>
+        </SidebarContent>
+      </Sidebar>
+      <SidebarInset>Main content</SidebarInset>
+    </SidebarProvider>
+  );
+}
+```
+
+### Tabs (`@kumi/tabs`)
+
+- URL: https://wawans.github.io/kumi/components/tabs
+- Registry: `@kumi/tabs` (`registry:ui`)
+- Category: Navigation
+- Install: `pnpm dlx shadcn@latest add @kumi/tabs`
+- Description: Tabs on Base UI with recessed segmented and underline variants.
+- Dependencies: `@base-ui/react`, `class-variance-authority`
+- Registry Dependencies: `@kumi/utils`
+- Exports: `Tabs`, `TabsList`, `TabsTrigger`, `TabsContent`, `tabsListVariants`
+
+```tsx
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+
+export function Example() {
+  return (
+    <Tabs defaultValue="account">
+      <TabsList>
+        <TabsTrigger value="account">Account</TabsTrigger>
+        <TabsTrigger value="security">Security</TabsTrigger>
+      </TabsList>
+      <TabsContent value="account">Account settings</TabsContent>
+      <TabsContent value="security">Security preferences</TabsContent>
+    </Tabs>
+  );
+}
+```
+
+### Breadcrumbs (`@kumi/breadcrumbs`)
+
+- URL: https://wawans.github.io/kumi/components/breadcrumbs
+- Registry: `@kumi/breadcrumbs` (`registry:ui`)
+- Category: Navigation
+- Install: `pnpm dlx shadcn@latest add @kumi/breadcrumbs`
+- Description: Semantic breadcrumb navigation with Phosphor separators.
+- Dependencies: `@phosphor-icons/react`
+- Registry Dependencies: `@kumi/utils`
+- Exports: `Breadcrumbs`, `BreadcrumbList`, `BreadcrumbItem`, `BreadcrumbLink`, `BreadcrumbPage`, `BreadcrumbSeparator`, `BreadcrumbEllipsis`
+
+```tsx
+import {
+  Breadcrumbs,
+  BreadcrumbList,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbSeparator,
+  BreadcrumbPage,
+} from "@/components/ui/breadcrumbs";
+
+export function Example() {
+  return (
+    <Breadcrumbs>
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink href="/">Home</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbPage>Settings</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumbs>
+  );
+}
+```
+
+### Pagination (`@kumi/pagination`)
+
+- URL: https://wawans.github.io/kumi/components/pagination
+- Registry: `@kumi/pagination` (`registry:ui`)
+- Category: Navigation
+- Install: `pnpm dlx shadcn@latest add @kumi/pagination`
+- Description: Composable pagination controls on Button with page-range helper.
+- Dependencies: `@phosphor-icons/react`
+- Registry Dependencies: `@kumi/utils`, `@kumi/button`
+- Exports: `Pagination`, `PaginationContent`, `PaginationItem`, `PaginationButton`, `PaginationPrevious`, `PaginationNext`, `PaginationEllipsis`, `getPaginationRange`
+
+```tsx
+import {
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+  PaginationPrevious,
+  PaginationButton,
+  PaginationEllipsis,
+  PaginationNext,
+  getPaginationRange,
+} from "@/components/ui/pagination";
+
+export function Example() {
+  const range = getPaginationRange(1, 10);
+  return (
+    <Pagination>
+      <PaginationContent>
+        <PaginationItem><PaginationPrevious disabled /></PaginationItem>
+        {range.map((entry, i) => (
+          <PaginationItem key={i}>
+            {entry === "ellipsis" ? (
+              <PaginationEllipsis />
+            ) : (
+              <PaginationButton isActive={entry === 1}>{entry}</PaginationButton>
+            )}
+          </PaginationItem>
+        ))}
+        <PaginationItem><PaginationNext /></PaginationItem>
+      </PaginationContent>
+    </Pagination>
+  );
+}
+```
+
+### Link (`@kumi/link`)
+
+- URL: https://wawans.github.io/kumi/components/link
+- Registry: `@kumi/link` (`registry:ui`)
+- Category: Navigation
+- Install: `pnpm dlx shadcn@latest add @kumi/link`
+- Description: Styled anchor with optional external icon.
+- Dependencies: `@phosphor-icons/react`, `class-variance-authority`
+- Registry Dependencies: `@kumi/utils`
+- Exports: `Link`, `LinkExternalIcon`, `linkVariants`
+
+```tsx
+import { Link } from "@/components/ui/link";
+
+export function Example() {
+  return (
+    <p className="text-sm text-muted-foreground">
+      Read the <Link href="/docs">documentation</Link> or visit{" "}
+      <Link href="https://example.com" external>
+        external resources
+      </Link>.
+    </p>
+  );
+}
+```
+
+### Table of Contents (`@kumi/table-of-contents`)
+
+- URL: https://wawans.github.io/kumi/components/table-of-contents
+- Registry: `@kumi/table-of-contents` (`registry:ui`)
+- Category: Navigation
+- Install: `pnpm dlx shadcn@latest add @kumi/table-of-contents`
+- Description: Presentational section-navigation rail with optional groups and SSR-safe useTableOfContentsActiveId scrollspy hook.
+- Dependencies: none
+- Registry Dependencies: `@kumi/utils`
+- Exports: `TableOfContents`, `TableOfContentsTitle`, `TableOfContentsList`, `TableOfContentsItem`, `TableOfContentsGroup`, `useTableOfContentsActiveId`
+
+```tsx
+import {
+  TableOfContents,
+  useTableOfContentsActiveId,
+} from "@/components/ui/table-of-contents";
+
+export function Example() {
+  const { activeId, selectSection } = useTableOfContentsActiveId({
+    ids: ["intro", "setup", "api"],
+    offset: 72,
+  });
+
+  return (
+    <TableOfContents>
+      <TableOfContents.Title>On this page</TableOfContents.Title>
+      <TableOfContents.List>
+        <TableOfContents.Item
+          href="#intro"
+          active={activeId === "intro"}
+          onClick={() => selectSection("intro")}
+        >
+          Introduction
+        </TableOfContents.Item>
+      </TableOfContents.List>
+    </TableOfContents>
+  );
+}
+```
+
+### Dialog (`@kumi/dialog`)
+
+- URL: https://wawans.github.io/kumi/components/dialog
+- Registry: `@kumi/dialog` (`registry:ui`)
+- Category: Overlays & Actions
+- Install: `pnpm dlx shadcn@latest add @kumi/dialog`
+- Description: LayerDialog-inspired dialog on Base UI Dialog (portal + isolation layering).
+- Dependencies: `@base-ui/react`, `@phosphor-icons/react`
+- Registry Dependencies: `@kumi/utils`
+- Exports: `Dialog`, `DialogClose`, `DialogContent`, `DialogDescription`, `DialogFooter`, `DialogHeader`, `DialogOverlay`, `DialogPortal`, `DialogTitle`, `DialogTrigger`
+
+```tsx
+import {
+  Dialog,
+  DialogTrigger,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+  DialogClose,
+} from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+
+export function Example() {
+  return (
+    <Dialog>
+      <DialogTrigger render={<Button>Open dialog</Button>} />
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Project settings</DialogTitle>
+          <DialogDescription>Review or update general details.</DialogDescription>
+        </DialogHeader>
+        <DialogFooter>
+          <DialogClose render={<Button variant="secondary">Close</Button>} />
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+```
+
+### Layer Dialog (`@kumi/layer-dialog`)
+
+- URL: https://wawans.github.io/kumi/components/layer-dialog
+- Registry: `@kumi/layer-dialog` (`registry:ui`)
+- Category: Overlays & Actions
+- Install: `pnpm dlx shadcn@latest add @kumi/layer-dialog`
+- Description: Strict-composition dialog: sticky title frame, scrolling body, automatic Actions footer, and Alert mode.
+- Dependencies: `@base-ui/react`, `@phosphor-icons/react`, `class-variance-authority`
+- Registry Dependencies: `@kumi/utils`, `@kumi/button`, `@kumi/scroll-area`
+- Exports: `LayerDialog`, `LayerDialogRoot`, `LayerDialogAlert`, `LayerDialogTrigger`, `LayerDialogContent`, `LayerDialogTitle`, `LayerDialogDescription`, `LayerDialogBody`, `LayerDialogSeparator`, `LayerDialogActions`, `LayerDialogAction`, `layerDialogContentVariants`
+
+```tsx
+import { LayerDialog } from "@/components/ui/layer-dialog";
+import { Button } from "@/components/ui/button";
+
+export function Example() {
+  return (
+    <LayerDialog.Root>
+      <LayerDialog.Trigger render={<Button>Open dialog</Button>} />
+      <LayerDialog.Content>
+        <LayerDialog.Title>Invite member</LayerDialog.Title>
+        <LayerDialog.Description>Send an email invite to join this workspace.</LayerDialog.Description>
+        <LayerDialog.Body>…form fields…</LayerDialog.Body>
+        <LayerDialog.Actions dismissLabel="Cancel">
+          <LayerDialog.Action>Send invite</LayerDialog.Action>
+        </LayerDialog.Actions>
+      </LayerDialog.Content>
+    </LayerDialog.Root>
+  );
+}
+```
+
+### Sheet (`@kumi/sheet`)
+
+- URL: https://wawans.github.io/kumi/components/sheet
+- Registry: `@kumi/sheet` (`registry:ui`)
+- Category: Overlays & Actions
+- Install: `pnpm dlx shadcn@latest add @kumi/sheet`
+- Description: Slide-over side inspector drawer on Base UI Dialog with right/left/top/bottom placement, size presets, sticky header/footer, and scrollable body.
+- Dependencies: `@base-ui/react`, `@phosphor-icons/react`, `class-variance-authority`
+- Registry Dependencies: `@kumi/utils`
+- Exports: `Sheet`, `SheetBody`, `SheetClose`, `SheetContent`, `SheetDescription`, `SheetFooter`, `SheetHeader`, `SheetOverlay`, `SheetPortal`, `SheetTitle`, `SheetTrigger`, `sheetContentVariants`
+
+```tsx
+import {
+  Sheet,
+  SheetTrigger,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetDescription,
+  SheetBody,
+  SheetFooter,
+  SheetClose,
+} from "@/components/ui/sheet";
+import { Button } from "@/components/ui/button";
+
+export function Example() {
+  return (
+    <Sheet>
+      <SheetTrigger render={<Button>Open sheet</Button>} />
+      <SheetContent>
+        <SheetHeader>
+          <SheetTitle>Inspector</SheetTitle>
+          <SheetDescription>Review and edit resource metadata.</SheetDescription>
+        </SheetHeader>
+        <SheetBody>
+          <p className="text-sm text-muted-foreground">Drawer body content.</p>
+        </SheetBody>
+        <SheetFooter>
+          <SheetClose render={<Button variant="secondary">Close</Button>} />
+        </SheetFooter>
+      </SheetContent>
+    </Sheet>
+  );
+}
+```
+
+### Popover (`@kumi/popover`)
+
+- URL: https://wawans.github.io/kumi/components/popover
+- Registry: `@kumi/popover` (`registry:ui`)
+- Category: Overlays & Actions
+- Install: `pnpm dlx shadcn@latest add @kumi/popover`
+- Description: Popover on Base UI (portal + positioning).
+- Dependencies: `@base-ui/react`
+- Registry Dependencies: `@kumi/utils`
+- Exports: `Popover`, `PopoverTrigger`, `PopoverContent`, `PopoverTitle`, `PopoverDescription`, `PopoverClose`
+
+```tsx
+import {
+  Popover,
+  PopoverTrigger,
+  PopoverContent,
+  PopoverTitle,
+  PopoverDescription,
+} from "@/components/ui/popover";
+import { Button } from "@/components/ui/button";
+
+export function Example() {
+  return (
+    <Popover>
+      <PopoverTrigger render={<Button>Open popover</Button>} />
+      <PopoverContent>
+        <PopoverTitle>Quick info</PopoverTitle>
+        <PopoverDescription>Supporting details anchored to the trigger.</PopoverDescription>
+      </PopoverContent>
+    </Popover>
+  );
+}
+```
+
+### Dropdown Menu (`@kumi/dropdown-menu`)
+
+- URL: https://wawans.github.io/kumi/components/dropdown-menu
+- Registry: `@kumi/dropdown-menu` (`registry:ui`)
+- Category: Overlays & Actions
+- Install: `pnpm dlx shadcn@latest add @kumi/dropdown-menu`
+- Description: Dropdown menu on Base UI Menu with checkbox items.
+- Dependencies: `@base-ui/react`, `@phosphor-icons/react`
+- Registry Dependencies: `@kumi/utils`
+- Exports: `DropdownMenu`, `DropdownMenuTrigger`, `DropdownMenuContent`, `DropdownMenuItem`, `DropdownMenuLabel`, `DropdownMenuSeparator`, `DropdownMenuGroup`, `DropdownMenuCheckboxItem`, `DropdownMenuRadioGroup`, `DropdownMenuRadioItem`, `DropdownMenuSub`, `DropdownMenuSubTrigger`, `DropdownMenuSubContent`
+
+```tsx
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+} from "@/components/ui/dropdown-menu";
+import { Button } from "@/components/ui/button";
+
+export function Example() {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger render={<Button>Actions</Button>} />
+      <DropdownMenuContent>
+        <DropdownMenuItem>Rename</DropdownMenuItem>
+        <DropdownMenuItem>Duplicate</DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem variant="danger">Delete</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+```
+
+### Context Menu (`@kumi/context-menu`)
+
+- URL: https://wawans.github.io/kumi/components/context-menu
+- Registry: `@kumi/context-menu` (`registry:ui`)
+- Category: Overlays & Actions
+- Install: `pnpm dlx shadcn@latest add @kumi/context-menu`
+- Description: Pointer-anchored context menu on Base UI ContextMenu with shortcuts, checkbox/radio items, danger actions, and nested submenus.
+- Dependencies: `@base-ui/react`, `@phosphor-icons/react`
+- Registry Dependencies: `@kumi/utils`
+- Exports: `ContextMenu`, `ContextMenuTrigger`, `ContextMenuContent`, `ContextMenuItem`, `ContextMenuCheckboxItem`, `ContextMenuRadioGroup`, `ContextMenuRadioItem`, `ContextMenuSub`, `ContextMenuSubTrigger`, `ContextMenuSubContent`, `ContextMenuGroup`, `ContextMenuLabel`, `ContextMenuSeparator`, `ContextMenuShortcut`
+
+```tsx
+import {
+  ContextMenu,
+  ContextMenuTrigger,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuSeparator,
+  ContextMenuShortcut,
+} from "@/components/ui/context-menu";
+
+export function Example() {
+  return (
+    <ContextMenu>
+      <ContextMenuTrigger className="flex h-32 items-center justify-center rounded-md border border-dashed border-border">
+        Right-click here
+      </ContextMenuTrigger>
+      <ContextMenuContent>
+        <ContextMenuItem>
+          Rename
+          <ContextMenuShortcut>⌘R</ContextMenuShortcut>
+        </ContextMenuItem>
+        <ContextMenuItem>Duplicate</ContextMenuItem>
+        <ContextMenuSeparator />
+        <ContextMenuItem variant="danger">Delete</ContextMenuItem>
+      </ContextMenuContent>
+    </ContextMenu>
+  );
+}
+```
+
+### Toolbar (`@kumi/toolbar`)
+
+- URL: https://wawans.github.io/kumi/components/toolbar
+- Registry: `@kumi/toolbar` (`registry:ui`)
+- Category: Overlays & Actions
+- Install: `pnpm dlx shadcn@latest add @kumi/toolbar`
+- Description: Base UI Toolbar with roving focus across grouped controls.
+- Dependencies: `@base-ui/react`
+- Registry Dependencies: `@kumi/utils`
+- Exports: `Toolbar`, `ToolbarGroup`, `ToolbarButton`, `ToolbarLink`, `ToolbarInput`, `ToolbarSeparator`
+
+```tsx
+import {
+  Toolbar,
+  ToolbarGroup,
+  ToolbarButton,
+  ToolbarSeparator,
+  ToolbarLink,
+} from "@/components/ui/toolbar";
+
+export function Example() {
+  return (
+    <Toolbar aria-label="Editor actions">
+      <ToolbarGroup>
+        <ToolbarButton>Bold</ToolbarButton>
+        <ToolbarButton>Italic</ToolbarButton>
+      </ToolbarGroup>
+      <ToolbarSeparator />
+      <ToolbarLink href="#help">Help</ToolbarLink>
+    </Toolbar>
+  );
+}
+```
+
+### Alert (`@kumi/alert`)
+
+- URL: https://wawans.github.io/kumi/components/alert
+- Registry: `@kumi/alert` (`registry:ui`)
+- Category: Data & Feedback
+- Install: `pnpm dlx shadcn@latest add @kumi/alert`
+- Description: Banner-inspired status alert with auto icon per variant.
+- Dependencies: `@phosphor-icons/react`, `class-variance-authority`
+- Registry Dependencies: `@kumi/utils`
+- Exports: `Alert`, `alertVariants`
+
+```tsx
+import { Alert } from "@/components/ui/alert";
+
+export function Example() {
+  return (
+    <Alert variant="info" title="Heads up">
+      A new update is ready to install.
+    </Alert>
+  );
+}
+```
+
+### Banner (`@kumi/banner`)
+
+- URL: https://wawans.github.io/kumi/components/banner
+- Registry: `@kumi/banner` (`registry:ui`)
+- Category: Data & Feedback
+- Install: `pnpm dlx shadcn@latest add @kumi/banner`
+- Description: Full-width contextual inline message bar with semantic tint variants, compact size, and accent-aware Banner.Action controls.
+- Dependencies: `@phosphor-icons/react`, `class-variance-authority`
+- Registry Dependencies: `@kumi/utils`, `@kumi/button`
+- Exports: `Banner`, `BannerAction`, `bannerVariants`
+
+```tsx
+import { Banner } from "@/components/ui/banner";
+
+export function Example() {
+  return (
+    <Banner
+      variant="default"
+      title="Update available"
+      description="A new release is ready to install."
+      action={<Banner.Action>Update</Banner.Action>}
+    />
+  );
+}
+```
+
+### Badge (`@kumi/badge`)
+
+- URL: https://wawans.github.io/kumi/components/badge
+- Registry: `@kumi/badge` (`registry:ui`)
+- Category: Data & Feedback
+- Install: `pnpm dlx shadcn@latest add @kumi/badge`
+- Description: Badge with status tint variants (info/success/warning/danger).
+- Dependencies: `class-variance-authority`
+- Registry Dependencies: `@kumi/utils`
+- Exports: `Badge`, `badgeVariants`
+
+```tsx
+import { Badge } from "@/components/ui/badge";
+
+export function Example() {
+  return <Badge variant="success">Active</Badge>;
+}
+```
+
+### Avatar (`@kumi/avatar`)
+
+- URL: https://wawans.github.io/kumi/components/avatar
+- Registry: `@kumi/avatar` (`registry:ui`)
+- Category: Data & Feedback
+- Install: `pnpm dlx shadcn@latest add @kumi/avatar`
+- Description: Avatar (image + fallback) on Base UI.
+- Dependencies: `@base-ui/react`, `class-variance-authority`
+- Registry Dependencies: `@kumi/utils`
+- Exports: `Avatar`, `AvatarImage`, `AvatarFallback`, `avatarVariants`
+
+```tsx
+import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+
+export function Example() {
+  return (
+    <Avatar>
+      <AvatarImage src="https://i.pravatar.cc/72?img=12" alt="Ada Lovelace" />
+      <AvatarFallback>AL</AvatarFallback>
+    </Avatar>
+  );
+}
+```
+
+### Stat Card (`@kumi/stat-card`)
+
+- URL: https://wawans.github.io/kumi/components/stat-card
+- Registry: `@kumi/stat-card` (`registry:ui`)
+- Category: Data & Feedback
+- Install: `pnpm dlx shadcn@latest add @kumi/stat-card`
+- Description: Compact KPI and metric card with tabular numerals, semantic trend deltas (including inverse metrics), and zero-dependency SVG sparklines.
+- Dependencies: `@phosphor-icons/react`, `class-variance-authority`
+- Registry Dependencies: `@kumi/utils`
+- Exports: `StatCard`, `StatCardHeader`, `StatCardLabel`, `StatCardValue`, `StatCardDelta`, `StatCardDescription`, `StatCardSparkline`, `StatCardFooter`, `statCardVariants`, `statCardDeltaVariants`
+
+```tsx
+import {
+  StatCard,
+  StatCardHeader,
+  StatCardLabel,
+  StatCardValue,
+  StatCardDelta,
+  StatCardDescription,
+  StatCardSparkline,
+  StatCardFooter,
+} from "@/components/ui/stat-card";
+
+export function Example() {
+  return (
+    <StatCard>
+      <StatCardHeader>
+        <StatCardLabel>Requests / s</StatCardLabel>
+        <StatCardDelta trend="up">+12.4%</StatCardDelta>
+      </StatCardHeader>
+      <StatCardValue>14,280</StatCardValue>
+      <StatCardSparkline
+        data={[9800, 10400, 11200, 10900, 12100, 13450, 14280]}
+        tone="primary"
+        ariaLabel="Requests per second over the last 24 hours"
+      />
+      <StatCardFooter>
+        <span>Edge gateway</span>
+        <span>24h window</span>
+      </StatCardFooter>
+    </StatCard>
+  );
+}
+```
+
+### Table (`@kumi/table`)
+
+- URL: https://wawans.github.io/kumi/components/table
+- Registry: `@kumi/table` (`registry:ui`)
+- Category: Data & Feedback
+- Install: `pnpm dlx shadcn@latest add @kumi/table`
+- Description: Compact Table with hairline borders, elevated header, and density variants.
+- Dependencies: `class-variance-authority`
+- Registry Dependencies: `@kumi/utils`
+- Exports: `Table`, `TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead`, `TableCell`, `TableCaption`, `tableVariants`
+
+```tsx
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+} from "@/components/ui/table";
+
+export function Example() {
+  return (
+    <Table>
+      <TableHeader>
+        <TableRow>
+          <TableHead>Service</TableHead>
+          <TableHead>Status</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        <TableRow>
+          <TableCell>api-gateway</TableCell>
+          <TableCell>Active</TableCell>
+        </TableRow>
+      </TableBody>
+    </Table>
+  );
+}
+```
+
+### Progress (`@kumi/progress`)
+
+- URL: https://wawans.github.io/kumi/components/progress
+- Registry: `@kumi/progress` (`registry:ui`)
+- Category: Data & Feedback
+- Install: `pnpm dlx shadcn@latest add @kumi/progress`
+- Description: Progress bar on Base UI with status color variants.
+- Dependencies: `@base-ui/react`, `class-variance-authority`
+- Registry Dependencies: `@kumi/utils`
+- Exports: `Progress`, `progressIndicatorVariants`
+
+```tsx
+import { Progress } from "@/components/ui/progress";
+
+export function Example() {
+  return <Progress label="Uploading" value={65} />;
+}
+```
+
+### Meter (`@kumi/meter`)
+
+- URL: https://wawans.github.io/kumi/components/meter
+- Registry: `@kumi/meter` (`registry:ui`)
+- Category: Data & Feedback
+- Install: `pnpm dlx shadcn@latest add @kumi/meter`
+- Description: Meter gauge on Base UI with status color variants.
+- Dependencies: `@base-ui/react`, `class-variance-authority`
+- Registry Dependencies: `@kumi/utils`
+- Exports: `Meter`, `meterIndicatorVariants`
+
+```tsx
+import { Meter } from "@/components/ui/meter";
+
+export function Example() {
+  return <Meter label="Storage used" value={68} max={100} />;
+}
+```
+
+### Loader (`@kumi/loader`)
+
+- URL: https://wawans.github.io/kumi/components/loader
+- Registry: `@kumi/loader` (`registry:ui`)
+- Category: Data & Feedback
+- Install: `pnpm dlx shadcn@latest add @kumi/loader`
+- Description: Standalone spinning loader.
+- Dependencies: `@phosphor-icons/react`, `class-variance-authority`
+- Registry Dependencies: `@kumi/utils`
+- Exports: `Loader`, `loaderVariants`
+
+```tsx
+import { Loader } from "@/components/ui/loader";
+
+export function Example() {
+  return <Loader />;
+}
+```
+
+### Skeleton (`@kumi/skeleton`)
+
+- URL: https://wawans.github.io/kumi/components/skeleton
+- Registry: `@kumi/skeleton` (`registry:ui`)
+- Category: Data & Feedback
+- Install: `pnpm dlx shadcn@latest add @kumi/skeleton`
+- Description: Loading placeholder block.
+- Dependencies: none
+- Registry Dependencies: `@kumi/utils`
+- Exports: `Skeleton`
+
+```tsx
+import { Skeleton } from "@/components/ui/skeleton";
+
+export function Example() {
+  return (
+    <div className="grid gap-2">
+      <Skeleton className="h-4 w-48" />
+      <Skeleton className="h-4 w-32" />
+    </div>
+  );
+}
+```
+
+### Toast (`@kumi/toast`)
+
+- URL: https://wawans.github.io/kumi/components/toast
+- Registry: `@kumi/toast` (`registry:ui`)
+- Category: Data & Feedback
+- Install: `pnpm dlx shadcn@latest add @kumi/toast`
+- Description: Base UI Toast provider, viewport, queueing, and status-variant notifications.
+- Dependencies: `@base-ui/react`, `@phosphor-icons/react`, `class-variance-authority`
+- Registry Dependencies: `@kumi/utils`
+- Exports: `ToastProvider`, `ToastViewport`, `useToastManager`, `createToastManager`, `toastVariants`
+
+```tsx
+import { ToastProvider, useToastManager } from "@/components/ui/toast";
+import { Button } from "@/components/ui/button";
+
+// 1. Mount <ToastProvider> once near the root of your application.
+export function App({ children }: { children: React.ReactNode }) {
+  return <ToastProvider>{children}</ToastProvider>;
+}
+
+// 2. Trigger notifications from any nested component.
+export function SaveButton() {
+  const toastManager = useToastManager();
+  return (
+    <Button
+      onClick={() =>
+        toastManager.add({
+          type: "success",
+          title: "Changes saved",
+          description: "Your settings have been updated.",
+        })
+      }
+    >
+      Save
+    </Button>
+  );
+}
+```
+
+### Tooltip (`@kumi/tooltip`)
+
+- URL: https://wawans.github.io/kumi/components/tooltip
+- Registry: `@kumi/tooltip` (`registry:ui`)
+- Category: Data & Feedback
+- Install: `pnpm dlx shadcn@latest add @kumi/tooltip`
+- Description: Tooltip on Base UI with inverted-surface popup.
+- Dependencies: `@base-ui/react`
+- Registry Dependencies: `@kumi/utils`
+- Exports: `Tooltip`, `TooltipTrigger`, `TooltipContent`, `TooltipProvider`
+
+```tsx
+import {
+  TooltipProvider,
+  Tooltip,
+  TooltipTrigger,
+  TooltipContent,
+} from "@/components/ui/tooltip";
+import { Button } from "@/components/ui/button";
+
+// Mount <TooltipProvider> once near your app root so tooltips share open/close timing.
+export function Example() {
+  return (
+    <TooltipProvider delay={300}>
+      <Tooltip>
+        <TooltipTrigger render={<Button>Hover me</Button>} />
+        <TooltipContent>Short contextual hint</TooltipContent>
+      </Tooltip>
+    </TooltipProvider>
+  );
+}
+```
+
+### Empty (`@kumi/empty`)
+
+- URL: https://wawans.github.io/kumi/components/empty
+- Registry: `@kumi/empty` (`registry:ui`)
+- Category: Data & Feedback
+- Install: `pnpm dlx shadcn@latest add @kumi/empty`
+- Description: Empty state composition: icon, title, description, action.
+- Dependencies: none
+- Registry Dependencies: `@kumi/utils`
+- Exports: `Empty`
+
+```tsx
+import { TrayIcon } from "@phosphor-icons/react";
+import { Empty } from "@/components/ui/empty";
+import { Button } from "@/components/ui/button";
+
+export function Example() {
+  return (
+    <Empty
+      icon={<TrayIcon aria-hidden />}
+      title="No deployments yet"
+      description="Deployments will appear here once you push your first release."
+    >
+      <Button size="sm" variant="primary">Create deployment</Button>
+    </Empty>
+  );
+}
+```
+
+### Text (`@kumi/text`)
+
+- URL: https://wawans.github.io/kumi/components/text
+- Registry: `@kumi/text` (`registry:ui`)
+- Category: Data & Feedback
+- Install: `pnpm dlx shadcn@latest add @kumi/text`
+- Description: Typed typography primitive with semantic element defaults.
+- Dependencies: `class-variance-authority`
+- Registry Dependencies: `@kumi/utils`
+- Exports: `Text`, `textVariants`
+
+```tsx
+import { Text } from "@/components/ui/text";
+
+export function Example() {
+  return (
+    <div className="grid gap-1">
+      <Text variant="heading2">Workspace settings</Text>
+      <Text variant="secondary">Manage billing, members, and default regions.</Text>
+    </div>
+  );
+}
+```
+
+### Kbd (`@kumi/kbd`)
+
+- URL: https://wawans.github.io/kumi/components/kbd
+- Registry: `@kumi/kbd` (`registry:ui`)
+- Category: Data & Feedback
+- Install: `pnpm dlx shadcn@latest add @kumi/kbd`
+- Description: Keyboard key cap.
+- Dependencies: none
+- Registry Dependencies: `@kumi/utils`
+- Exports: `Kbd`
+
+```tsx
+import { Kbd } from "@/components/ui/kbd";
+
+export function Example() {
+  return (
+    <span className="inline-flex items-center gap-1 text-sm">
+      Press <Kbd>⌘K</Kbd> to search
+    </span>
+  );
+}
+```
+
+### Clipboard Text (`@kumi/clipboard-text`)
+
+- URL: https://wawans.github.io/kumi/components/clipboard-text
+- Registry: `@kumi/clipboard-text` (`registry:ui`)
+- Category: Utilities & Code
+- Install: `pnpm dlx shadcn@latest add @kumi/clipboard-text`
+- Description: Block monospace copy surface with optional header and copy feedback.
+- Dependencies: `@phosphor-icons/react`
+- Registry Dependencies: `@kumi/utils`, `@kumi/button`
+- Exports: `ClipboardText`
+
+```tsx
+import { ClipboardText } from "@/components/ui/clipboard-text";
+
+export function Example() {
+  return (
+    <ClipboardText
+      title="Install package"
+      text="pnpm dlx shadcn@latest add @kumi/button"
+    />
+  );
+}
+```
+
+### Inline Copy Text (`@kumi/inline-copy-text`)
+
+- URL: https://wawans.github.io/kumi/components/inline-copy-text
+- Registry: `@kumi/inline-copy-text` (`registry:ui`)
+- Category: Utilities & Code
+- Install: `pnpm dlx shadcn@latest add @kumi/inline-copy-text`
+- Description: Copyable inline text with copy feedback.
+- Dependencies: `@phosphor-icons/react`
+- Registry Dependencies: `@kumi/utils`, `@kumi/button`
+- Exports: `InlineCopyText`
+
+```tsx
+import { InlineCopyText } from "@/components/ui/inline-copy-text";
+
+export function Example() {
+  return (
+    <p className="text-sm">
+      Install into your app:{" "}
+      <InlineCopyText text="pnpm dlx shadcn@latest add @kumi/button" />
+    </p>
+  );
+}
+```
+
+### Code Highlighted (`@kumi/code-highlighted`)
+
+- URL: https://wawans.github.io/kumi/components/code-highlighted
+- Registry: `@kumi/code-highlighted` (`registry:ui`)
+- Category: Utilities & Code
+- Install: `pnpm dlx shadcn@latest add @kumi/code-highlighted`
+- Description: WASM-free Shiki syntax highlighter (shiki/core + JS regex engine) with dual light/dark themes, line numbers, line highlights, and copy button.
+- Dependencies: `shiki`, `@phosphor-icons/react`, `class-variance-authority`
+- Registry Dependencies: `@kumi/utils`, `@kumi/button`
+- Exports: `ShikiProvider`, `CodeHighlighted`, `useShikiHighlighter`, `codeHighlightedVariants`
+
+```tsx
+import { CodeHighlighted, ShikiProvider } from "@/components/ui/code-highlighted";
+
+export function Example() {
+  return (
+    <ShikiProvider languages={["typescript", "bash", "json"]}>
+      <CodeHighlighted
+        title="src/handler.ts"
+        lang="typescript"
+        code={`export const greeting: string = "Hello, Kumi";`}
+        showLineNumbers
+        showCopyButton
+      />
+    </ShikiProvider>
+  );
+}
+```
+
+### Diff Viewer (`@kumi/diff-viewer`)
+
+- URL: https://wawans.github.io/kumi/components/diff-viewer
+- Registry: `@kumi/diff-viewer` (`registry:ui`)
+- Category: Utilities & Code
+- Install: `pnpm dlx shadcn@latest add @kumi/diff-viewer`
+- Description: Standalone unified and side-by-side split code diff viewer with collapsible file cards, status badges, line numbers, and hunk headers.
+- Dependencies: `@phosphor-icons/react`
+- Registry Dependencies: `@kumi/utils`, `@kumi/badge`, `@kumi/button`, `@kumi/empty`, `@kumi/layer-card`
+- Exports: `DiffViewer`
+
+```tsx
+import { DiffViewer, type DiffFile } from "@/components/ui/diff-viewer";
+
+const files: DiffFile[] = [
+  {
+    path: "src/index.ts",
+    status: "modified",
+    lines: [
+      { type: "hunk", content: "@@ -1,2 +1,2 @@" },
+      { type: "del", oldLine: 1, content: "export const version = '0.9.0';" },
+      { type: "add", newLine: 1, content: "export const version = '1.0.0';" },
+    ],
+  },
+];
+
+export function Example() {
+  return <DiffViewer files={files} />;
+}
+```
+
+### File Tree (`@kumi/file-tree`)
+
+- URL: https://wawans.github.io/kumi/components/file-tree
+- Registry: `@kumi/file-tree` (`registry:ui`)
+- Category: Utilities & Code
+- Install: `pnpm dlx shadcn@latest add @kumi/file-tree`
+- Description: Accessible WAI-ARIA hierarchical file and directory explorer with search filtering, controlled expansion, and roving-tabindex keyboard navigation.
+- Dependencies: `@phosphor-icons/react`
+- Registry Dependencies: `@kumi/utils`, `@kumi/badge`
+- Exports: `FileTree`, `buildFileTree`
+
+```tsx
+import * as React from "react";
+import { FileTree, type FileTreeItem } from "@/components/ui/file-tree";
+
+const items: FileTreeItem[] = [
+  { path: "src/index.ts" },
+  { path: "src/routes/auth.ts" },
+  { path: "README.md" },
+];
+
+export function Example() {
+  const [selected, setSelected] = React.useState("src/index.ts");
+  return (
+    <FileTree
+      items={items}
+      defaultExpandAll
+      selectedPath={selected}
+      onSelect={(path) => setSelected(path)}
+    />
+  );
+}
+```
+
+### Chart (`@kumi/chart`)
+
+- URL: https://wawans.github.io/kumi/components/chart
+- Registry: `@kumi/chart` (`registry:ui`)
+- Category: Utilities & Code
+- Install: `pnpm dlx shadcn@latest add @kumi/chart`
+- Description: shadcn-compatible Recharts wrapper (ChartContainer, ChartTooltip, ChartLegend) styled with Kumi CSS-variable color tokens.
+- Dependencies: `recharts`
+- Registry Dependencies: `@kumi/utils`
+- Exports: `ChartContainer`, `ChartTooltip`, `ChartTooltipContent`, `ChartLegend`, `ChartLegendContent`, `ChartStyle`
+
+```tsx
+import { Area, AreaChart, CartesianGrid, XAxis } from "recharts";
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  type ChartConfig,
+} from "@/components/ui/chart";
+
+const chartConfig = {
+  requests: { label: "Requests", color: "var(--color-chart-1)" },
+} satisfies ChartConfig;
+
+export function Example({ data }: { data: { time: string; requests: number }[] }) {
+  return (
+    <ChartContainer config={chartConfig} className="h-56 w-full">
+      <AreaChart data={data}>
+        <CartesianGrid vertical={false} />
+        <XAxis dataKey="time" tickLine={false} axisLine={false} />
+        <ChartTooltip content={<ChartTooltipContent />} />
+        <Area dataKey="requests" stroke="var(--color-requests)" fill="var(--color-requests)" />
+      </AreaChart>
+    </ChartContainer>
+  );
+}
+```
+
+### Flow (`@kumi/flow`)
+
+- URL: https://wawans.github.io/kumi/components/flow
+- Registry: `@kumi/flow` (`registry:ui`)
+- Category: Utilities & Code
+- Install: `pnpm dlx shadcn@latest add @kumi/flow`
+- Description: Directed workflow/architecture diagram with automatic SVG connectors, parallel branches, nested lists, anchors, disabled dimming, and drag-to-pan.
+- Dependencies: none
+- Registry Dependencies: `@kumi/utils`
+- Exports: `Flow`, `FlowNode`, `FlowParallel`, `FlowList`, `FlowAnchor`
+
+```tsx
+import { Flow } from "@/components/ui/flow";
+
+export function Example() {
+  return (
+    <Flow align="center">
+      <Flow.Node>Trigger</Flow.Node>
+      <Flow.Parallel>
+        <Flow.Node>Validate</Flow.Node>
+        <Flow.Node>Enrich</Flow.Node>
+      </Flow.Parallel>
+      <Flow.Node>Deliver</Flow.Node>
+    </Flow>
+  );
+}
+```
+
+## 6. Blocks (9 items)
+
+### Page Header (`@kumi/page-header`)
+
+- URL: https://wawans.github.io/kumi/blocks/page-header
+- Registry: `@kumi/page-header` (`registry:block`)
+- Category: Blocks
+- Install: `pnpm dlx shadcn@latest add @kumi/page-header`
+- Description: Page header block with breadcrumbs, title, description, actions, and bottom divider.
+- Dependencies: none
+- Registry Dependencies: `@kumi/utils`, `@kumi/separator`
+- Exports: `PageHeader`, `PageHeaderRow`, `PageHeaderHeading`, `PageHeaderTitle`, `PageHeaderDescription`, `PageHeaderActions`
+
+```tsx
+import { Button } from "@/components/ui/button";
+import {
+  PageHeader,
+  PageHeaderActions,
+  PageHeaderDescription,
+  PageHeaderHeading,
+  PageHeaderRow,
+  PageHeaderTitle,
+} from "@/components/ui/page-header";
+
+export function Example() {
+  return (
+    <PageHeader>
+      <PageHeaderRow>
+        <PageHeaderHeading>
+          <PageHeaderTitle>Deployments</PageHeaderTitle>
+          <PageHeaderDescription>
+            Inspect live builds, preview URLs, and rollback history.
+          </PageHeaderDescription>
+        </PageHeaderHeading>
+        <PageHeaderActions>
+          <Button size="sm" variant="primary">New deployment</Button>
+        </PageHeaderActions>
+      </PageHeaderRow>
+    </PageHeader>
+  );
+}
+```
+
+### Resource List (`@kumi/resource-list`)
+
+- URL: https://wawans.github.io/kumi/blocks/resource-list
+- Registry: `@kumi/resource-list` (`registry:block`)
+- Category: Blocks
+- Install: `pnpm dlx shadcn@latest add @kumi/resource-list`
+- Description: Composable resource listing page block with header, toolbar, primary content area, sticky aside, and pagination footer.
+- Dependencies: none
+- Registry Dependencies: `@kumi/utils`, `@kumi/separator`
+- Exports: `ResourceList`, `ResourceListHeader`, `ResourceListToolbar`, `ResourceListContent`, `ResourceListAside`, `ResourceListFooter`
+
+```tsx
+import { DatabaseIcon, PlusIcon } from "@phosphor-icons/react";
+import { Button } from "@/components/ui/button";
+import {
+  ResourceList,
+  ResourceListContent,
+  ResourceListFooter,
+  ResourceListHeader,
+  ResourceListToolbar,
+} from "@/components/ui/resource-list";
+
+export function Example() {
+  return (
+    <ResourceList>
+      <ResourceListHeader
+        icon={<DatabaseIcon aria-hidden />}
+        title="Databases"
+        description="Managed relational databases replicated close to your users."
+        actions={<Button variant="primary" size="sm" icon={<PlusIcon aria-hidden />}>Create</Button>}
+      />
+      <ResourceListToolbar>{/* Search and filters */}</ResourceListToolbar>
+      <ResourceListContent>{/* Table or cards */}</ResourceListContent>
+      <ResourceListFooter>{/* Pagination */}</ResourceListFooter>
+    </ResourceList>
+  );
+}
+```
+
+### Delete Resource (`@kumi/delete-resource`)
+
+- URL: https://wawans.github.io/kumi/blocks/delete-resource
+- Registry: `@kumi/delete-resource` (`registry:block`)
+- Category: Blocks
+- Install: `pnpm dlx shadcn@latest add @kumi/delete-resource`
+- Description: Typed-confirmation destructive dialog block composing LayerDialog.Alert, Alert, Field, InlineCopyText, and Input.
+- Dependencies: none
+- Registry Dependencies: `@kumi/layer-dialog`, `@kumi/alert`, `@kumi/field`, `@kumi/inline-copy-text`, `@kumi/input`
+- Exports: `DeleteResourceDialog`, `DeleteResource`
+
+```tsx
+import { Button } from "@/components/ui/button";
+import { DeleteResourceDialog } from "@/components/ui/delete-resource";
+
+export function Example() {
+  return (
+    <DeleteResourceDialog
+      resourceName="api-gateway-prod"
+      resourceType="service"
+      onConfirm={async () => {
+        await deleteService("api-gateway-prod");
+      }}
+      trigger={<Button variant="secondary-destructive">Delete service</Button>}
+    />
+  );
+}
+```
+
+### Data Table (`@kumi/data-table`)
+
+- URL: https://wawans.github.io/kumi/blocks/data-table
+- Registry: `@kumi/data-table` (`registry:block`)
+- Category: Blocks
+- Install: `pnpm dlx shadcn@latest add @kumi/data-table`
+- Description: TanStack Table v9 dashboard data table block with search, sorting, multi-select faceted filters, column visibility, row selection + bulk actions, and pagination.
+- Dependencies: `@phosphor-icons/react`, `@tanstack/react-table`
+- Registry Dependencies: `@kumi/utils`, `@kumi/badge`, `@kumi/button`, `@kumi/checkbox`, `@kumi/dropdown-menu`, `@kumi/empty`, `@kumi/input-group`, `@kumi/table`
+- Exports: `dataTableFeatures`, `DataTable`, `DataTableColumnHeader`
+
+```tsx
+import {
+  DataTable,
+  DataTableColumnHeader,
+  type DataTableColumnDef,
+} from "@/components/ui/data-table";
+
+interface Service {
+  id: string;
+  name: string;
+  status: string;
+}
+
+const columns: DataTableColumnDef<Service>[] = [
+  {
+    accessorKey: "name",
+    header: ({ column }) => (
+      <DataTableColumnHeader column={column} title="Service" />
+    ),
+  },
+  { accessorKey: "status", header: "Status" },
+];
+
+export function Example({ data }: { data: Service[] }) {
+  return (
+    <DataTable
+      data={data}
+      columns={columns}
+      getRowId={(row) => row.id}
+      searchable
+    />
+  );
+}
+```
+
+### Artifacts (`@kumi/artifacts`)
+
+- URL: https://wawans.github.io/kumi/blocks/artifacts
+- Registry: `@kumi/artifacts` (`registry:block`)
+- Category: Blocks
+- Install: `pnpm dlx shadcn@latest add @kumi/artifacts`
+- Description: Generic Git/repository browser block with repo list, file tree + fuzzy finder, Shiki previews, commit log, unified/split diff viewer, Compare tab, and clone/fork/delete actions.
+- Dependencies: `@phosphor-icons/react`
+- Registry Dependencies: `@kumi/utils`, `@kumi/avatar`, `@kumi/badge`, `@kumi/breadcrumbs`, `@kumi/button`, `@kumi/clipboard-text`, `@kumi/code-highlighted`, `@kumi/delete-resource`, `@kumi/diff-viewer`, `@kumi/empty`, `@kumi/file-tree`, `@kumi/inline-copy-text`, `@kumi/input-group`, `@kumi/kbd`, `@kumi/layer-card`, `@kumi/popover`, `@kumi/scroll-area`, `@kumi/select`, `@kumi/tabs`
+- Exports: `Artifacts`, `ArtifactsDiff`
+
+```tsx
+import { Artifacts, type ArtifactRepo } from "@/components/ui/artifacts";
+
+export function Example({ repos }: { repos: ArtifactRepo[] }) {
+  return (
+    <Artifacts
+      repos={repos}
+      defaultLocation={null}
+      onForkRepo={(repo) => console.log("Fork", repo.name)}
+    />
+  );
+}
+```
+
+### Console Shell (`@kumi/console-shell`)
+
+- URL: https://wawans.github.io/kumi/blocks/console-shell
+- Registry: `@kumi/console-shell` (`registry:block`)
+- Category: Blocks
+- Install: `pnpm dlx shadcn@latest add @kumi/console-shell`
+- Description: Full-page developer dashboard shell composing Sidebar, CommandPalette, PageHeader, 4-up StatCard KPI row, Recharts timeseries chart, and DataTable.
+- Dependencies: `@phosphor-icons/react`, `recharts`
+- Registry Dependencies: `@kumi/utils`, `@kumi/badge`, `@kumi/button`, `@kumi/chart`, `@kumi/command-palette`, `@kumi/data-table`, `@kumi/kbd`, `@kumi/layer-card`, `@kumi/page-header`, `@kumi/sidebar`, `@kumi/stat-card`
+- Exports: `DEFAULT_CONSOLE_KPIS`, `DEFAULT_CONSOLE_TRAFFIC`, `DEFAULT_CONSOLE_DEPLOYMENTS`, `ConsoleShell`
+
+```tsx
+import { ConsoleShell } from "@/components/ui/console-shell";
+
+export function DashboardPage() {
+  return (
+    <ConsoleShell
+      workspaceName="acme-cloud"
+      environment="Production"
+    />
+  );
+}
+```
+
+### Settings Page (`@kumi/settings-page`)
+
+- URL: https://wawans.github.io/kumi/blocks/settings-page
+- Registry: `@kumi/settings-page` (`registry:block`)
+- Category: Blocks
+- Install: `pnpm dlx shadcn@latest add @kumi/settings-page`
+- Description: Settings and API tokens workspace composing PageHeader, Tabs (General, API Tokens, Danger Zone), LayerCard, Field, SensitiveInput, ClipboardText, and DeleteResourceDialog.
+- Dependencies: `@phosphor-icons/react`
+- Registry Dependencies: `@kumi/utils`, `@kumi/badge`, `@kumi/banner`, `@kumi/button`, `@kumi/clipboard-text`, `@kumi/delete-resource`, `@kumi/field`, `@kumi/inline-copy-text`, `@kumi/input`, `@kumi/layer-card`, `@kumi/page-header`, `@kumi/sensitive-input`, `@kumi/switch`, `@kumi/tabs`
+- Exports: `DEFAULT_API_TOKENS`, `SettingsPage`
+
+```tsx
+import { SettingsPage } from "@/components/ui/settings-page";
+
+export function WorkspaceSettingsRoute() {
+  return (
+    <SettingsPage
+      workspaceName="Acme Cloud"
+      workspaceSlug="acme-cloud"
+      onSaveGeneral={(values) => console.log("Saved", values)}
+      onDeleteWorkspace={() => console.log("Deleted")}
+    />
+  );
+}
+```
+
+### Resource Inspector (`@kumi/resource-inspector`)
+
+- URL: https://wawans.github.io/kumi/blocks/resource-inspector
+- Registry: `@kumi/resource-inspector` (`registry:block`)
+- Category: Blocks
+- Install: `pnpm dlx shadcn@latest add @kumi/resource-inspector`
+- Description: Master-detail resource inspector composing ResourceList, search filter, slide-over Sheet drawer, Overview/Config/Diff Tabs, CodeHighlighted, and DiffViewer.
+- Dependencies: `@phosphor-icons/react`
+- Registry Dependencies: `@kumi/utils`, `@kumi/badge`, `@kumi/button`, `@kumi/code-highlighted`, `@kumi/diff-viewer`, `@kumi/empty`, `@kumi/inline-copy-text`, `@kumi/input-group`, `@kumi/resource-list`, `@kumi/sheet`, `@kumi/table`, `@kumi/tabs`
+- Exports: `DEFAULT_INSPECTOR_RESOURCES`, `ResourceInspector`
+
+```tsx
+import { ResourceInspector } from "@/components/ui/resource-inspector";
+
+export function Example() {
+  return <ResourceInspector />;
+}
+```
+
+### Form Patterns (`@kumi/form-patterns`)
+
+- URL: https://wawans.github.io/kumi/blocks/form-patterns
+- Registry: `@kumi/form-patterns` (`registry:block`)
+- Category: Blocks
+- Install: `pnpm dlx shadcn@latest add @kumi/form-patterns`
+- Description: Multi-section schema-validated form template composing LayerCard, Field, Input, Textarea, Select, Switch, TagInput, SensitiveInput, error summary Banner, and dirty-state save bar.
+- Dependencies: `@phosphor-icons/react`
+- Registry Dependencies: `@kumi/utils`, `@kumi/banner`, `@kumi/button`, `@kumi/field`, `@kumi/input`, `@kumi/layer-card`, `@kumi/select`, `@kumi/sensitive-input`, `@kumi/switch`, `@kumi/tag-input`, `@kumi/textarea`
+- Exports: `FormPatterns`, `validateServiceConfig`
+
+```tsx
+import { FormPatterns } from "@/components/ui/form-patterns";
+
+export function Example() {
+  return (
+    <FormPatterns
+      onSubmit={async (values) => {
+        await fetch("/api/services", {
+          method: "POST",
+          body: JSON.stringify(values),
+        });
+      }}
+    />
+  );
+}
+```

@@ -38,6 +38,11 @@ export const GUIDES: GuideItem[] = [
     description: "Browse and filter all Kumi UI components and blocks.",
   },
   {
+    path: "/blocks",
+    title: "Blocks",
+    description: "Full-page templates and composed console blocks.",
+  },
+  {
     path: "/llms.txt",
     title: "llms.txt",
     description: "Machine-readable plain-text catalog of Kumi docs and all registry items.",
@@ -78,9 +83,14 @@ export const CATEGORIES: CategoryMeta[] = [
     description: "Tables, badges, alerts, progress indicators, toasts, tooltips, empty states, and typography.",
   },
   {
-    id: "utilities-blocks",
-    label: "Utilities, Code & Blocks",
-    description: "Clipboard helpers, syntax-highlighted code, charts, flow diagrams, and composed blocks.",
+    id: "utilities-code",
+    label: "Utilities & Code",
+    description: "Clipboard helpers, syntax-highlighted code, diffs, file trees, charts, and flow diagrams.",
+  },
+  {
+    id: "blocks",
+    label: "Blocks",
+    description: "Composed dashboard blocks and full-page console templates.",
   },
 ];
 
@@ -133,14 +143,13 @@ const CATEGORY_BY_SLUG: Record<string, CategoryId> = {
   "context-menu": "overlays-actions",
   toolbar: "overlays-actions",
 
-  // Data & Feedback (16)
+  // Data & Feedback (15)
   alert: "data-feedback",
   banner: "data-feedback",
   badge: "data-feedback",
   avatar: "data-feedback",
   "stat-card": "data-feedback",
   table: "data-feedback",
-  "data-table": "data-feedback",
   progress: "data-feedback",
   meter: "data-feedback",
   loader: "data-feedback",
@@ -151,18 +160,25 @@ const CATEGORY_BY_SLUG: Record<string, CategoryId> = {
   text: "data-feedback",
   kbd: "data-feedback",
 
-  // Utilities, Code & Blocks (11)
-  "clipboard-text": "utilities-blocks",
-  "inline-copy-text": "utilities-blocks",
-  "code-highlighted": "utilities-blocks",
-  "diff-viewer": "utilities-blocks",
-  "file-tree": "utilities-blocks",
-  chart: "utilities-blocks",
-  flow: "utilities-blocks",
-  "page-header": "utilities-blocks",
-  "resource-list": "utilities-blocks",
-  "delete-resource": "utilities-blocks",
-  artifacts: "utilities-blocks",
+  // Utilities & Code (7)
+  "clipboard-text": "utilities-code",
+  "inline-copy-text": "utilities-code",
+  "code-highlighted": "utilities-code",
+  "diff-viewer": "utilities-code",
+  "file-tree": "utilities-code",
+  chart: "utilities-code",
+  flow: "utilities-code",
+
+  // Blocks (9)
+  "page-header": "blocks",
+  "resource-list": "blocks",
+  "delete-resource": "blocks",
+  "data-table": "blocks",
+  artifacts: "blocks",
+  "console-shell": "blocks",
+  "settings-page": "blocks",
+  "resource-inspector": "blocks",
+  "form-patterns": "blocks",
 };
 
 const ALIASES_BY_SLUG: Record<string, string[]> = {
@@ -185,6 +201,10 @@ const ALIASES_BY_SLUG: Record<string, string[]> = {
   "table-of-contents": ["toc", "scrollspy", "outline"],
   "resource-list": ["list", "directory", "rows"],
   artifacts: ["git", "repo", "diff", "files", "tree"],
+  "console-shell": ["dashboard", "app shell", "layout", "template", "console", "admin"],
+  "settings-page": ["settings", "api keys", "tokens", "danger zone", "workspace", "template"],
+  "resource-inspector": ["master-detail", "drawer", "inspector", "sheet", "template"],
+  "form-patterns": ["form", "validation", "zod", "react-hook-form", "schema", "template"],
   textarea: ["input-area", "InputArea", "multiline"],
   toast: ["notification", "snackbar", "banner"],
   alert: ["banner", "callout", "notice"],
@@ -223,7 +243,9 @@ export const COMPONENTS: ComponentCatalogItem[] = rawItems
       item.type === "registry:ui" || item.type === "registry:block",
   )
   .map((item) => {
-    const category = CATEGORY_BY_SLUG[item.name] ?? "utilities-blocks";
+    const category =
+      CATEGORY_BY_SLUG[item.name] ??
+      (item.type === "registry:block" ? "blocks" : "utilities-code");
     return {
       slug: item.name,
       title: item.title ?? item.name,
@@ -246,6 +268,22 @@ export const COMPONENTS: ComponentCatalogItem[] = rawItems
       (slugOrderInCategory.get(b.slug) ?? 999)
     );
   });
+
+export const UI_COMPONENTS: ComponentCatalogItem[] = COMPONENTS.filter(
+  (item) => item.type === "registry:ui",
+);
+
+export const BLOCKS: ComponentCatalogItem[] = COMPONENTS.filter(
+  (item) => item.type === "registry:block",
+);
+
+export function getItemPath(
+  item: Pick<ComponentCatalogItem, "slug" | "type">,
+): string {
+  return item.type === "registry:block"
+    ? `/blocks/${item.slug}`
+    : `/components/${item.slug}`;
+}
 
 const COMPONENT_MAP = new Map<string, ComponentCatalogItem>(
   COMPONENTS.map((item) => [item.slug, item]),

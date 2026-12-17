@@ -1,6 +1,7 @@
 import { MoonIcon, SunIcon } from "@phosphor-icons/react";
 
 import { useTheme } from "@/components/ThemeContext";
+import { ThemeCustomizer } from "@/components/ThemeCustomizer";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -112,6 +113,21 @@ export function TokensPage() {
           </PageHeaderActions>
         </PageHeaderRow>
       </PageHeader>
+
+      {/* Interactive OKLCH Theme Customizer */}
+      <section id="customizer" className="grid gap-3">
+        <div className="grid gap-1">
+          <h2 className="text-base font-semibold tracking-tight text-foreground">
+            Interactive theme customizer
+          </h2>
+          <p className="text-xs text-muted-foreground">
+            Tune OKLCH brand accent hue, chroma, and border radius with live
+            scoped previews, optional site-wide apply, and paste-ready{" "}
+            <code className="font-mono">globals.css</code> overrides.
+          </p>
+        </div>
+        <ThemeCustomizer />
+      </section>
 
       {/* Surface Hierarchy Visualizer */}
       <section className="grid gap-3">

@@ -13,7 +13,7 @@ overrides inside components.
 
 - **Docs & Showcase:** https://wawans.github.io/kumi/
 - **Registry Endpoint:** `https://wawans.github.io/kumi/r/{name}.json`
-- **Plain-Text Catalog (`llms.txt`):** https://wawans.github.io/kumi/llms.txt
+- **Plain-Text Catalog (`llms.txt` / `llms-full.txt`):** https://wawans.github.io/kumi/llms.txt · https://wawans.github.io/kumi/llms-full.txt
 - **Design System Notes:** [DESIGN.md](DESIGN.md)
 
 ## Installation
@@ -52,10 +52,12 @@ project so you own and can edit the source — there is no runtime Kumi package.
    - `@kumi/utils` provides `cn()` at `@/lib/utils` and is pulled in
      automatically as a registry dependency.
 
-## Catalog (67 items)
+## Catalog (71 items)
 
-Includes **2** foundation items, **60** UI components, and **5** composed
-blocks (`page-header`, `resource-list`, `delete-resource`, `data-table`, `artifacts`).
+Includes **2** foundation items, **60** UI components, and **9** composed
+blocks & page templates (`page-header`, `resource-list`, `delete-resource`,
+`data-table`, `artifacts`, `console-shell`, `settings-page`,
+`resource-inspector`, `form-patterns`).
 
 | Category | Count | Items |
 | --- | ---: | --- |
@@ -65,8 +67,9 @@ blocks (`page-header`, `resource-list`, `delete-resource`, `data-table`, `artifa
 | **Layout & Surfaces** | 7 | `card`, `layer-card`, `grid`, `separator`, `scroll-area`, `collapsible`, `accordion` |
 | **Navigation** | 6 | `sidebar`, `tabs`, `breadcrumbs`, `pagination`, `link`, `table-of-contents` |
 | **Overlays & Actions** | 7 | `dialog`, `layer-dialog`, `sheet`, `popover`, `dropdown-menu`, `context-menu`, `toolbar` |
-| **Data & Feedback** | 16 | `alert`, `banner`, `badge`, `avatar`, `stat-card`, `table`, `data-table`, `progress`, `meter`, `loader`, `skeleton`, `toast`, `tooltip`, `empty`, `text`, `kbd` |
-| **Utilities, Code & Blocks** | 11 | `clipboard-text`, `inline-copy-text`, `code-highlighted`, `diff-viewer`, `file-tree`, `chart`, `flow`, `page-header`, `resource-list`, `delete-resource`, `artifacts` |
+| **Data & Feedback** | 15 | `alert`, `banner`, `badge`, `avatar`, `stat-card`, `table`, `progress`, `meter`, `loader`, `skeleton`, `toast`, `tooltip`, `empty`, `text`, `kbd` |
+| **Utilities & Code** | 7 | `clipboard-text`, `inline-copy-text`, `code-highlighted`, `diff-viewer`, `file-tree`, `chart`, `flow` |
+| **Blocks** | 9 | `page-header`, `resource-list`, `delete-resource`, `data-table`, `artifacts`, `console-shell`, `settings-page`, `resource-inspector`, `form-patterns` |
 
 ## Agent Skills
 

@@ -1,90 +1,101 @@
-# Kumi UI
+# Kumi UI (v0.4.0)
 
 > Copy-paste UI component registry (shadcn/ui-compatible) for compact dashboards and developer tools.
-> 67 registry items (theme, utils, 60 UI components, and 5 blocks) built on Base UI (@base-ui/react), Tailwind CSS v4, and Phosphor icons (@phosphor-icons/react). MIT licensed.
+> v0.4.0 — 71 registry items (2 foundation items, 60 UI components, and 9 blocks) built on Base UI (@base-ui/react), Tailwind CSS v4, and Phosphor icons (@phosphor-icons/react). MIT licensed.
 
-## Quick Install
+## Quick Install & AI Access
 
 - Registry URL: https://wawans.github.io/kumi/r/{name}.json
+- Full LLM Reference (tokens, exports, and usage snippets for all items): https://wawans.github.io/kumi/llms-full.txt
 - Add registry: `pnpm dlx shadcn@latest registry add @kumi=https://wawans.github.io/kumi/r/{name}.json`
 - Install theme: `pnpm dlx shadcn@latest add @kumi/theme`
 - Install Agent Skill: `pnpm dlx skills add wawans/kumi`
+- Initialize shadcn MCP Server (after adding `@kumi` to `components.json`): `pnpm dlx shadcn@latest mcp init`
 
 ## Guides
 
 - [Overview](https://wawans.github.io/kumi/): Copy-paste UI component registry (shadcn/ui-compatible) for compact dashboards and developer tools, built on Base UI, Tailwind CSS v4, and Phosphor icons.
 - [Installation](https://wawans.github.io/kumi/docs/installation): Register the @kumi namespace in components.json, install @kumi/theme, and add copy-paste components with the shadcn CLI.
 - [Design Tokens](https://wawans.github.io/kumi/docs/tokens): Explore Kumi's OKLCH semantic surface hierarchy, hairline borders, status tokens, chart palette, and dark mode variables.
-- [Agent Skills](https://wawans.github.io/kumi/docs/skills): Install the Kumi Agent Skill via `npx skills add wawans/kumi` to provide coding agents with Kumi's component catalog, OKLCH tokens, and Base UI composition rules.
-- [Components](https://wawans.github.io/kumi/components): Browse all 65 Kumi UI components and composed blocks built on Base UI primitives and Tailwind CSS v4.
+- [Agent Skills](https://wawans.github.io/kumi/docs/skills): Install the Kumi Agent Skill via `npx skills add wawans/kumi`, configure the shadcn MCP server, or read llms-full.txt.
+- [Components](https://wawans.github.io/kumi/components): Browse all 60 Kumi UI components built on Base UI primitives and Tailwind CSS v4.
+- [Blocks](https://wawans.github.io/kumi/blocks): Browse all 9 composed Kumi UI blocks and full-page console templates built on Base UI primitives and OKLCH tokens.
+- [Full LLM Reference (llms-full.txt)](https://wawans.github.io/kumi/llms-full.txt): Complete plain-text specification with OKLCH tokens, DESIGN.md rules, exported symbols, and usage snippets for every component and block.
 
-## Components & Blocks (65 items)
+## UI Components (60 items)
 
 - [Button](https://wawans.github.io/kumi/components/button) (`@kumi/button`): Secondary-default button on Base UI Button with Phosphor loading spinner.
+- [Button Group](https://wawans.github.io/kumi/components/button-group) (`@kumi/button-group`): Joined buttons sharing edges.
 - [Input](https://wawans.github.io/kumi/components/input) (`@kumi/input`): Text input on Base UI Input; composes with Field.
+- [Input Group](https://wawans.github.io/kumi/components/input-group) (`@kumi/input-group`): Input with leading/trailing addons in one shared ring.
 - [Textarea](https://wawans.github.io/kumi/components/textarea) (`@kumi/textarea`): Multi-line text input with Base UI Field wiring and size variants.
 - [Label](https://wawans.github.io/kumi/components/label) (`@kumi/label`): Plain label for controls not wrapped in Field.
 - [Field](https://wawans.github.io/kumi/components/field) (`@kumi/field`): Field wrapper: label, optional tooltip, description, and error on Base UI Field.
-- [Badge](https://wawans.github.io/kumi/components/badge) (`@kumi/badge`): Badge with status tint variants (info/success/warning/danger).
-- [Card](https://wawans.github.io/kumi/components/card) (`@kumi/card`): Surface hierarchy card (base/elevated/recessed) with hairline ring.
-- [Dialog](https://wawans.github.io/kumi/components/dialog) (`@kumi/dialog`): LayerDialog-inspired dialog on Base UI Dialog (portal + isolation layering).
-- [Alert](https://wawans.github.io/kumi/components/alert) (`@kumi/alert`): Banner-inspired status alert with auto icon per variant.
-- [Separator](https://wawans.github.io/kumi/components/separator) (`@kumi/separator`): Hairline separator on Base UI Separator.
-- [Skeleton](https://wawans.github.io/kumi/components/skeleton) (`@kumi/skeleton`): Loading placeholder block.
 - [Checkbox](https://wawans.github.io/kumi/components/checkbox) (`@kumi/checkbox`): Checkbox on Base UI with Field-friendly hidden input; indeterminate state.
 - [Radio Group](https://wawans.github.io/kumi/components/radio-group) (`@kumi/radio-group`): Radio group on Base UI (RadioGroup + item).
 - [Switch](https://wawans.github.io/kumi/components/switch) (`@kumi/switch`): Switch on Base UI; pairs with Field controlFirst.
-- [Progress](https://wawans.github.io/kumi/components/progress) (`@kumi/progress`): Progress bar on Base UI with status color variants.
-- [Tooltip](https://wawans.github.io/kumi/components/tooltip) (`@kumi/tooltip`): Tooltip on Base UI with inverted-surface popup.
-- [Avatar](https://wawans.github.io/kumi/components/avatar) (`@kumi/avatar`): Avatar (image + fallback) on Base UI.
-- [Accordion](https://wawans.github.io/kumi/components/accordion) (`@kumi/accordion`): Accordion on Base UI with height animation.
-- [Tabs](https://wawans.github.io/kumi/components/tabs) (`@kumi/tabs`): Tabs on Base UI with recessed segmented and underline variants.
-- [Layer Card](https://wawans.github.io/kumi/components/layer-card) (`@kumi/layer-card`): Layered card: elevated secondary header strip over a ringed base sheet.
-- [Layer Dialog](https://wawans.github.io/kumi/components/layer-dialog) (`@kumi/layer-dialog`): Strict-composition dialog: sticky title frame, scrolling body, automatic Actions footer, and Alert mode.
-- [Empty](https://wawans.github.io/kumi/components/empty) (`@kumi/empty`): Empty state composition: icon, title, description, action.
-- [Sensitive Input](https://wawans.github.io/kumi/components/sensitive-input) (`@kumi/sensitive-input`): Password input with show/hide toggle (Input + Button composition).
-- [Inline Copy Text](https://wawans.github.io/kumi/components/inline-copy-text) (`@kumi/inline-copy-text`): Copyable inline text with copy feedback.
-- [Popover](https://wawans.github.io/kumi/components/popover) (`@kumi/popover`): Popover on Base UI (portal + positioning).
-- [Dropdown Menu](https://wawans.github.io/kumi/components/dropdown-menu) (`@kumi/dropdown-menu`): Dropdown menu on Base UI Menu with checkbox items.
-- [Select](https://wawans.github.io/kumi/components/select) (`@kumi/select`): Select on Base UI; trigger styled like Input for Field.
 - [Slider](https://wawans.github.io/kumi/components/slider) (`@kumi/slider`): Slider on Base UI (horizontal/vertical, range).
-- [Collapsible](https://wawans.github.io/kumi/components/collapsible) (`@kumi/collapsible`): Collapsible on Base UI with height animation.
-- [Meter](https://wawans.github.io/kumi/components/meter) (`@kumi/meter`): Meter gauge on Base UI with status color variants.
-- [Input Group](https://wawans.github.io/kumi/components/input-group) (`@kumi/input-group`): Input with leading/trailing addons in one shared ring.
-- [Button Group](https://wawans.github.io/kumi/components/button-group) (`@kumi/button-group`): Joined buttons sharing edges.
-- [Link](https://wawans.github.io/kumi/components/link) (`@kumi/link`): Styled anchor with optional external icon.
-- [Loader](https://wawans.github.io/kumi/components/loader) (`@kumi/loader`): Standalone spinning loader.
-- [Kbd](https://wawans.github.io/kumi/components/kbd) (`@kumi/kbd`): Keyboard key cap.
-- [Scroll Area](https://wawans.github.io/kumi/components/scroll-area) (`@kumi/scroll-area`): Base UI ScrollArea with fading overlay scrollbar thumb.
-- [Toolbar](https://wawans.github.io/kumi/components/toolbar) (`@kumi/toolbar`): Base UI Toolbar with roving focus across grouped controls.
-- [Text](https://wawans.github.io/kumi/components/text) (`@kumi/text`): Typed typography primitive with semantic element defaults.
-- [Grid](https://wawans.github.io/kumi/components/grid) (`@kumi/grid`): Responsive CSS grid layout presets and GridItem span helper.
-- [Breadcrumbs](https://wawans.github.io/kumi/components/breadcrumbs) (`@kumi/breadcrumbs`): Semantic breadcrumb navigation with Phosphor separators.
-- [Pagination](https://wawans.github.io/kumi/components/pagination) (`@kumi/pagination`): Composable pagination controls on Button with page-range helper.
-- [Clipboard Text](https://wawans.github.io/kumi/components/clipboard-text) (`@kumi/clipboard-text`): Block monospace copy surface with optional header and copy feedback.
-- [Page Header](https://wawans.github.io/kumi/components/page-header) [block] (`@kumi/page-header`): Page header block with breadcrumbs, title, description, actions, and bottom divider.
-- [Toast](https://wawans.github.io/kumi/components/toast) (`@kumi/toast`): Base UI Toast provider, viewport, queueing, and status-variant notifications.
-- [Combobox](https://wawans.github.io/kumi/components/combobox) (`@kumi/combobox`): Base UI Combobox with filtering, keyboard navigation, clear button, and chips.
-- [Table](https://wawans.github.io/kumi/components/table) (`@kumi/table`): Compact Table with hairline borders, elevated header, and density variants.
+- [Sensitive Input](https://wawans.github.io/kumi/components/sensitive-input) (`@kumi/sensitive-input`): Password input with show/hide toggle (Input + Button composition).
 - [Tag Input](https://wawans.github.io/kumi/components/tag-input) (`@kumi/tag-input`): Token editing input supporting Enter/comma entry, paste splitting, and Backspace removal.
-- [Delete Resource](https://wawans.github.io/kumi/components/delete-resource) [block] (`@kumi/delete-resource`): Typed-confirmation destructive dialog block composing LayerDialog.Alert, Alert, Field, InlineCopyText, and Input.
+- [Select](https://wawans.github.io/kumi/components/select) (`@kumi/select`): Select on Base UI; trigger styled like Input for Field.
+- [Combobox](https://wawans.github.io/kumi/components/combobox) (`@kumi/combobox`): Base UI Combobox with filtering, keyboard navigation, clear button, and chips.
 - [Autocomplete](https://wawans.github.io/kumi/components/autocomplete) (`@kumi/autocomplete`): Base UI Autocomplete free-form input with filtered suggestion dropdown, groups, and size variants.
 - [Command Palette](https://wawans.github.io/kumi/components/command-palette) (`@kumi/command-palette`): Modal spotlight search and command palette built on Base UI Dialog and inline Autocomplete with ⌘K/Ctrl+K shortcut.
 - [Date Picker](https://wawans.github.io/kumi/components/date-picker) (`@kumi/date-picker`): Pure TypeScript Calendar grid and Popover DatePicker supporting single and range selection, disabled dates, and month/year navigation.
+- [Card](https://wawans.github.io/kumi/components/card) (`@kumi/card`): Surface hierarchy card (base/elevated/recessed) with hairline ring.
+- [Layer Card](https://wawans.github.io/kumi/components/layer-card) (`@kumi/layer-card`): Layered card: elevated secondary header strip over a ringed base sheet.
+- [Grid](https://wawans.github.io/kumi/components/grid) (`@kumi/grid`): Responsive CSS grid layout presets and GridItem span helper.
+- [Separator](https://wawans.github.io/kumi/components/separator) (`@kumi/separator`): Hairline separator on Base UI Separator.
+- [Scroll Area](https://wawans.github.io/kumi/components/scroll-area) (`@kumi/scroll-area`): Base UI ScrollArea with fading overlay scrollbar thumb.
+- [Collapsible](https://wawans.github.io/kumi/components/collapsible) (`@kumi/collapsible`): Collapsible on Base UI with height animation.
+- [Accordion](https://wawans.github.io/kumi/components/accordion) (`@kumi/accordion`): Accordion on Base UI with height animation.
 - [Sidebar](https://wawans.github.io/kumi/components/sidebar) (`@kumi/sidebar`): Composable desktop aside and mobile overlay sidebar with collapsible icon-rail mode and keyboard shortcut.
-- [Resource List](https://wawans.github.io/kumi/components/resource-list) [block] (`@kumi/resource-list`): Composable resource listing page block with header, toolbar, primary content area, sticky aside, and pagination footer.
+- [Tabs](https://wawans.github.io/kumi/components/tabs) (`@kumi/tabs`): Tabs on Base UI with recessed segmented and underline variants.
+- [Breadcrumbs](https://wawans.github.io/kumi/components/breadcrumbs) (`@kumi/breadcrumbs`): Semantic breadcrumb navigation with Phosphor separators.
+- [Pagination](https://wawans.github.io/kumi/components/pagination) (`@kumi/pagination`): Composable pagination controls on Button with page-range helper.
+- [Link](https://wawans.github.io/kumi/components/link) (`@kumi/link`): Styled anchor with optional external icon.
 - [Table of Contents](https://wawans.github.io/kumi/components/table-of-contents) (`@kumi/table-of-contents`): Presentational section-navigation rail with optional groups and SSR-safe useTableOfContentsActiveId scrollspy hook.
-- [Flow](https://wawans.github.io/kumi/components/flow) (`@kumi/flow`): Directed workflow/architecture diagram with automatic SVG connectors, parallel branches, nested lists, anchors, disabled dimming, and drag-to-pan.
-- [Chart](https://wawans.github.io/kumi/components/chart) (`@kumi/chart`): shadcn-compatible Recharts wrapper (ChartContainer, ChartTooltip, ChartLegend) styled with Kumi CSS-variable color tokens.
-- [Code Highlighted](https://wawans.github.io/kumi/components/code-highlighted) (`@kumi/code-highlighted`): WASM-free Shiki syntax highlighter (shiki/core + JS regex engine) with dual light/dark themes, line numbers, line highlights, and copy button.
-- [Artifacts](https://wawans.github.io/kumi/components/artifacts) [block] (`@kumi/artifacts`): Generic Git/repository browser block with repo list, file tree + fuzzy finder, Shiki previews, commit log, unified/split diff viewer, Compare tab, and clone/fork/delete actions.
+- [Dialog](https://wawans.github.io/kumi/components/dialog) (`@kumi/dialog`): LayerDialog-inspired dialog on Base UI Dialog (portal + isolation layering).
+- [Layer Dialog](https://wawans.github.io/kumi/components/layer-dialog) (`@kumi/layer-dialog`): Strict-composition dialog: sticky title frame, scrolling body, automatic Actions footer, and Alert mode.
 - [Sheet](https://wawans.github.io/kumi/components/sheet) (`@kumi/sheet`): Slide-over side inspector drawer on Base UI Dialog with right/left/top/bottom placement, size presets, sticky header/footer, and scrollable body.
+- [Popover](https://wawans.github.io/kumi/components/popover) (`@kumi/popover`): Popover on Base UI (portal + positioning).
+- [Dropdown Menu](https://wawans.github.io/kumi/components/dropdown-menu) (`@kumi/dropdown-menu`): Dropdown menu on Base UI Menu with checkbox items.
 - [Context Menu](https://wawans.github.io/kumi/components/context-menu) (`@kumi/context-menu`): Pointer-anchored context menu on Base UI ContextMenu with shortcuts, checkbox/radio items, danger actions, and nested submenus.
+- [Toolbar](https://wawans.github.io/kumi/components/toolbar) (`@kumi/toolbar`): Base UI Toolbar with roving focus across grouped controls.
+- [Alert](https://wawans.github.io/kumi/components/alert) (`@kumi/alert`): Banner-inspired status alert with auto icon per variant.
 - [Banner](https://wawans.github.io/kumi/components/banner) (`@kumi/banner`): Full-width contextual inline message bar with semantic tint variants, compact size, and accent-aware Banner.Action controls.
+- [Badge](https://wawans.github.io/kumi/components/badge) (`@kumi/badge`): Badge with status tint variants (info/success/warning/danger).
+- [Avatar](https://wawans.github.io/kumi/components/avatar) (`@kumi/avatar`): Avatar (image + fallback) on Base UI.
 - [Stat Card](https://wawans.github.io/kumi/components/stat-card) (`@kumi/stat-card`): Compact KPI and metric card with tabular numerals, semantic trend deltas (including inverse metrics), and zero-dependency SVG sparklines.
-- [Data Table](https://wawans.github.io/kumi/components/data-table) [block] (`@kumi/data-table`): TanStack Table v9 dashboard data table block with search, sorting, multi-select faceted filters, column visibility, row selection + bulk actions, and pagination.
+- [Table](https://wawans.github.io/kumi/components/table) (`@kumi/table`): Compact Table with hairline borders, elevated header, and density variants.
+- [Progress](https://wawans.github.io/kumi/components/progress) (`@kumi/progress`): Progress bar on Base UI with status color variants.
+- [Meter](https://wawans.github.io/kumi/components/meter) (`@kumi/meter`): Meter gauge on Base UI with status color variants.
+- [Loader](https://wawans.github.io/kumi/components/loader) (`@kumi/loader`): Standalone spinning loader.
+- [Skeleton](https://wawans.github.io/kumi/components/skeleton) (`@kumi/skeleton`): Loading placeholder block.
+- [Toast](https://wawans.github.io/kumi/components/toast) (`@kumi/toast`): Base UI Toast provider, viewport, queueing, and status-variant notifications.
+- [Tooltip](https://wawans.github.io/kumi/components/tooltip) (`@kumi/tooltip`): Tooltip on Base UI with inverted-surface popup.
+- [Empty](https://wawans.github.io/kumi/components/empty) (`@kumi/empty`): Empty state composition: icon, title, description, action.
+- [Text](https://wawans.github.io/kumi/components/text) (`@kumi/text`): Typed typography primitive with semantic element defaults.
+- [Kbd](https://wawans.github.io/kumi/components/kbd) (`@kumi/kbd`): Keyboard key cap.
+- [Clipboard Text](https://wawans.github.io/kumi/components/clipboard-text) (`@kumi/clipboard-text`): Block monospace copy surface with optional header and copy feedback.
+- [Inline Copy Text](https://wawans.github.io/kumi/components/inline-copy-text) (`@kumi/inline-copy-text`): Copyable inline text with copy feedback.
+- [Code Highlighted](https://wawans.github.io/kumi/components/code-highlighted) (`@kumi/code-highlighted`): WASM-free Shiki syntax highlighter (shiki/core + JS regex engine) with dual light/dark themes, line numbers, line highlights, and copy button.
 - [Diff Viewer](https://wawans.github.io/kumi/components/diff-viewer) (`@kumi/diff-viewer`): Standalone unified and side-by-side split code diff viewer with collapsible file cards, status badges, line numbers, and hunk headers.
 - [File Tree](https://wawans.github.io/kumi/components/file-tree) (`@kumi/file-tree`): Accessible WAI-ARIA hierarchical file and directory explorer with search filtering, controlled expansion, and roving-tabindex keyboard navigation.
+- [Chart](https://wawans.github.io/kumi/components/chart) (`@kumi/chart`): shadcn-compatible Recharts wrapper (ChartContainer, ChartTooltip, ChartLegend) styled with Kumi CSS-variable color tokens.
+- [Flow](https://wawans.github.io/kumi/components/flow) (`@kumi/flow`): Directed workflow/architecture diagram with automatic SVG connectors, parallel branches, nested lists, anchors, disabled dimming, and drag-to-pan.
+
+## Blocks (9 items)
+
+- [Page Header](https://wawans.github.io/kumi/blocks/page-header) [block] (`@kumi/page-header`): Page header block with breadcrumbs, title, description, actions, and bottom divider.
+- [Resource List](https://wawans.github.io/kumi/blocks/resource-list) [block] (`@kumi/resource-list`): Composable resource listing page block with header, toolbar, primary content area, sticky aside, and pagination footer.
+- [Delete Resource](https://wawans.github.io/kumi/blocks/delete-resource) [block] (`@kumi/delete-resource`): Typed-confirmation destructive dialog block composing LayerDialog.Alert, Alert, Field, InlineCopyText, and Input.
+- [Data Table](https://wawans.github.io/kumi/blocks/data-table) [block] (`@kumi/data-table`): TanStack Table v9 dashboard data table block with search, sorting, multi-select faceted filters, column visibility, row selection + bulk actions, and pagination.
+- [Artifacts](https://wawans.github.io/kumi/blocks/artifacts) [block] (`@kumi/artifacts`): Generic Git/repository browser block with repo list, file tree + fuzzy finder, Shiki previews, commit log, unified/split diff viewer, Compare tab, and clone/fork/delete actions.
+- [Console Shell](https://wawans.github.io/kumi/blocks/console-shell) [block] (`@kumi/console-shell`): Full-page developer dashboard shell composing Sidebar, CommandPalette, PageHeader, 4-up StatCard KPI row, Recharts timeseries chart, and DataTable.
+- [Settings Page](https://wawans.github.io/kumi/blocks/settings-page) [block] (`@kumi/settings-page`): Settings and API tokens workspace composing PageHeader, Tabs (General, API Tokens, Danger Zone), LayerCard, Field, SensitiveInput, ClipboardText, and DeleteResourceDialog.
+- [Resource Inspector](https://wawans.github.io/kumi/blocks/resource-inspector) [block] (`@kumi/resource-inspector`): Master-detail resource inspector composing ResourceList, search filter, slide-over Sheet drawer, Overview/Config/Diff Tabs, CodeHighlighted, and DiffViewer.
+- [Form Patterns](https://wawans.github.io/kumi/blocks/form-patterns) [block] (`@kumi/form-patterns`): Multi-section schema-validated form template composing LayerCard, Field, Input, Textarea, Select, Switch, TagInput, SensitiveInput, error summary Banner, and dirty-state save bar.
 
 ## Foundation Registry Items (2 items)
 

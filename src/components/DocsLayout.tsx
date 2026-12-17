@@ -4,6 +4,7 @@ import {
   BookOpenIcon,
   GithubLogoIcon,
   GridFourIcon,
+  LayoutIcon,
   MagnifyingGlassIcon,
   MoonIcon,
   PaletteIcon,
@@ -56,6 +57,7 @@ import {
   getCategoryMeta,
   getComponentBySlug,
   getComponentsByCategory,
+  getItemPath,
 } from "@/data/catalog";
 import { RouteLink, useRouter, withBasePath } from "@/router";
 import pkg from "../../package.json";
@@ -72,6 +74,8 @@ function GuideIcon({ path }: { path: string }) {
       return <SparkleIcon aria-hidden />;
     case "/components":
       return <GridFourIcon aria-hidden />;
+    case "/blocks":
+      return <LayoutIcon aria-hidden />;
     default:
       return <RobotIcon aria-hidden />;
   }
@@ -191,7 +195,7 @@ function DocsSidebarNav({ onOpenSearch }: { onOpenSearch: () => void }) {
                   <CollapsibleContent>
                     <SidebarMenu className="mt-0.5 pl-2">
                       {items.map((item) => {
-                        const itemPath = `/components/${item.slug}`;
+                        const itemPath = getItemPath(item);
                         const active = pathname === itemPath;
                         return (
                           <SidebarMenuItem key={item.slug}>
@@ -215,11 +219,12 @@ function DocsSidebarNav({ onOpenSearch }: { onOpenSearch: () => void }) {
                               className="flex h-7 w-full items-center justify-between gap-2 rounded-md px-2 text-xs font-medium text-muted-foreground transition-colors outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-[1.5px] focus-visible:ring-ring/50 data-[active=true]:bg-accent data-[active=true]:text-foreground"
                             >
                               <span className="truncate">{item.title}</span>
-                              {item.type === "registry:block" && (
-                                <span className="rounded bg-muted px-1 py-0.25 text-[10px] font-normal text-muted-foreground">
-                                  Block
-                                </span>
-                              )}
+                              {item.type === "registry:block" &&
+                                category.id !== "blocks" && (
+                                  <span className="rounded bg-muted px-1 py-0.25 text-[10px] font-normal text-muted-foreground">
+                                    Block
+                                  </span>
+                                )}
                             </a>
                           </SidebarMenuItem>
                         );
@@ -266,10 +271,42 @@ function TopBreadcrumbs() {
 
   if (pathname === "/") {
     return (
-      <Breadcrumbs>
-        <BreadcrumbList>
-          <BreadcrumbItem>
-            <BreadcrumbPage>Overview</BreadcrumbPage>
+      <Breadcrumbs className="min-w-0">
+        <BreadcrumbList className="flex-nowrap overflow-hidden">
+          <BreadcrumbItem className="min-w-0">
+            <BreadcrumbPage className="truncate">Overview</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumbs>
+    );
+  }
+
+  if (pathname.startsWith("/blocks/")) {
+    const slug = pathname.slice("/blocks/".length);
+    const item = getComponentBySlug(slug);
+
+    return (
+      <Breadcrumbs className="min-w-0">
+        <BreadcrumbList className="flex-nowrap overflow-hidden">
+          <BreadcrumbItem className="hidden shrink-0 lg:inline-flex">
+            <BreadcrumbLink href={withBasePath("/")} onClick={onNav("/")}>
+              Docs
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator className="hidden shrink-0 lg:inline-flex" />
+          <BreadcrumbItem className="shrink-0">
+            <BreadcrumbLink
+              href={withBasePath("/blocks")}
+              onClick={onNav("/blocks")}
+            >
+              Blocks
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator className="shrink-0" />
+          <BreadcrumbItem className="min-w-0">
+            <BreadcrumbPage className="truncate">
+              {item?.title ?? slug}
+            </BreadcrumbPage>
           </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumbs>
@@ -282,15 +319,15 @@ function TopBreadcrumbs() {
     const cat = item ? getCategoryMeta(item.category) : null;
 
     return (
-      <Breadcrumbs>
-        <BreadcrumbList>
-          <BreadcrumbItem className="hidden sm:inline-flex">
+      <Breadcrumbs className="min-w-0">
+        <BreadcrumbList className="flex-nowrap overflow-hidden">
+          <BreadcrumbItem className="hidden shrink-0 lg:inline-flex">
             <BreadcrumbLink href={withBasePath("/")} onClick={onNav("/")}>
               Docs
             </BreadcrumbLink>
           </BreadcrumbItem>
-          <BreadcrumbSeparator className="hidden sm:inline-flex" />
-          <BreadcrumbItem>
+          <BreadcrumbSeparator className="hidden shrink-0 lg:inline-flex" />
+          <BreadcrumbItem className="shrink-0">
             <BreadcrumbLink
               href={withBasePath("/components")}
               onClick={onNav("/components")}
@@ -300,15 +337,19 @@ function TopBreadcrumbs() {
           </BreadcrumbItem>
           {cat && (
             <>
-              <BreadcrumbSeparator className="hidden sm:inline-flex" />
-              <BreadcrumbItem className="hidden sm:inline-flex">
-                <span className="text-muted-foreground">{cat.label}</span>
+              <BreadcrumbSeparator className="hidden shrink-0 lg:inline-flex" />
+              <BreadcrumbItem className="hidden shrink-0 lg:inline-flex">
+                <span className="truncate text-muted-foreground">
+                  {cat.label}
+                </span>
               </BreadcrumbItem>
             </>
           )}
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbPage>{item?.title ?? slug}</BreadcrumbPage>
+          <BreadcrumbSeparator className="shrink-0" />
+          <BreadcrumbItem className="min-w-0">
+            <BreadcrumbPage className="truncate">
+              {item?.title ?? slug}
+            </BreadcrumbPage>
           </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumbs>
@@ -318,16 +359,18 @@ function TopBreadcrumbs() {
   const guide = GUIDES.find((g) => g.path === pathname);
 
   return (
-    <Breadcrumbs>
-      <BreadcrumbList>
-        <BreadcrumbItem>
+    <Breadcrumbs className="min-w-0">
+      <BreadcrumbList className="flex-nowrap overflow-hidden">
+        <BreadcrumbItem className="shrink-0">
           <BreadcrumbLink href={withBasePath("/")} onClick={onNav("/")}>
             Docs
           </BreadcrumbLink>
         </BreadcrumbItem>
-        <BreadcrumbSeparator />
-        <BreadcrumbItem>
-          <BreadcrumbPage>{guide?.title ?? "Not Found"}</BreadcrumbPage>
+        <BreadcrumbSeparator className="shrink-0" />
+        <BreadcrumbItem className="min-w-0">
+          <BreadcrumbPage className="truncate">
+            {guide?.title ?? "Not Found"}
+          </BreadcrumbPage>
         </BreadcrumbItem>
       </BreadcrumbList>
     </Breadcrumbs>

@@ -4,6 +4,7 @@ import {
   BookOpenTextIcon,
   CopyIcon,
   CubeIcon,
+  LayoutIcon,
   MoonIcon,
   SparkleIcon,
   SunIcon,
@@ -32,6 +33,7 @@ import {
   GUIDES,
   LLMS_TXT_URL,
   getCategoryMeta,
+  getItemPath,
 } from "@/data/catalog";
 import { useRouter } from "@/router";
 
@@ -155,7 +157,7 @@ export function DocsCommandPalette({
         keywords: `${c.title} ${c.slug} ${cat.label} ${c.aliases.join(" ")} ${c.description}`,
         badge: c.type === "registry:block" ? "Block" : cat.label,
         kind: "component",
-        onSelect: () => navigate(`/components/${c.slug}`),
+        onSelect: () => navigate(getItemPath(c)),
       };
     });
 
@@ -239,7 +241,9 @@ export function DocsCommandPalette({
           return `${entry.label} ${entry.keywords}`;
         }}
       >
-        <CommandPaletteInput placeholder="Search 58 components, guides, or actions…" />
+        <CommandPaletteInput
+          placeholder={`Search ${COMPONENTS.length} components & blocks, guides, or actions…`}
+        />
         <CommandPaletteEmpty>
           No matching components or guides for “{query}”.
         </CommandPaletteEmpty>
@@ -257,6 +261,8 @@ export function DocsCommandPalette({
                     {item.kind === "guide" ? (
                       item.id === "guide:/docs/skills" ? (
                         <SparkleIcon aria-hidden />
+                      ) : item.id === "guide:/blocks" ? (
+                        <LayoutIcon aria-hidden />
                       ) : (
                         <BookOpenTextIcon aria-hidden />
                       )

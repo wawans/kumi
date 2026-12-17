@@ -27,7 +27,9 @@ import {
 } from "@/components/ui/table-of-contents";
 import {
   getCategoryMeta,
+  getComponentBySlug,
   getComponentNeighbors,
+  getItemPath,
 } from "@/data/catalog";
 import { loadComponentDoc } from "@/data/docs-loader";
 import { RouteLink, usePageTitle } from "@/router";
@@ -111,16 +113,22 @@ export function ComponentPage({ item }: { item: ComponentCatalogItem }) {
 
           {(regDeps.length > 0 || item.dependencies.length > 0) && (
             <div className="flex flex-wrap items-center gap-1.5 pb-1">
-              {regDeps.map((dep) => (
-                <RouteLink key={dep} to={`/components/${dep}`}>
-                  <Badge
-                    variant="outline"
-                    className="cursor-pointer font-mono text-[11px] transition-colors hover:bg-accent"
-                  >
-                    @kumi/{dep}
-                  </Badge>
-                </RouteLink>
-              ))}
+              {regDeps.map((dep) => {
+                const depItem = getComponentBySlug(dep);
+                const depPath = depItem
+                  ? getItemPath(depItem)
+                  : `/components/${dep}`;
+                return (
+                  <RouteLink key={dep} to={depPath}>
+                    <Badge
+                      variant="outline"
+                      className="cursor-pointer font-mono text-[11px] transition-colors hover:bg-accent"
+                    >
+                      @kumi/{dep}
+                    </Badge>
+                  </RouteLink>
+                );
+              })}
               {item.dependencies.map((pkg) => (
                 <Badge
                   key={pkg}
@@ -280,7 +288,7 @@ export function ComponentPage({ item }: { item: ComponentCatalogItem }) {
         >
           {prev ? (
             <RouteLink
-              to={`/components/${prev.slug}`}
+              to={getItemPath(prev)}
               className="group flex items-center gap-3 rounded-lg bg-card px-4 py-3 ring-1 ring-border transition-colors hover:bg-muted/60"
             >
               <ArrowLeftIcon
@@ -302,7 +310,7 @@ export function ComponentPage({ item }: { item: ComponentCatalogItem }) {
 
           {next ? (
             <RouteLink
-              to={`/components/${next.slug}`}
+              to={getItemPath(next)}
               className="group flex items-center justify-end gap-3 rounded-lg bg-card px-4 py-3 text-right ring-1 ring-border transition-colors hover:bg-muted/60"
             >
               <div className="min-w-0">

@@ -2,7 +2,7 @@
   "name": "kumi",
   "description": "Copy-paste UI component registry (shadcn/ui-compatible) for compact dashboards and developer tools, built on Base UI, Tailwind CSS v4, and Phosphor icons.",
   "private": true,
-  "version": "0.3.0",
+  "version": "0.4.0",
   "license": "MIT",
   "homepage": "https://wawans.github.io/kumi",
   "repository": {
@@ -17,6 +17,8 @@
     "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.registry.json",
     "theme:sync": "node scripts/sync-theme.mjs",
     "theme:check": "node scripts/sync-theme.mjs --check",
+    "catalog:sync": "node scripts/generate-catalog-docs.mjs",
+    "catalog:check": "node scripts/generate-catalog-docs.mjs --check",
     "verify:registry": "node scripts/verify-registry.mjs",
     "test": "vitest run",
     "test:watch": "vitest",

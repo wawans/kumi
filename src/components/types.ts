@@ -7,7 +7,8 @@ export type CategoryId =
   | "navigation"
   | "overlays-actions"
   | "data-feedback"
-  | "utilities-blocks";
+  | "utilities-code"
+  | "blocks";
 
 export interface CategoryMeta {
   id: CategoryId;

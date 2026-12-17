@@ -56,6 +56,7 @@ function ClipboardText({
     masked && !revealed
       ? "•".repeat(Math.min(Math.max(text.length, 8), 32))
       : text;
+  const isMultiline = displayed.includes("\n");
 
   const copy = async () => {
     try {
@@ -83,7 +84,7 @@ function ClipboardText({
       data-slot="clipboard-text"
       data-copied={copied || undefined}
       className={cn(
-        "overflow-hidden rounded-lg bg-muted text-foreground ring-1 ring-border",
+        "min-w-0 overflow-hidden rounded-lg bg-muted text-foreground ring-1 ring-border",
         className,
       )}
       {...props}
@@ -138,8 +139,18 @@ function ClipboardText({
           </div>
         </div>
       )}
-      <div className="relative flex items-start justify-between gap-2 px-3 py-2.5">
-        <pre className="min-w-0 flex-1 overflow-x-auto font-mono text-xs leading-relaxed whitespace-pre-wrap break-all">
+      <div
+        className={cn(
+          "relative flex min-w-0 justify-between gap-2 px-3 py-2.5",
+          isMultiline ? "items-start" : "items-center",
+        )}
+      >
+        <pre
+          className={cn(
+            "min-w-0 flex-1 overflow-x-auto scrollbar-hide font-mono text-xs leading-relaxed",
+            isMultiline ? "whitespace-pre" : "whitespace-nowrap",
+          )}
+        >
           <code>{displayed}</code>
         </pre>
         {!title && (

@@ -1417,6 +1417,123 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "console-shell",
+      "type": "registry:block",
+      "title": "Console Shell",
+      "description": "Full-page developer dashboard shell composing Sidebar, CommandPalette, PageHeader, 4-up StatCard KPI row, Recharts timeseries chart, and DataTable.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "recharts"
+      ],
+      "registryDependencies": [
+        "@kumi/utils",
+        "@kumi/badge",
+        "@kumi/button",
+        "@kumi/chart",
+        "@kumi/command-palette",
+        "@kumi/data-table",
+        "@kumi/kbd",
+        "@kumi/layer-card",
+        "@kumi/page-header",
+        "@kumi/sidebar",
+        "@kumi/stat-card"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/console-shell.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "settings-page",
+      "type": "registry:block",
+      "title": "Settings Page",
+      "description": "Settings and API tokens workspace composing PageHeader, Tabs (General, API Tokens, Danger Zone), LayerCard, Field, SensitiveInput, ClipboardText, and DeleteResourceDialog.",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@kumi/utils",
+        "@kumi/badge",
+        "@kumi/banner",
+        "@kumi/button",
+        "@kumi/clipboard-text",
+        "@kumi/delete-resource",
+        "@kumi/field",
+        "@kumi/inline-copy-text",
+        "@kumi/input",
+        "@kumi/layer-card",
+        "@kumi/page-header",
+        "@kumi/sensitive-input",
+        "@kumi/switch",
+        "@kumi/tabs"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/settings-page.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "resource-inspector",
+      "type": "registry:block",
+      "title": "Resource Inspector",
+      "description": "Master-detail resource inspector composing ResourceList, search filter, slide-over Sheet drawer, Overview/Config/Diff Tabs, CodeHighlighted, and DiffViewer.",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@kumi/utils",
+        "@kumi/badge",
+        "@kumi/button",
+        "@kumi/code-highlighted",
+        "@kumi/diff-viewer",
+        "@kumi/empty",
+        "@kumi/inline-copy-text",
+        "@kumi/input-group",
+        "@kumi/resource-list",
+        "@kumi/sheet",
+        "@kumi/table",
+        "@kumi/tabs"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/resource-inspector.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "form-patterns",
+      "type": "registry:block",
+      "title": "Form Patterns",
+      "description": "Multi-section schema-validated form template composing LayerCard, Field, Input, Textarea, Select, Switch, TagInput, SensitiveInput, error summary Banner, and dirty-state save bar.",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@kumi/utils",
+        "@kumi/banner",
+        "@kumi/button",
+        "@kumi/field",
+        "@kumi/input",
+        "@kumi/layer-card",
+        "@kumi/select",
+        "@kumi/sensitive-input",
+        "@kumi/switch",
+        "@kumi/tag-input",
+        "@kumi/textarea"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/form-patterns.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

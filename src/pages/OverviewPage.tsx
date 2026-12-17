@@ -30,20 +30,19 @@ import {
 } from "@/components/ui/layer-card";
 import { Separator } from "@/components/ui/separator";
 import {
+  BLOCKS,
   CATEGORIES,
   COMPONENTS,
   LLMS_TXT_URL,
   TOTAL_REGISTRY_COUNT,
+  UI_COMPONENTS,
   getComponentsByCategory,
+  getItemPath,
 } from "@/data/catalog";
 import { RouteLink, usePageTitle, useRouter } from "@/router";
 
-const UI_COMPONENT_COUNT = COMPONENTS.filter(
-  (c) => c.type === "registry:ui",
-).length;
-const BLOCK_COUNT = COMPONENTS.filter(
-  (c) => c.type === "registry:block",
-).length;
+const UI_COMPONENT_COUNT = UI_COMPONENTS.length;
+const BLOCK_COUNT = BLOCKS.length;
 
 const FLAGSHIP_SLUGS = [
   "layer-dialog",
@@ -91,7 +90,7 @@ export function OverviewPage() {
   return (
     <div className="grid gap-10">
       {/* Hero */}
-      <section className="grid gap-5">
+      <section className="grid min-w-0 gap-5">
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant="info" appearance="dot">
             {TOTAL_REGISTRY_COUNT} Registry Items
@@ -152,12 +151,12 @@ export function OverviewPage() {
           </Button>
         </div>
 
-        <LayerCard className="max-w-2xl">
+        <LayerCard className="min-w-0 max-w-2xl">
           <LayerCardSecondary className="flex items-center justify-between text-xs text-muted-foreground">
             <span>Quick install via shadcn CLI</span>
             <span className="font-mono">@kumi</span>
           </LayerCardSecondary>
-          <LayerCardPrimary className="grid gap-2 p-3">
+          <LayerCardPrimary className="grid min-w-0 gap-2 p-3">
             <ClipboardText text="pnpm dlx shadcn@latest registry add @kumi=https://wawans.github.io/kumi/r/{name}.json" />
             <ClipboardText text="pnpm dlx shadcn@latest add @kumi/theme @kumi/button @kumi/field @kumi/layer-dialog" />
           </LayerCardPrimary>
@@ -224,20 +223,21 @@ export function OverviewPage() {
           </Button>
         </div>
 
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 lg:grid-cols-2 xl:grid-cols-3">
           {flagships.map((item) => (
             <RouteLink
               key={item.slug}
-              to={`/components/${item.slug}`}
-              className="group flex flex-col justify-between gap-3 rounded-lg bg-card p-4 ring-1 ring-border transition-colors hover:bg-muted/50"
+              to={getItemPath(item)}
+              className="group flex min-w-0 flex-col justify-between gap-3 overflow-hidden rounded-lg bg-card p-4 ring-1 ring-border transition-colors hover:bg-muted/50"
             >
-              <div className="grid gap-1.5">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-sm font-semibold text-foreground group-hover:underline">
+              <div className="grid min-w-0 gap-1.5">
+                <div className="flex min-w-0 flex-wrap items-center justify-between gap-1.5">
+                  <span className="min-w-0 truncate text-sm font-semibold text-foreground group-hover:underline">
                     {item.title}
                   </span>
                   <Badge
                     variant={item.type === "registry:block" ? "beta" : "neutral"}
+                    className="max-w-full shrink-0 truncate"
                   >
                     {item.type === "registry:block" ? "Block" : "UI"}
                   </Badge>
@@ -246,10 +246,12 @@ export function OverviewPage() {
                   {item.description}
                 </p>
               </div>
-              <div className="flex items-center justify-between text-[11px] text-muted-foreground">
-                <code className="font-mono">@kumi/{item.slug}</code>
+              <div className="flex min-w-0 items-center justify-between gap-2 text-[11px] text-muted-foreground">
+                <code className="min-w-0 truncate font-mono">
+                  @kumi/{item.slug}
+                </code>
                 <ArrowRightIcon
-                  className="size-3.5 transition-transform group-hover:translate-x-0.5"
+                  className="size-3.5 shrink-0 transition-transform group-hover:translate-x-0.5"
                   aria-hidden
                 />
               </div>
@@ -291,7 +293,7 @@ export function OverviewPage() {
                       .map((item) => (
                         <RouteLink
                           key={item.slug}
-                          to={`/components/${item.slug}`}
+                          to={getItemPath(item)}
                           className="rounded bg-muted px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
                         >
                           {item.slug}
@@ -299,7 +301,7 @@ export function OverviewPage() {
                       ))}
                     {count > 5 && (
                       <RouteLink
-                        to="/components"
+                        to={cat.id === "blocks" ? "/blocks" : "/components"}
                         className="rounded px-1.5 py-0.5 text-[11px] text-muted-foreground hover:text-foreground"
                       >
                         +{count - 5} more

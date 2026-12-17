@@ -10,6 +10,10 @@ const docsComponentsDir = path.join(root, "src/pages/components");
 const catalogPath = path.join(root, "src/data/catalog.ts");
 const globalsCssPath = path.join(root, "registry/kumi/styles/globals.css");
 const syncThemeScriptPath = path.join(root, "scripts/sync-theme.mjs");
+const generateCatalogDocsScriptPath = path.join(
+  root,
+  "scripts/generate-catalog-docs.mjs",
+);
 
 const errors = [];
 const warnings = [];
@@ -699,10 +703,16 @@ function parseCatalog(filePath) {
       validCategories.add(m[1]);
     }
   }
+  if (validCategories.size === 0) {
+    addError(
+      "catalog",
+      "Could not extract any category IDs from `CATEGORIES` in src/data/catalog.ts.",
+    );
+  }
 
   const categoryBySlug = new Map();
   const mapBlockMatch = codeWithoutComments.match(
-    /const\s+CATEGORY_BY_SLUG\s*(?::[^=]+)?=\s*\{([\s\S]*?)\};/,
+    /(?:export\s+)?const\s+CATEGORY_BY_SLUG\s*(?::[^=]+)?=\s*\{([\s\S]*?)\};/,
   );
   if (!mapBlockMatch) {
     addError(
@@ -866,6 +876,31 @@ if (!themeItem) {
 }
 
 /* -------------------------------------------------------------------------- */
+/* 9. Agent skill catalog parity check                                        */
+/* -------------------------------------------------------------------------- */
+
+if (fs.existsSync(generateCatalogDocsScriptPath)) {
+  const result = spawnSync(
+    process.execPath,
+    [generateCatalogDocsScriptPath, "--check"],
+    {
+      cwd: root,
+      encoding: "utf8",
+    },
+  );
+  if (result.status !== 0) {
+    const output = [result.stderr, result.stdout]
+      .filter(Boolean)
+      .join("\n")
+      .trim();
+    addError(
+      "catalog-docs",
+      `scripts/generate-catalog-docs.mjs --check failed (exit ${result.status}):\n${output || "(no output)"}`,
+    );
+  }
+}
+
+/* -------------------------------------------------------------------------- */
 /* Report results                                                             */
 /* -------------------------------------------------------------------------- */
 
@@ -888,5 +923,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `Registry verification passed: ${uiAndBlockItems.length} UI/block items (${uiFiles.length} files), theme & catalog verified with 0 violations.`,
+  `Registry verification passed: ${uiAndBlockItems.length} UI/block items (${uiFiles.length} files), theme, catalog & skill docs verified with 0 violations.`,
 );
