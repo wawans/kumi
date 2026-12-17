@@ -6,7 +6,7 @@
 
 ## 1. Principles
 
-1. **Dense ops-console.** Enterprise dashboards: compact text, tight radii, hairline
+1. **Compact and scannable.** Designed for dashboards and developer tools: compact text, tight radii, hairline
    dividers, no decorative gradients/shadows. If it doesn't aid scanning, remove it.
 2. **Surfaces over shadows.** Depth comes from the surface hierarchy (§3) and hairline
    rings, not drop shadows. Shadows are reserved for true popovers/dialogs.
@@ -171,8 +171,10 @@ only if a consumer app itself uses `dark:` utilities — Kumi components don't.
   `registry:lib` (`utils`), `registry:theme` (globals tokens).
 - **Import alias contract:** installed components import `cn` from `@/lib/utils`.
 - Adding a component: (1) write `registry/kumi/ui/<name>.tsx`, (2) add its item to
-  root `registry.json` with `dependencies` + `registryDependencies`, (3) update this
-  file & `README.md`, (4) run `pnpm typecheck && pnpm registry:build`.
+  root `registry.json` with `dependencies` + `registryDependencies`, (3) add its docs
+  page at `src/pages/components/<name>.tsx` and register it in `src/data/catalog.ts`,
+  (4) update this file, `README.md`, and `skills/kumi/references/catalog.md`,
+  (5) run `pnpm typecheck && pnpm build:site`.
 
 ## 8. Anti-patterns
 

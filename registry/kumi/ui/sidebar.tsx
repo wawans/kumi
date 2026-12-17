@@ -174,17 +174,20 @@ function Sidebar({
             data-mobile="true"
             data-side={side}
             className={cn(
-              "fixed inset-y-0 z-50 flex w-[var(--sidebar-width,15rem)] max-w-[85vw] flex-col bg-card text-card-foreground shadow-lg ring-1 ring-border outline-none transition-transform duration-200",
-              side === "left"
-                ? "left-0 data-[ending-style]:-translate-x-full data-[starting-style]:-translate-x-full"
-                : "right-0 data-[ending-style]:translate-x-full data-[starting-style]:translate-x-full",
+              "group/sidebar flex w-[var(--sidebar-width,15rem)] max-w-[85vw] flex-col bg-card text-card-foreground shadow-lg ring-1 ring-border outline-none transition-transform duration-200",
               className,
+              // Keep mobile drawer geometry locked after consumer `className` so desktop
+              // positioning classes (e.g. `sticky top-0 h-svh`) cannot displace the sheet.
+              "fixed inset-y-0 z-50 h-dvh",
+              side === "left"
+                ? "right-auto left-0 data-[ending-style]:-translate-x-full data-[starting-style]:-translate-x-full"
+                : "right-0 left-auto data-[ending-style]:translate-x-full data-[starting-style]:translate-x-full",
             )}
           >
             <BaseDialog.Title className="sr-only">Navigation</BaseDialog.Title>
             <BaseDialog.Close
               aria-label="Close sidebar"
-              className="absolute top-2.5 right-2.5 inline-flex size-7 items-center justify-center rounded-md text-muted-foreground transition-colors outline-none hover:bg-accent hover:text-foreground focus-visible:ring-[1.5px] focus-visible:ring-ring/50 [&_svg]:size-4"
+              className="absolute top-2.5 right-2.5 z-10 inline-flex size-7 items-center justify-center rounded-md text-muted-foreground transition-colors outline-none hover:bg-accent hover:text-foreground focus-visible:ring-[1.5px] focus-visible:ring-ring/50 [&_svg]:size-4"
             >
               <XIcon aria-hidden />
             </BaseDialog.Close>
@@ -233,7 +236,7 @@ function SidebarHeader({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="sidebar-header"
       className={cn(
-        "flex shrink-0 flex-col gap-2 border-b border-border p-2.5",
+        "flex shrink-0 flex-col gap-2 border-b border-border p-2.5 group-data-[mobile=true]/sidebar:min-h-12 group-data-[mobile=true]/sidebar:pr-11",
         className,
       )}
       {...props}
@@ -396,7 +399,7 @@ function SidebarTrigger({
       size="sm"
       shape="square"
       aria-label="Toggle sidebar"
-      className={className}
+      className={cn("group-data-[mobile=true]/sidebar:hidden", className)}
       onClick={(event) => {
         onClick?.(event);
         toggleSidebar();
@@ -412,7 +415,11 @@ function SidebarRail({
   className,
   ...props
 }: React.ComponentProps<"button">) {
-  const { toggleSidebar } = useSidebar();
+  const { isMobile, toggleSidebar } = useSidebar();
+
+  if (isMobile) {
+    return null;
+  }
 
   return (
     <button

@@ -2,19 +2,25 @@
 
 # Kumi
 
-A standalone copy-paste component registry (shadcn/ui-compatible) designed for
-dense enterprise dashboards: layered surfaces over shadows, semantic status
-tokens, secondary-default buttons, Field composition, and Phosphor icons — built
-on [Base UI](https://base-ui.com) primitives and Tailwind CSS v4 (no Radix).
+A copy-paste UI component registry (shadcn/ui-compatible) for compact
+dashboards and developer tools. Built on [Base UI](https://base-ui.com)
+primitives, Tailwind CSS v4 OKLCH semantic tokens, and
+[Phosphor](https://phosphoricons.com) icons — with no Radix dependency.
 
-See [DESIGN.md](DESIGN.md) for principles, the token system, component rules,
-and catalog overview.
+Kumi uses layered surfaces instead of heavy drop shadows, secondary-default
+buttons, `Field`-based form wiring, and `.dark`-class theming without `dark:`
+overrides inside components.
 
-## Install components (consumers)
+- **Docs & Showcase:** https://wawans.github.io/kumi/
+- **Registry Endpoint:** `https://wawans.github.io/kumi/r/{name}.json`
+- **Plain-Text Catalog (`llms.txt`):** https://wawans.github.io/kumi/llms.txt
+- **Design System Notes:** [DESIGN.md](DESIGN.md)
 
-This is a [shadcn registry](https://ui.shadcn.com/docs/registry). You copy the
-source into your own project and own it — there is no runtime dependency on
-this package.
+## Installation
+
+Kumi is distributed as a [shadcn registry](https://ui.shadcn.com/docs/registry)
+for React + Tailwind CSS v4 projects. Components are copied directly into your
+project so you own and can edit the source — there is no runtime Kumi package.
 
 1. Register the `@kumi` namespace in your `components.json`:
 
@@ -26,60 +32,78 @@ this package.
    }
    ```
 
-   …or with the CLI: `pnpm dlx shadcn@latest registry add @kumi=https://wawans.github.io/kumi/r/{name}.json`
+   Or add it via the CLI:
 
-   *(If hosting on another domain or raw GitHub, swap the base URL accordingly.)*
+   ```bash
+   pnpm dlx shadcn@latest registry add @kumi=https://wawans.github.io/kumi/r/{name}.json
+   ```
 
-2. Install the theme first (Tailwind v4 project), then components:
+2. Install the theme first, then add the components you need:
 
    ```bash
    pnpm dlx shadcn@latest add @kumi/theme
-   pnpm dlx shadcn@latest add @kumi/button @kumi/input @kumi/field @kumi/badge @kumi/card
+   pnpm dlx shadcn@latest add @kumi/button @kumi/input @kumi/field @kumi/card
    ```
 
-   `theme` merges the tokens into your global CSS (`@theme inline` mappings +
-   `:root`/`.dark` values, plus `#root { isolation: isolate }` for portal
-   layering). Dark mode: toggle the `.dark` class on `<html>`.
+   - `@kumi/theme` merges OKLCH `:root`/`.dark` variables, Tailwind v4
+     `@theme inline` mappings, and `#root { isolation: isolate; }` (for Base UI
+     portal stacking) into your global CSS. Toggle dark mode with the `.dark`
+     class on `<html>`.
+   - `@kumi/utils` provides `cn()` at `@/lib/utils` and is pulled in
+     automatically as a registry dependency.
 
-3. Your components import `cn` from `@/lib/utils` (the standard shadcn alias —
-   the `utils` registry item provides it and is pulled in automatically as a
-   `registryDependency`).
+## Catalog (60 items)
 
-Available items (**60**): `theme`, `utils`, `button`, `input`, `textarea`,
-`label`, `field`, `badge`, `card`, `dialog`, `alert`, `separator`, `skeleton`,
-`checkbox`, `radio-group`, `switch`, `progress`, `tooltip`, `avatar`,
-`accordion`, `tabs`, `popover`, `dropdown-menu`, `select`, `slider`,
-`collapsible`, `scroll-area`, `toolbar`, `meter`, `toast`, `combobox`,
-`autocomplete`, `command-palette`, `date-picker`, plus composed components &
-blocks: `layer-card`, `layer-dialog`, `empty`, `sensitive-input`,
-`inline-copy-text`, `input-group`, `button-group`, `link`, `loader`, `kbd`,
-`text`, `grid`, `breadcrumbs`, `pagination`, `clipboard-text`, `page-header`,
-`table`, `tag-input`, `delete-resource`, `sidebar`, `resource-list`,
-`table-of-contents`, `flow`, `chart`, `code-highlighted`, `artifacts`.
+Includes **2** foundation items, **54** UI components, and **4** composed
+blocks (`page-header`, `resource-list`, `delete-resource`, `artifacts`).
 
-### Local serving
+| Category | Count | Items |
+| --- | ---: | --- |
+| **Foundation** | 2 | `theme`, `utils` |
+| **Inputs & Forms** | 13 | `button`, `button-group`, `input`, `input-group`, `textarea`, `label`, `field`, `checkbox`, `radio-group`, `switch`, `slider`, `sensitive-input`, `tag-input` |
+| **Selection & Search** | 5 | `select`, `combobox`, `autocomplete`, `command-palette`, `date-picker` |
+| **Layout & Surfaces** | 7 | `card`, `layer-card`, `grid`, `separator`, `scroll-area`, `collapsible`, `accordion` |
+| **Navigation** | 6 | `sidebar`, `tabs`, `breadcrumbs`, `pagination`, `link`, `table-of-contents` |
+| **Overlays & Actions** | 5 | `dialog`, `layer-dialog`, `popover`, `dropdown-menu`, `toolbar` |
+| **Data & Feedback** | 13 | `alert`, `badge`, `avatar`, `table`, `progress`, `meter`, `loader`, `skeleton`, `toast`, `tooltip`, `empty`, `text`, `kbd` |
+| **Utilities, Code & Blocks** | 9 | `clipboard-text`, `inline-copy-text`, `code-highlighted`, `chart`, `flow`, `page-header`, `resource-list`, `delete-resource`, `artifacts` |
 
-The built registry is static JSON in `public/r/`:
+## Agent Skills
+
+Install the Kumi skill (following the open `agentskills.io` format) to provide
+Kumi's component catalog, OKLCH tokens, and Base UI `render`-prop conventions
+to coding agents such as Claude Code, Cursor, Codex, Antigravity, Gemini CLI,
+OpenCode, and Windsurf:
 
 ```bash
-pnpm registry:build   # shadcn build → public/r/*.json
-pnpm dlx serve public -p 4179   # or: python3 -m http.server 4179 --directory public
+pnpm dlx skills add wawans/kumi
+# or: npx skills add wawans/kumi
 ```
 
-Then point `@kumi` at `http://localhost:4179/r/{name}.json` (as this repo's
-`components.json` does) and run the `add` commands above.
+Skill files live in [`skills/kumi/`](skills/kumi/SKILL.md).
 
 ## Local development
 
 ```bash
 pnpm install
-pnpm typecheck      # typecheck registry (and local demo if present)
-pnpm registry:build # rebuild public/r/*.json from registry.json
+pnpm dev            # run the docs & component showcase locally
+pnpm typecheck      # typecheck the docs app and registry sources
+pnpm registry:build # build public/r/*.json from registry.json
+pnpm build:site     # build registry + docs + static route stubs + sitemap.xml + llms.txt
 ```
 
-Registry sources live in `registry/kumi/{ui,lib,styles}`; the root
-`registry.json` is the source catalog consumed by `shadcn build`.
+To test installing components from a local registry build, serve `public/`
+(for example `pnpm dlx serve public -p 4179`) and point a consumer project's
+`@kumi` registry entry at `http://localhost:4179/r/{name}.json`.
+
+### Repository layout
+
+- `registry/kumi/` — Component, utility, and theme source files
+- `registry.json` — Source catalog consumed by `shadcn build`
+- `src/` — Interactive docs site and individual component pages
+- `skills/kumi/` — Installable agent skill and reference docs
+- `scripts/generate-routes.mjs` — Post-build generator for static route HTML stubs, `sitemap.xml`, and `llms.txt`
 
 ## License
 
-MIT.
+[MIT](LICENSE)

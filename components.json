@@ -19,6 +19,6 @@
   },
   "iconLibrary": "phosphor",
   "registries": {
-    "@kumi": "http://localhost:4179/r/{name}.json"
+    "@kumi": "https://wawans.github.io/kumi/r/{name}.json"
   }
 }

@@ -25,7 +25,7 @@ const CollapsibleTrigger = React.forwardRef<
     ref={ref}
     data-slot="collapsible-trigger"
     className={cn(
-      "flex items-center gap-1.5 text-sm font-medium outline-none transition-colors hover:text-muted-foreground focus-visible:ring-[1.5px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground [&_svg]:transition-transform data-[open]:[&>svg]:rotate-180",
+      "flex items-center gap-1.5 text-sm font-medium outline-none transition-colors hover:text-muted-foreground focus-visible:ring-[1.5px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground [&_svg]:transition-transform data-[panel-open]:[&>svg]:rotate-180",
       className,
     )}
     {...props}

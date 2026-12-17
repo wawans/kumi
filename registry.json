@@ -969,7 +969,7 @@
       "name": "page-header",
       "type": "registry:block",
       "title": "Page Header",
-      "description": "Ops-console page header block with breadcrumbs, title, description, and actions.",
+      "description": "Page header block with breadcrumbs, title, description, actions, and bottom divider.",
       "registryDependencies": [
         "@kumi/utils",
         "@kumi/separator"
@@ -1024,7 +1024,7 @@
       "name": "table",
       "type": "registry:ui",
       "title": "Table",
-      "description": "Dense ops-console Table with hairline borders, elevated header, and density variants.",
+      "description": "Compact Table with hairline borders, elevated header, and density variants.",
       "dependencies": [
         "class-variance-authority"
       ],

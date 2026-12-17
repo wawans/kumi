@@ -1,14 +1,22 @@
 {
   "name": "kumi",
+  "description": "Copy-paste UI component registry (shadcn/ui-compatible) for compact dashboards and developer tools, built on Base UI, Tailwind CSS v4, and Phosphor icons.",
   "private": true,
   "version": "0.1.0",
+  "license": "MIT",
+  "homepage": "https://wawans.github.io/kumi",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wawans/kumi.git"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -p tsconfig.app.json && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.registry.json",
-    "registry:build": "pnpm dlx shadcn@latest build"
+    "registry:build": "pnpm dlx shadcn@latest build",
+    "build:site": "pnpm registry:build && pnpm build && node scripts/generate-routes.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.0.0",

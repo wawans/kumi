@@ -1,0 +1,11 @@
+@import "../registry/kumi/styles/globals.css";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  [id] {
+    scroll-margin-top: 4.5rem;
+  }
+}

@@ -3,7 +3,29 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kumi — UI Component Registry</title>
+    <title>Kumi — Copy-Paste UI Component Registry</title>
+    <meta
+      name="description"
+      content="Copy-paste UI component registry (shadcn/ui-compatible) for compact dashboards and developer tools, built on Base UI, Tailwind CSS v4, and Phosphor icons."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Kumi — Copy-Paste UI Component Registry" />
+    <meta
+      property="og:description"
+      content="60 registry items (theme, utils, 54 UI components, and 4 blocks) built on Base UI, Tailwind CSS v4, and Phosphor icons."
+    />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("kumi-theme");
+          var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          if (stored === "dark" || (!stored && prefersDark)) {
+            document.documentElement.classList.add("dark");
+          }
+        } catch (_) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
