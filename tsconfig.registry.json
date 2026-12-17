@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "include": ["registry/kumi"],
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/lib/utils": ["./registry/kumi/lib/utils.ts"]
+    }
+  }
+}

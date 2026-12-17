@@ -1,0 +1,6 @@
+node_modules/
+dist/
+public/r/
+.scratch/
+ref-docs/
+*.local
