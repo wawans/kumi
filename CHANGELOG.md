@@ -12,12 +12,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - **Blocks Gallery & Information Architecture Split:**
   - Dedicated `/blocks` gallery with interactive Desktop (`100%`), Tablet (`768px`), and Mobile (`390px`) viewport preview toggles.
-  - Separated `"Utilities, Code & Blocks"` into `"Utilities & Code"` (7 UI components) and `"Blocks"` (all 9 `registry:block` items) with canonical `/blocks/<slug>` routes and automatic client + static HTML redirects from legacy `/components/<slug>` URLs.
-- **4 Full-Page Composed Blocks (catalog expanded from 64 → 71 items):**
+  - Separated `"Utilities, Code & Blocks"` into `"Utilities & Code"` (7 UI components) and `"Blocks"` (all 10 `registry:block` items) with canonical `/blocks/<slug>` routes and automatic client + static HTML redirects from legacy `/components/<slug>` URLs.
+- **5 Full-Page Composed Blocks (catalog expanded from 64 → 72 items):**
   - `@kumi/console-shell` — collapsible app shell with workspace switcher, breadcrumbs, command palette trigger, and container-responsive layout.
+  - `@kumi/docs-shell` — documentation and component showcase shell modeled on Kumi's docs app, composing collapsible Sidebar groups, sticky Breadcrumbs topbar, CommandPalette search, scoped light/dark preview toggle, Shiki code blocks, right-hand TableOfContents, and Prev/Next pagination.
   - `@kumi/settings-page` — tabbed workspace settings template with profile, notifications, team, and danger-zone sections.
   - `@kumi/resource-inspector` — split master-detail workspace with inline inspector panel and responsive drawer (`Sheet`) fallback.
   - `@kumi/form-patterns` — multi-section form templates with `Field` validation, error summaries, sticky submit bar, and optimistic feedback.
+- **Layered Sheet Docs Example:** Added a `LayerDialog` + `LayerCard` layered-style drawer composition example to `/components/sheet`.
 - **Data & Developer-Tool Primitives (Wave 3):**
   - `@kumi/data-table` (block) — TanStack Table v9 (`@tanstack/react-table`) integration with sorting, filtering, column visibility, row selection, bulk actions, and pagination.
   - `@kumi/diff-viewer` — unified and split diff viewer with line numbers, hunk headers, and syntax highlighting.

@@ -1,7 +1,7 @@
 # Kumi UI (v0.4.0) — Full LLM Reference
 
 > Copy-paste UI component registry (shadcn/ui-compatible) for compact dashboards and developer tools.
-> v0.4.0 — 71 registry items (2 foundation items, 60 UI components, and 9 blocks) built on Base UI (@base-ui/react), Tailwind CSS v4, and Phosphor icons (@phosphor-icons/react). MIT licensed.
+> v0.4.0 — 72 registry items (2 foundation items, 60 UI components, and 10 blocks) built on Base UI (@base-ui/react), Tailwind CSS v4, and Phosphor icons (@phosphor-icons/react). MIT licensed.
 > Site: https://wawans.github.io/kumi
 > Compact index: https://wawans.github.io/kumi/llms.txt
 
@@ -1928,7 +1928,7 @@ export function Example() {
 }
 ```
 
-## 6. Blocks (9 items)
+## 6. Blocks (10 items)
 
 ### Page Header (`@kumi/page-header`)
 
@@ -2129,6 +2129,31 @@ export function DashboardPage() {
     <ConsoleShell
       workspaceName="acme-cloud"
       environment="Production"
+    />
+  );
+}
+```
+
+### Docs Shell (`@kumi/docs-shell`)
+
+- URL: https://wawans.github.io/kumi/blocks/docs-shell
+- Registry: `@kumi/docs-shell` (`registry:block`)
+- Category: Blocks
+- Install: `pnpm dlx shadcn@latest add @kumi/docs-shell`
+- Description: Full-page documentation and component showcase shell composing collapsible Sidebar groups, sticky Breadcrumbs header, CommandPalette search, scoped light/dark preview toggle, Shiki CodeHighlighted blocks, right-hand TableOfContents, and Prev/Next pagination.
+- Dependencies: `@phosphor-icons/react`
+- Registry Dependencies: `@kumi/utils`, `@kumi/alert`, `@kumi/badge`, `@kumi/breadcrumbs`, `@kumi/button`, `@kumi/code-highlighted`, `@kumi/collapsible`, `@kumi/command-palette`, `@kumi/kbd`, `@kumi/layer-card`, `@kumi/page-header`, `@kumi/separator`, `@kumi/sidebar`, `@kumi/table-of-contents`
+- Exports: `DEFAULT_DOCS_NAV_GROUPS`, `DocsShell`
+
+```tsx
+import { DocsShell } from "@/components/ui/docs-shell";
+
+export default function DocsLayoutPage() {
+  return (
+    <DocsShell
+      brandName="Acme Docs"
+      version="v1.0.0"
+      subtitle="Component & API reference"
     />
   );
 }

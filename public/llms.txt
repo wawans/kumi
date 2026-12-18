@@ -1,7 +1,7 @@
 # Kumi UI (v0.4.0)
 
 > Copy-paste UI component registry (shadcn/ui-compatible) for compact dashboards and developer tools.
-> v0.4.0 — 71 registry items (2 foundation items, 60 UI components, and 9 blocks) built on Base UI (@base-ui/react), Tailwind CSS v4, and Phosphor icons (@phosphor-icons/react). MIT licensed.
+> v0.4.0 — 72 registry items (2 foundation items, 60 UI components, and 10 blocks) built on Base UI (@base-ui/react), Tailwind CSS v4, and Phosphor icons (@phosphor-icons/react). MIT licensed.
 
 ## Quick Install & AI Access
 
@@ -19,7 +19,7 @@
 - [Design Tokens](https://wawans.github.io/kumi/docs/tokens): Explore Kumi's OKLCH semantic surface hierarchy, hairline borders, status tokens, chart palette, and dark mode variables.
 - [Agent Skills](https://wawans.github.io/kumi/docs/skills): Install the Kumi Agent Skill via `npx skills add wawans/kumi`, configure the shadcn MCP server, or read llms-full.txt.
 - [Components](https://wawans.github.io/kumi/components): Browse all 60 Kumi UI components built on Base UI primitives and Tailwind CSS v4.
-- [Blocks](https://wawans.github.io/kumi/blocks): Browse all 9 composed Kumi UI blocks and full-page console templates built on Base UI primitives and OKLCH tokens.
+- [Blocks](https://wawans.github.io/kumi/blocks): Browse all 10 composed Kumi UI blocks and full-page console templates built on Base UI primitives and OKLCH tokens.
 - [Full LLM Reference (llms-full.txt)](https://wawans.github.io/kumi/llms-full.txt): Complete plain-text specification with OKLCH tokens, DESIGN.md rules, exported symbols, and usage snippets for every component and block.
 
 ## UI Components (60 items)
@@ -85,7 +85,7 @@
 - [Chart](https://wawans.github.io/kumi/components/chart) (`@kumi/chart`): shadcn-compatible Recharts wrapper (ChartContainer, ChartTooltip, ChartLegend) styled with Kumi CSS-variable color tokens.
 - [Flow](https://wawans.github.io/kumi/components/flow) (`@kumi/flow`): Directed workflow/architecture diagram with automatic SVG connectors, parallel branches, nested lists, anchors, disabled dimming, and drag-to-pan.
 
-## Blocks (9 items)
+## Blocks (10 items)
 
 - [Page Header](https://wawans.github.io/kumi/blocks/page-header) [block] (`@kumi/page-header`): Page header block with breadcrumbs, title, description, actions, and bottom divider.
 - [Resource List](https://wawans.github.io/kumi/blocks/resource-list) [block] (`@kumi/resource-list`): Composable resource listing page block with header, toolbar, primary content area, sticky aside, and pagination footer.
@@ -93,6 +93,7 @@
 - [Data Table](https://wawans.github.io/kumi/blocks/data-table) [block] (`@kumi/data-table`): TanStack Table v9 dashboard data table block with search, sorting, multi-select faceted filters, column visibility, row selection + bulk actions, and pagination.
 - [Artifacts](https://wawans.github.io/kumi/blocks/artifacts) [block] (`@kumi/artifacts`): Generic Git/repository browser block with repo list, file tree + fuzzy finder, Shiki previews, commit log, unified/split diff viewer, Compare tab, and clone/fork/delete actions.
 - [Console Shell](https://wawans.github.io/kumi/blocks/console-shell) [block] (`@kumi/console-shell`): Full-page developer dashboard shell composing Sidebar, CommandPalette, PageHeader, 4-up StatCard KPI row, Recharts timeseries chart, and DataTable.
+- [Docs Shell](https://wawans.github.io/kumi/blocks/docs-shell) [block] (`@kumi/docs-shell`): Full-page documentation and component showcase shell composing collapsible Sidebar groups, sticky Breadcrumbs header, CommandPalette search, scoped light/dark preview toggle, Shiki CodeHighlighted blocks, right-hand TableOfContents, and Prev/Next pagination.
 - [Settings Page](https://wawans.github.io/kumi/blocks/settings-page) [block] (`@kumi/settings-page`): Settings and API tokens workspace composing PageHeader, Tabs (General, API Tokens, Danger Zone), LayerCard, Field, SensitiveInput, ClipboardText, and DeleteResourceDialog.
 - [Resource Inspector](https://wawans.github.io/kumi/blocks/resource-inspector) [block] (`@kumi/resource-inspector`): Master-detail resource inspector composing ResourceList, search filter, slide-over Sheet drawer, Overview/Config/Diff Tabs, CodeHighlighted, and DiffViewer.
 - [Form Patterns](https://wawans.github.io/kumi/blocks/form-patterns) [block] (`@kumi/form-patterns`): Multi-section schema-validated form template composing LayerCard, Field, Input, Textarea, Select, Switch, TagInput, SensitiveInput, error summary Banner, and dirty-state save bar.

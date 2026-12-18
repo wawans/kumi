@@ -52,11 +52,11 @@ project so you own and can edit the source — there is no runtime Kumi package.
    - `@kumi/utils` provides `cn()` at `@/lib/utils` and is pulled in
      automatically as a registry dependency.
 
-## Catalog (71 items)
+## Catalog (72 items)
 
-Includes **2** foundation items, **60** UI components, and **9** composed
+Includes **2** foundation items, **60** UI components, and **10** composed
 blocks & page templates (`page-header`, `resource-list`, `delete-resource`,
-`data-table`, `artifacts`, `console-shell`, `settings-page`,
+`data-table`, `artifacts`, `console-shell`, `docs-shell`, `settings-page`,
 `resource-inspector`, `form-patterns`).
 
 | Category | Count | Items |
@@ -69,7 +69,7 @@ blocks & page templates (`page-header`, `resource-list`, `delete-resource`,
 | **Overlays & Actions** | 7 | `dialog`, `layer-dialog`, `sheet`, `popover`, `dropdown-menu`, `context-menu`, `toolbar` |
 | **Data & Feedback** | 15 | `alert`, `banner`, `badge`, `avatar`, `stat-card`, `table`, `progress`, `meter`, `loader`, `skeleton`, `toast`, `tooltip`, `empty`, `text`, `kbd` |
 | **Utilities & Code** | 7 | `clipboard-text`, `inline-copy-text`, `code-highlighted`, `diff-viewer`, `file-tree`, `chart`, `flow` |
-| **Blocks** | 9 | `page-header`, `resource-list`, `delete-resource`, `data-table`, `artifacts`, `console-shell`, `settings-page`, `resource-inspector`, `form-patterns` |
+| **Blocks** | 10 | `page-header`, `resource-list`, `delete-resource`, `data-table`, `artifacts`, `console-shell`, `docs-shell`, `settings-page`, `resource-inspector`, `form-patterns` |
 
 ## Agent Skills
 

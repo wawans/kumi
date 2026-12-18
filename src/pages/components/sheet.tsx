@@ -1,8 +1,11 @@
 import * as React from "react";
 import {
   HardDrivesIcon,
+  ShieldCheckIcon,
   SidebarSimpleIcon,
   SlidersHorizontalIcon,
+  StackIcon,
+  XIcon,
 } from "@phosphor-icons/react";
 
 import type { ComponentDoc } from "@/components/types";
@@ -10,6 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { LayerCard } from "@/components/ui/layer-card";
 import { Separator } from "@/components/ui/separator";
 import {
   Sheet,
@@ -313,6 +317,187 @@ function ResourceInspectorSheetDemo() {
   );
 }
 
+function LayeredStyleSheetDemo() {
+  const [open, setOpen] = React.useState(false);
+  const [channel, setChannel] = React.useState("production");
+  const [canaryRollout, setCanaryRollout] = React.useState(true);
+  const [drainConnections, setDrainConnections] = React.useState(true);
+  const [lastRollout, setLastRollout] = React.useState(
+    "production · canary enabled",
+  );
+
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const resolvedChannel = channel.trim() || "production";
+    setLastRollout(
+      `${resolvedChannel} · ${canaryRollout ? "canary enabled" : "direct rollout"}`,
+    );
+    setOpen(false);
+  };
+
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <Sheet open={open} onOpenChange={setOpen}>
+        <SheetTrigger
+          render={
+            <Button variant="secondary" icon={<StackIcon aria-hidden />}>
+              Open layered sheet
+            </Button>
+          }
+        />
+        <SheetContent
+          side="right"
+          size="lg"
+          showCloseButton={false}
+          className="bg-popover p-1.5 sm:inset-y-2 sm:right-2 sm:w-[calc(100%-1rem)] sm:rounded-xl sm:border-l-0"
+        >
+          <form
+            onSubmit={handleSubmit}
+            className="flex min-h-0 flex-1 flex-col"
+          >
+            <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-lg bg-card ring-1 ring-border">
+              <SheetHeader className="flex-row items-start justify-between gap-3 px-4 py-4 pr-4 sm:px-[18px]">
+                <div className="grid gap-1">
+                  <div className="flex items-center gap-2">
+                    <SheetTitle>Deploy worker-api</SheetTitle>
+                    <Badge variant="success" appearance="dot">
+                      Ready
+                    </Badge>
+                  </div>
+                  <SheetDescription>
+                    Review snapshot metadata and rollout controls before
+                    promoting build{" "}
+                    <code className="font-mono text-xs text-foreground">
+                      v2.8.1
+                    </code>
+                    .
+                  </SheetDescription>
+                </div>
+                <SheetClose
+                  aria-label="Close"
+                  render={
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      shape="square"
+                      className="-mt-0.5 -mr-1 text-muted-foreground"
+                      icon={<XIcon aria-hidden />}
+                    />
+                  }
+                />
+              </SheetHeader>
+
+              <SheetBody className="flex flex-col gap-3.5 px-4 py-4 sm:px-[18px]">
+                <LayerCard>
+                  <LayerCard.Secondary className="justify-between">
+                    <span className="flex items-center gap-1.5 text-xs font-medium text-foreground">
+                      <StackIcon
+                        className="size-3.5 text-muted-foreground"
+                        aria-hidden
+                      />
+                      Release Snapshot
+                    </span>
+                    <span className="font-mono text-xs text-muted-foreground">
+                      commit 9f4c21a
+                    </span>
+                  </LayerCard.Secondary>
+                  <LayerCard.Primary className="gap-0 p-0">
+                    <div className="flex items-center justify-between border-b border-border px-4 py-2.5 text-xs">
+                      <span className="text-muted-foreground">Region</span>
+                      <span className="font-medium text-foreground">
+                        eu-central-1
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between border-b border-border px-4 py-2.5 text-xs">
+                      <span className="text-muted-foreground">Instances</span>
+                      <span className="font-medium text-foreground">
+                        4 warm · 2 standby
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between px-4 py-2.5 text-xs">
+                      <span className="text-muted-foreground">
+                        Health check
+                      </span>
+                      <span className="font-mono text-foreground">
+                        /healthz (200 OK)
+                      </span>
+                    </div>
+                  </LayerCard.Primary>
+                </LayerCard>
+
+                <LayerCard>
+                  <LayerCard.Secondary className="justify-between">
+                    <span className="flex items-center gap-1.5 text-xs font-medium text-foreground">
+                      <ShieldCheckIcon
+                        className="size-3.5 text-muted-foreground"
+                        aria-hidden
+                      />
+                      Rollout Controls
+                    </span>
+                    <Badge variant="neutral">
+                      {canaryRollout ? "Canary" : "Direct"}
+                    </Badge>
+                  </LayerCard.Secondary>
+                  <LayerCard.Primary className="gap-4">
+                    <Field label="Release channel" required>
+                      <Input
+                        name="channel"
+                        value={channel}
+                        onChange={(e) => setChannel(e.target.value)}
+                        required
+                      />
+                    </Field>
+                    <Field
+                      label="Progressive traffic shift"
+                      description="Route 10% of traffic first and auto-rollback on 5xx spikes."
+                      controlFirst
+                    >
+                      <Switch
+                        checked={canaryRollout}
+                        onCheckedChange={setCanaryRollout}
+                      />
+                    </Field>
+                    <Field
+                      label="Drain existing connections"
+                      description="Wait up to 30 seconds for in-flight requests to finish."
+                      controlFirst
+                    >
+                      <Switch
+                        checked={drainConnections}
+                        onCheckedChange={setDrainConnections}
+                      />
+                    </Field>
+                  </LayerCard.Primary>
+                </LayerCard>
+              </SheetBody>
+            </div>
+
+            <SheetFooter className="border-t-0 bg-transparent px-0.5 pt-2.5 pb-0.5">
+              <SheetClose
+                render={
+                  <Button
+                    variant="ghost"
+                    className="max-sm:bg-secondary max-sm:ring-1 max-sm:ring-input"
+                  >
+                    Cancel
+                  </Button>
+                }
+              />
+              <Button type="submit" variant="primary">
+                Deploy release
+              </Button>
+            </SheetFooter>
+          </form>
+        </SheetContent>
+      </Sheet>
+      <span className="text-xs text-muted-foreground">
+        Last rollout:{" "}
+        <strong className="font-medium text-foreground">{lastRollout}</strong>
+      </span>
+    </div>
+  );
+}
+
 const doc: ComponentDoc = {
   slug: "sheet",
   usage: `import {
@@ -518,6 +703,116 @@ export function Example() {
 </Sheet>`,
       render: () => <ResourceInspectorSheetDemo />,
     },
+    {
+      id: "layered-style",
+      title: "Layered Style (LayerDialog & LayerCard)",
+      description:
+        "Match Kumi's LayerDialog two-layer shell (elevated bg-popover outer tray, inset bg-card surface, and footer actions on the outer shell) and group drawer sections with LayerCard.",
+      code: `<Sheet>
+  <SheetTrigger
+    render={
+      <Button variant="secondary" icon={<StackIcon aria-hidden />}>
+        Open layered sheet
+      </Button>
+    }
+  />
+  <SheetContent
+    side="right"
+    size="lg"
+    showCloseButton={false}
+    className="bg-popover p-1.5 sm:inset-y-2 sm:right-2 sm:w-[calc(100%-1rem)] sm:rounded-xl sm:border-l-0"
+  >
+    <form className="flex min-h-0 flex-1 flex-col">
+      {/* Inner card surface inset 6px inside the elevated bg-popover shell */}
+      <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-lg bg-card ring-1 ring-border">
+        <SheetHeader className="flex-row items-start justify-between gap-3 px-4 py-4 pr-4 sm:px-[18px]">
+          <div className="grid gap-1">
+            <div className="flex items-center gap-2">
+              <SheetTitle>Deploy worker-api</SheetTitle>
+              <Badge variant="success" appearance="dot">Ready</Badge>
+            </div>
+            <SheetDescription>
+              Review snapshot metadata and rollout controls before promoting build v2.8.1.
+            </SheetDescription>
+          </div>
+          <SheetClose
+            aria-label="Close"
+            render={
+              <Button
+                variant="ghost"
+                size="sm"
+                shape="square"
+                className="-mt-0.5 -mr-1 text-muted-foreground"
+                icon={<XIcon aria-hidden />}
+              />
+            }
+          />
+        </SheetHeader>
+
+        <SheetBody className="flex flex-col gap-3.5 px-4 py-4 sm:px-[18px]">
+          <LayerCard>
+            <LayerCard.Secondary className="justify-between">
+              <span className="flex items-center gap-1.5 text-xs font-medium text-foreground">
+                <StackIcon className="size-3.5 text-muted-foreground" aria-hidden />
+                Release Snapshot
+              </span>
+              <span className="font-mono text-xs text-muted-foreground">commit 9f4c21a</span>
+            </LayerCard.Secondary>
+            <LayerCard.Primary className="gap-0 p-0">
+              <div className="flex items-center justify-between border-b border-border px-4 py-2.5 text-xs">
+                <span className="text-muted-foreground">Region</span>
+                <span className="font-medium text-foreground">eu-central-1</span>
+              </div>
+              <div className="flex items-center justify-between px-4 py-2.5 text-xs">
+                <span className="text-muted-foreground">Health check</span>
+                <span className="font-mono text-foreground">/healthz (200 OK)</span>
+              </div>
+            </LayerCard.Primary>
+          </LayerCard>
+
+          <LayerCard>
+            <LayerCard.Secondary className="justify-between">
+              <span className="flex items-center gap-1.5 text-xs font-medium text-foreground">
+                <ShieldCheckIcon className="size-3.5 text-muted-foreground" aria-hidden />
+                Rollout Controls
+              </span>
+              <Badge variant="neutral">Canary</Badge>
+            </LayerCard.Secondary>
+            <LayerCard.Primary className="gap-4">
+              <Field label="Release channel" required>
+                <Input name="channel" defaultValue="production" required />
+              </Field>
+              <Field
+                label="Progressive traffic shift"
+                description="Route 10% of traffic first and auto-rollback on 5xx spikes."
+                controlFirst
+              >
+                <Switch defaultChecked />
+              </Field>
+            </LayerCard.Primary>
+          </LayerCard>
+        </SheetBody>
+      </div>
+
+      {/* Footer actions sit below the card surface on the outer bg-popover shell */}
+      <SheetFooter className="border-t-0 bg-transparent px-0.5 pt-2.5 pb-0.5">
+        <SheetClose
+          render={
+            <Button
+              variant="ghost"
+              className="max-sm:bg-secondary max-sm:ring-1 max-sm:ring-input"
+            >
+              Cancel
+            </Button>
+          }
+        />
+        <Button type="submit" variant="primary">Deploy release</Button>
+      </SheetFooter>
+    </form>
+  </SheetContent>
+</Sheet>`,
+      render: () => <LayeredStyleSheetDemo />,
+    },
   ],
   exports: [
     "Sheet",
@@ -644,6 +939,7 @@ export function Example() {
     "When wrapping SheetHeader, SheetBody, and SheetFooter in a `<form>`, add `className=\"flex min-h-0 flex-1 flex-col\"` to the form so SheetBody stays independently scrollable between sticky header and footer bars.",
     "Pressing Escape or clicking the backdrop dismisses the sheet automatically and returns focus to the trigger.",
     "Prefer Sheet for side-by-side resource inspection, filters, and multi-field settings; prefer Dialog or LayerDialog for focused interruptions and destructive confirmations.",
+    "To match LayerDialog's two-layer framing on a drawer, apply `bg-popover p-1.5` (and optional `sm:inset-y-2 sm:right-2 sm:rounded-xl`) to SheetContent, wrap SheetHeader and SheetBody in a `rounded-lg bg-card ring-1 ring-border` container, keep SheetFooter transparent on the outer shell, and group dense sections with LayerCard.",
   ],
 };
 

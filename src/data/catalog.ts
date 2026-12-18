@@ -169,13 +169,14 @@ const CATEGORY_BY_SLUG: Record<string, CategoryId> = {
   chart: "utilities-code",
   flow: "utilities-code",
 
-  // Blocks (9)
+  // Blocks (10)
   "page-header": "blocks",
   "resource-list": "blocks",
   "delete-resource": "blocks",
   "data-table": "blocks",
   artifacts: "blocks",
   "console-shell": "blocks",
+  "docs-shell": "blocks",
   "settings-page": "blocks",
   "resource-inspector": "blocks",
   "form-patterns": "blocks",
@@ -202,6 +203,7 @@ const ALIASES_BY_SLUG: Record<string, string[]> = {
   "resource-list": ["list", "directory", "rows"],
   artifacts: ["git", "repo", "diff", "files", "tree"],
   "console-shell": ["dashboard", "app shell", "layout", "template", "console", "admin"],
+  "docs-shell": ["documentation", "docs", "showcase", "wiki", "knowledge base", "guide", "toc", "template", "shell"],
   "settings-page": ["settings", "api keys", "tokens", "danger zone", "workspace", "template"],
   "resource-inspector": ["master-detail", "drawer", "inspector", "sheet", "template"],
   "form-patterns": ["form", "validation", "zod", "react-hook-form", "schema", "template"],

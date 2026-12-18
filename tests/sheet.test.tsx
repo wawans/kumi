@@ -5,6 +5,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { axe } from "vitest-axe";
 
+import sheetDoc from "@/pages/components/sheet";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -179,5 +180,42 @@ describe("Sheet", () => {
     expect(sheetContentVariants({ side: "bottom", size: "full" })).toContain(
       "h-screen",
     );
+  });
+
+  it("renders the LayerDialog & LayerCard style sheet example cleanly with zero axe violations", async () => {
+    const user = userEvent.setup();
+    const layeredExample = sheetDoc.examples.find(
+      (example) => example.id === "layered-style",
+    );
+    expect(layeredExample).toBeDefined();
+
+    render(<>{layeredExample!.render()}</>);
+
+    expect(screen.getByText(/production · canary enabled/i)).toBeVisible();
+
+    await user.click(
+      screen.getByRole("button", { name: /open layered sheet/i }),
+    );
+    const dialog = await screen.findByRole("dialog");
+    expect(dialog).toBeVisible();
+    expect(dialog.className).toContain("bg-popover");
+    expect(dialog.className).toContain("p-1.5");
+    expect(dialog.querySelectorAll('[data-slot="layer-card"][data-layered="true"]')).toHaveLength(2);
+    expect(screen.getByText("Deploy worker-api")).toBeVisible();
+    expect(screen.getByText("Release Snapshot")).toBeVisible();
+    expect(screen.getByText("Rollout Controls")).toBeVisible();
+
+    expect(await axe(document.body)).toHaveNoViolations();
+
+    // Update release channel and submit the layered sheet form
+    const channelInput = screen.getByLabelText(/release channel/i);
+    await user.clear(channelInput);
+    await user.type(channelInput, "staging");
+    await user.click(screen.getByRole("button", { name: /deploy release/i }));
+
+    await waitFor(() => {
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    });
+    expect(screen.getByText(/staging · canary enabled/i)).toBeVisible();
   });
 });

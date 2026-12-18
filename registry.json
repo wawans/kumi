@@ -1448,6 +1448,37 @@
       ]
     },
     {
+      "name": "docs-shell",
+      "type": "registry:block",
+      "title": "Docs Shell",
+      "description": "Full-page documentation and component showcase shell composing collapsible Sidebar groups, sticky Breadcrumbs header, CommandPalette search, scoped light/dark preview toggle, Shiki CodeHighlighted blocks, right-hand TableOfContents, and Prev/Next pagination.",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@kumi/utils",
+        "@kumi/alert",
+        "@kumi/badge",
+        "@kumi/breadcrumbs",
+        "@kumi/button",
+        "@kumi/code-highlighted",
+        "@kumi/collapsible",
+        "@kumi/command-palette",
+        "@kumi/kbd",
+        "@kumi/layer-card",
+        "@kumi/page-header",
+        "@kumi/separator",
+        "@kumi/sidebar",
+        "@kumi/table-of-contents"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/docs-shell.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "settings-page",
       "type": "registry:block",
       "title": "Settings Page",

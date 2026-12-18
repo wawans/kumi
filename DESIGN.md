@@ -193,7 +193,7 @@ only if a consumer app itself uses `dark:` utilities — Kumi components don't.
 - Base UI: <https://base-ui.com>
 - Phosphor Icons: <https://phosphoricons.com>
 
-## Catalog Overview (71 Registry Items)
+## Catalog Overview (72 Registry Items)
 
 `P` = Base UI primitive wrapper. `C` = composed component or block (declares
 `registryDependencies` on the `@kumi/*` items it composes).
@@ -218,5 +218,5 @@ only if a consumer app itself uses `dark:` utilities — Kumi components don't.
   `flow` (C), `chart` (Recharts, C), `code-highlighted` (WASM-free `shiki/core` JS
   engine, C), `diff-viewer` (C), `file-tree` (C), `artifacts` (Git/repo browser block
   composing `diff-viewer` + `file-tree`, C), `console-shell` (block, C),
-  `settings-page` (block, C), `resource-inspector` (block, C),
-  `form-patterns` (block, C).
+  `docs-shell` (block, C), `settings-page` (block, C),
+  `resource-inspector` (block, C), `form-patterns` (block, C).
