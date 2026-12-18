@@ -1,0 +1,152 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing git tag to publish a GitHub Release for (e.g. v0.4.0)"
+        required: true
+        type: string
+      draft:
+        description: "Create as a draft release"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Create GitHub Release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate tag and extract release notes
+        id: release
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+          TAG_INPUT: ${{ inputs.tag }}
+          DRAFT_INPUT: ${{ inputs.draft }}
+        run: |
+          set -euo pipefail
+
+          if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
+            TAG="$TAG_INPUT"
+          else
+            TAG="$REF_NAME"
+          fi
+
+          if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::Invalid SemVer tag '$TAG'. Expected format vX.Y.Z or vX.Y.Z-prerelease."
+            exit 1
+          fi
+
+          if ! git rev-parse -q --verify "refs/tags/${TAG}" >/dev/null; then
+            echo "::error::Git tag '${TAG}' does not exist in this repository."
+            exit 1
+          fi
+
+          TAG_VERSION="${TAG#v}"
+          PKG_VERSION="$(git show "${TAG}:package.json" | node -e 'const d = JSON.parse(require("node:fs").readFileSync(0, "utf8")); process.stdout.write(d.version ?? "");')"
+
+          if [[ "$PKG_VERSION" != "$TAG_VERSION" ]]; then
+            echo "::error::Tag version (${TAG_VERSION}) does not match package.json version (${PKG_VERSION}) at tag ${TAG}."
+            exit 1
+          fi
+
+          PRERELEASE="false"
+          if [[ "$TAG" == *-* ]]; then
+            PRERELEASE="true"
+          fi
+
+          NOTES_SOURCE="generated"
+          if node scripts/extract-changelog.mjs "$TAG" > release-notes.md 2>/dev/null && [[ -s release-notes.md ]]; then
+            NOTES_SOURCE="changelog"
+            if [[ "$PRERELEASE" == "true" ]]; then
+              TAG_PATTERN='^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$'
+            else
+              TAG_PATTERN='^v[0-9]+\.[0-9]+\.[0-9]+$'
+            fi
+            PREV_TAG="$(git -c versionsort.suffix=- tag --sort=-v:refname | grep -E "$TAG_PATTERN" | awk -v cur="$TAG" 'found { print; exit } $0 == cur { found = 1 }' || true)"
+            if [[ -n "$PREV_TAG" ]]; then
+              {
+                echo ""
+                echo "**Full Changelog**: https://github.com/${GITHUB_REPOSITORY}/compare/${PREV_TAG}...${TAG}"
+              } >> release-notes.md
+            fi
+          else
+            rm -f release-notes.md
+          fi
+
+          {
+            echo "tag=${TAG}"
+            echo "prerelease=${PRERELEASE}"
+            echo "draft=${DRAFT_INPUT:-false}"
+            echo "notes_source=${NOTES_SOURCE}"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.release.outputs.tag }}
+          PRERELEASE: ${{ steps.release.outputs.prerelease }}
+          DRAFT: ${{ steps.release.outputs.draft }}
+          NOTES_SOURCE: ${{ steps.release.outputs.notes_source }}
+        run: |
+          set -euo pipefail
+
+          ARGS=(--title "Kumi ${TAG}")
+
+          if [[ "$NOTES_SOURCE" == "changelog" ]]; then
+            ARGS+=(--notes-file release-notes.md)
+          else
+            ARGS+=(--generate-notes)
+          fi
+
+          if [[ "$PRERELEASE" == "true" ]]; then
+            ARGS+=(--prerelease)
+          fi
+
+          if [[ "$DRAFT" == "true" ]]; then
+            ARGS+=(--draft)
+          fi
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release ${TAG} already exists; updating release metadata."
+            EDIT_ARGS=(--title "Kumi ${TAG}")
+            if [[ "$NOTES_SOURCE" == "changelog" ]]; then
+              EDIT_ARGS+=(--notes-file release-notes.md)
+            fi
+            if [[ "$PRERELEASE" == "true" ]]; then
+              EDIT_ARGS+=(--prerelease)
+            else
+              EDIT_ARGS+=(--prerelease=false)
+            fi
+            if [[ "$DRAFT" == "true" ]]; then
+              EDIT_ARGS+=(--draft)
+            else
+              EDIT_ARGS+=(--draft=false)
+            fi
+            gh release edit "$TAG" "${EDIT_ARGS[@]}"
+          else
+            gh release create "$TAG" "${ARGS[@]}" --verify-tag
+          fi
