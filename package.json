@@ -19,6 +19,7 @@
     "theme:check": "node scripts/sync-theme.mjs --check",
     "catalog:sync": "node scripts/generate-catalog-docs.mjs",
     "catalog:check": "node scripts/generate-catalog-docs.mjs --check",
+    "changelog:generate": "node scripts/generate-changelog.mjs",
     "verify:registry": "node scripts/verify-registry.mjs",
     "test": "vitest run",
     "test:watch": "vitest",

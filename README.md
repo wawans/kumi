@@ -94,8 +94,9 @@ pnpm typecheck       # typecheck the docs app and registry sources
 pnpm verify:registry # validate DESIGN.md rules, imports, theme parity, and catalog sync
 pnpm test            # run Vitest SSR, interaction, and axe accessibility suites
 pnpm registry:build  # build public/r/*.json from registry.json
-pnpm build:site      # build registry + docs + static route stubs + sitemap.xml + llms.txt
-pnpm test:e2e        # run Vite + Next.js App Router consumer CLI install smoke tests
+pnpm build:site         # build registry + docs + static route stubs + sitemap.xml + llms.txt
+pnpm test:e2e           # run Vite + Next.js App Router consumer CLI install smoke tests
+pnpm changelog:generate # draft a CHANGELOG.md section from git commits + registry.json diff
 ```
 
 To test installing components from a local registry build, serve `public/`

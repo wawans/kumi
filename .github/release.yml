@@ -1,0 +1,30 @@
+changelog:
+  exclude:
+    labels:
+      - ignore-for-release
+    authors:
+      - dependabot
+      - github-actions
+  categories:
+    - title: "⚠️ Breaking Changes"
+      labels:
+        - breaking
+        - breaking-change
+    - title: "✨ New Components & Features"
+      labels:
+        - component
+        - block
+        - feature
+        - enhancement
+    - title: "🐛 Bug Fixes"
+      labels:
+        - bug
+        - fix
+    - title: "📚 Documentation & Skills"
+      labels:
+        - documentation
+        - docs
+        - skills
+    - title: "🔧 Maintenance"
+      labels:
+        - "*"

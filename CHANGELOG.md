@@ -27,7 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `scripts/generate-catalog-docs.mjs` (`pnpm catalog:sync` / `pnpm catalog:check`, enforced by `pnpm verify:registry`) auto-generating `skills/kumi/references/catalog.md`.
   - Full-catalog `public/llms-full.txt` generated during `pnpm build:site`.
   - shadcn MCP Server setup documentation on `/docs/skills`.
-- **Release Automation:** Added `CHANGELOG.md`, `scripts/extract-changelog.mjs`, and `.github/workflows/release.yml` to publish GitHub Releases automatically on `v*` tag pushes.
+- **Release Automation:** Added `CHANGELOG.md`, `scripts/generate-changelog.mjs` (`pnpm changelog:generate` — registry-aware & Conventional Commit changelog generator with breaking-change detection), `scripts/extract-changelog.mjs`, `.github/release.yml`, and `.github/workflows/release.yml` to publish GitHub Releases automatically on `v*` tag pushes.
 
 ### Changed
 - Refactored `@kumi/artifacts` to compose `@kumi/diff-viewer` and `@kumi/file-tree` (-268 net lines).
