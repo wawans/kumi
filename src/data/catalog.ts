@@ -7,7 +7,7 @@ import type {
 } from "@/components/types";
 
 export const REPO_URL = "https://github.com/wawans/kumi";
-export const SITE_URL = "https://wawans.github.io/kumi";
+export const SITE_URL = "https://kumi-ui.pages.dev";
 export const REGISTRY_URL = `${SITE_URL}/r/{name}.json`;
 export const LLMS_TXT_URL = `${SITE_URL}/llms.txt`;
 

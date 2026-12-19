@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "kumi",
-  "homepage": "https://wawans.github.io/kumi/",
+  "homepage": "https://kumi-ui.pages.dev/",
   "items": [
     {
       "name": "utils",

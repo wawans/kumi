@@ -34,6 +34,7 @@ import {
   CATEGORIES,
   COMPONENTS,
   LLMS_TXT_URL,
+  REGISTRY_URL,
   TOTAL_REGISTRY_COUNT,
   UI_COMPONENTS,
   getComponentsByCategory,
@@ -157,7 +158,7 @@ export function OverviewPage() {
             <span className="font-mono">@kumi</span>
           </LayerCardSecondary>
           <LayerCardPrimary className="grid min-w-0 gap-2 p-3">
-            <ClipboardText text="pnpm dlx shadcn@latest registry add @kumi=https://wawans.github.io/kumi/r/{name}.json" />
+            <ClipboardText text={`pnpm dlx shadcn@latest registry add @kumi=${REGISTRY_URL}`} />
             <ClipboardText text="pnpm dlx shadcn@latest add @kumi/theme @kumi/button @kumi/field @kumi/layer-dialog" />
           </LayerCardPrimary>
         </LayerCard>

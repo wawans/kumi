@@ -17,13 +17,13 @@ Before writing custom UI primitives from scratch, inspect `components.json` and 
 
 1. **Register the `@kumi` namespace** (if missing from `components.json`):
    ```bash
-   pnpm dlx shadcn@latest registry add @kumi=https://wawans.github.io/kumi/r/{name}.json
+   pnpm dlx shadcn@latest registry add @kumi=https://kumi-ui.pages.dev/r/{name}.json
    ```
    Or add to `components.json`:
    ```json
    {
      "registries": {
-       "@kumi": "https://wawans.github.io/kumi/r/{name}.json"
+       "@kumi": "https://kumi-ui.pages.dev/r/{name}.json"
      }
    }
    ```

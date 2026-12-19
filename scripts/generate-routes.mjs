@@ -19,7 +19,7 @@ const args = new Set(process.argv.slice(2));
 const dryRun = args.has("--dry-run");
 
 const SITE_ORIGIN = (
-  process.env.KUMI_SITE_URL ?? "https://wawans.github.io/kumi"
+  process.env.KUMI_SITE_URL ?? "https://kumi-ui.pages.dev"
 ).replace(/\/$/, "");
 
 const pkg = JSON.parse(fs.readFileSync(packageJsonPath, "utf8"));

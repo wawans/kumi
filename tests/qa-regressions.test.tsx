@@ -195,7 +195,7 @@ describe("[P2] DocsCommandPalette dynamic count & block navigation", () => {
 describe("[P3] ClipboardText horizontal scroll without break-all", () => {
   it("renders single-line CLI command with overflow-x-auto whitespace-nowrap and without break-all", () => {
     const cmd =
-      "pnpm dlx shadcn@latest registry add @kumi=https://wawans.github.io/kumi/r/{name}.json";
+      "pnpm dlx shadcn@latest registry add @kumi=https://kumi-ui.pages.dev/r/{name}.json";
     const { container } = render(<ClipboardText text={cmd} />);
 
     const root = container.querySelector('[data-slot="clipboard-text"]');

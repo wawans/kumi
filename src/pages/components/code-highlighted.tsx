@@ -22,7 +22,7 @@ pnpm dlx shadcn@latest add @kumi/button @kumi/code-highlighted`;
 
 const sampleJsonCode = `{
   "registries": {
-    "@kumi": "https://wawans.github.io/kumi/r/{name}.json"
+    "@kumi": "https://kumi-ui.pages.dev/r/{name}.json"
   }
 }`;
 
@@ -154,7 +154,7 @@ pnpm dlx shadcn@latest add @kumi/button @kumi/code-highlighted\`}
             lang="json"
             code={\`{
   "registries": {
-    "@kumi": "https://wawans.github.io/kumi/r/{name}.json"
+    "@kumi": "https://kumi-ui.pages.dev/r/{name}.json"
   }
 }\`}
             showLineNumbers

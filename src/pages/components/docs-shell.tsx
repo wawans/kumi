@@ -159,7 +159,7 @@ function DocsShellHeroDemo() {
     <DocsShell
       embedded
       brandName="Kumi Docs"
-      version="v0.4.0"
+      version="v0.5.0"
       subtitle="@kumi · documentation"
       footerLabel="Base UI · Tailwind v4"
       navGroups={SAMPLE_DOCS_NAV_GROUPS}
@@ -401,7 +401,7 @@ export function DocsLayout({
     <DocsShell
       embedded
       brandName="Kumi Docs"
-      version="v0.4.0"
+      version="v0.5.0"
       navGroups={navGroups}
       activeNavId={activeNavId}
       onNavSelect={(item) => setActiveNavId(item.id)}

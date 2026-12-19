@@ -11,9 +11,9 @@ Kumi uses layered surfaces instead of heavy drop shadows, secondary-default
 buttons, `Field`-based form wiring, and `.dark`-class theming without `dark:`
 overrides inside components.
 
-- **Docs & Showcase:** https://wawans.github.io/kumi/
-- **Registry Endpoint:** `https://wawans.github.io/kumi/r/{name}.json`
-- **Plain-Text Catalog (`llms.txt` / `llms-full.txt`):** https://wawans.github.io/kumi/llms.txt · https://wawans.github.io/kumi/llms-full.txt
+- **Docs & Showcase:** https://kumi-ui.pages.dev/
+- **Registry Endpoint:** `https://kumi-ui.pages.dev/r/{name}.json`
+- **Plain-Text Catalog (`llms.txt` / `llms-full.txt`):** https://kumi-ui.pages.dev/llms.txt · https://kumi-ui.pages.dev/llms-full.txt
 - **Design System Notes:** [DESIGN.md](DESIGN.md)
 
 ## Installation
@@ -27,7 +27,7 @@ project so you own and can edit the source — there is no runtime Kumi package.
    ```json
    {
      "registries": {
-       "@kumi": "https://wawans.github.io/kumi/r/{name}.json"
+       "@kumi": "https://kumi-ui.pages.dev/r/{name}.json"
      }
    }
    ```
@@ -35,7 +35,7 @@ project so you own and can edit the source — there is no runtime Kumi package.
    Or add it via the CLI:
 
    ```bash
-   pnpm dlx shadcn@latest registry add @kumi=https://wawans.github.io/kumi/r/{name}.json
+   pnpm dlx shadcn@latest registry add @kumi=https://kumi-ui.pages.dev/r/{name}.json
    ```
 
 2. Install the theme first, then add the components you need:
