@@ -1,10 +1,14 @@
 import * as React from "react";
 import {
+  ChartLineUpIcon,
   CpuIcon,
   DatabaseIcon,
+  GearSixIcon,
   GlobeIcon,
   HouseIcon,
+  PlusIcon,
   RocketLaunchIcon,
+  TerminalIcon,
 } from "@phosphor-icons/react";
 
 import type { ComponentDoc } from "@/components/types";
@@ -12,12 +16,154 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   ConsoleShell,
-  DEFAULT_CONSOLE_DEPLOYMENTS,
-  DEFAULT_CONSOLE_KPIS,
-  DEFAULT_CONSOLE_TRAFFIC,
   type ConsoleNavGroup,
+  type ConsoleNavItem,
 } from "@/components/ui/console-shell";
 import { LayerCard } from "@/components/ui/layer-card";
+import {
+  PageHeader,
+  PageHeaderActions,
+  PageHeaderDescription,
+  PageHeaderHeading,
+  PageHeaderRow,
+  PageHeaderTitle,
+} from "@/components/ui/page-header";
+import {
+  StatCard,
+  StatCardDelta,
+  StatCardDescription,
+  StatCardHeader,
+  StatCardLabel,
+  StatCardSparkline,
+  StatCardValue,
+} from "@/components/ui/stat-card";
+
+const SAMPLE_NAV_GROUPS: ConsoleNavGroup[] = [
+  {
+    label: "Platform",
+    items: [
+      {
+        id: "overview",
+        label: "Overview",
+        icon: <HouseIcon aria-hidden />,
+        shortcut: "G O",
+      },
+      {
+        id: "deployments",
+        label: "Deployments",
+        icon: <RocketLaunchIcon aria-hidden />,
+        badge: "6",
+        shortcut: "G D",
+      },
+      {
+        id: "analytics",
+        label: "Analytics",
+        icon: <ChartLineUpIcon aria-hidden />,
+        shortcut: "G A",
+      },
+    ],
+  },
+  {
+    label: "Operations",
+    items: [
+      {
+        id: "domains",
+        label: "Domains",
+        icon: <GlobeIcon aria-hidden />,
+        shortcut: "G M",
+      },
+      {
+        id: "logs",
+        label: "Runtime Logs",
+        icon: <TerminalIcon aria-hidden />,
+        shortcut: "G L",
+      },
+    ],
+  },
+];
+
+const SAMPLE_FOOTER_ITEMS: ConsoleNavItem[] = [
+  {
+    id: "settings",
+    label: "Settings",
+    icon: <GearSixIcon aria-hidden />,
+    shortcut: "G S",
+  },
+];
+
+const SAMPLE_KPIS = [
+  {
+    id: "requests",
+    label: "Requests (24h)",
+    value: "1.48M",
+    delta: "+12.4%",
+    trend: "up" as const,
+    tone: "positive" as const,
+    description: "Across 18 edge regions",
+    sparkline: [82, 91, 88, 104, 118, 129, 142, 148],
+    sparklineTone: "primary" as const,
+  },
+  {
+    id: "latency",
+    label: "P99 Latency",
+    value: "18.4 ms",
+    delta: "-3.1 ms",
+    trend: "down" as const,
+    tone: "positive" as const,
+    description: "Global median 6.2 ms",
+    sparkline: [24, 23, 22, 21, 20, 19.5, 19, 18.4],
+    sparklineTone: "success" as const,
+  },
+  {
+    id: "errors",
+    label: "5xx Error Rate",
+    value: "0.04%",
+    delta: "-0.02%",
+    trend: "down" as const,
+    tone: "positive" as const,
+    description: "SLA target < 0.10%",
+    sparkline: [0.09, 0.08, 0.07, 0.06, 0.08, 0.05, 0.04, 0.04],
+    sparklineTone: "info" as const,
+  },
+  {
+    id: "deployments",
+    label: "Deployments (7d)",
+    value: "42",
+    delta: "+6",
+    trend: "up" as const,
+    tone: "neutral" as const,
+    description: "98.1% build success rate",
+    sparkline: [4, 6, 5, 7, 8, 5, 7],
+    sparklineTone: "primary" as const,
+  },
+];
+
+const SAMPLE_SERVICES = [
+  {
+    name: "api-gateway",
+    commit: "a3f91c2 · main",
+    region: "Global",
+    latency: "14 ms",
+    status: "Live" as const,
+    variant: "success" as const,
+  },
+  {
+    name: "auth-worker",
+    commit: "8d21e0b · main",
+    region: "US East",
+    latency: "9 ms",
+    status: "Live" as const,
+    variant: "success" as const,
+  },
+  {
+    name: "billing-webhooks",
+    commit: "c401ab9 · fix/retry-backoff",
+    region: "EU West",
+    latency: "32 ms",
+    status: "Building" as const,
+    variant: "info" as const,
+  },
+];
 
 const customNavGroups: ConsoleNavGroup[] = [
   {
@@ -26,21 +172,19 @@ const customNavGroups: ConsoleNavGroup[] = [
       {
         id: "overview",
         label: "Overview",
-        description: "Cluster throughput, latency SLA, and live releases.",
         icon: <HouseIcon aria-hidden />,
         shortcut: "G O",
       },
       {
-        id: "deployments",
+        id: "releases",
         label: "Releases",
-        description: "Searchable release history with status filtering.",
         icon: <RocketLaunchIcon aria-hidden />,
+        badge: "4",
         shortcut: "G R",
       },
       {
         id: "compute",
         label: "Compute Nodes",
-        description: "Custom consumer view rendered via the renderView prop.",
         icon: <CpuIcon aria-hidden />,
         shortcut: "G C",
       },
@@ -50,281 +194,381 @@ const customNavGroups: ConsoleNavGroup[] = [
     label: "Data & Edge",
     items: [
       {
-        id: "storage",
+        id: "databases",
         label: "Databases",
-        description: "Regional primary and read-replica clusters.",
         icon: <DatabaseIcon aria-hidden />,
       },
       {
         id: "domains",
         label: "Edge Routes",
-        description: "Anycast TLS hostnames and routing rules.",
         icon: <GlobeIcon aria-hidden />,
       },
     ],
   },
 ];
 
-function CustomViewConsoleDemo() {
-  const [view, setView] = React.useState("compute");
+function ConsoleShellHeroDemo() {
+  const [activeNavId, setActiveNavId] = React.useState("overview");
 
   return (
     <ConsoleShell
       embedded
+      workspaceName="acme-cloud"
+      environment="Production"
+      navGroups={SAMPLE_NAV_GROUPS}
+      footerItems={SAMPLE_FOOTER_ITEMS}
+      activeNavId={activeNavId}
+      onNavSelect={(item) => setActiveNavId(item.id)}
+    >
+      <PageHeader>
+        <PageHeaderRow className="flex-wrap gap-3">
+          <PageHeaderHeading className="min-w-0">
+            <PageHeaderTitle className="flex-wrap">
+              <span>Overview</span>
+              <Badge variant="info" className="font-normal">
+                Production
+              </Badge>
+            </PageHeaderTitle>
+            <PageHeaderDescription>
+              Single-page application shell example. Sidebar links update active
+              state while your router supplies page children.
+            </PageHeaderDescription>
+          </PageHeaderHeading>
+          <PageHeaderActions className="flex-wrap">
+            <Button variant="primary" size="sm" icon={<PlusIcon aria-hidden />}>
+              Deploy release
+            </Button>
+          </PageHeaderActions>
+        </PageHeaderRow>
+      </PageHeader>
+
+      <section
+        aria-label="Key metrics"
+        className="grid min-w-0 grid-cols-1 gap-3 @md:grid-cols-2 @4xl:grid-cols-4"
+      >
+        {SAMPLE_KPIS.map((kpi) => (
+          <StatCard key={kpi.id} density="compact" className="min-w-0">
+            <StatCardHeader className="flex-wrap gap-1.5">
+              <StatCardLabel className="min-w-0 truncate">
+                {kpi.label}
+              </StatCardLabel>
+              <StatCardDelta
+                trend={kpi.trend}
+                tone={kpi.tone}
+                className="shrink-0"
+              >
+                {kpi.delta}
+              </StatCardDelta>
+            </StatCardHeader>
+            <StatCardValue>{kpi.value}</StatCardValue>
+            <StatCardSparkline
+              data={kpi.sparkline}
+              tone={kpi.sparklineTone}
+              height={28}
+            />
+            <StatCardDescription>{kpi.description}</StatCardDescription>
+          </StatCard>
+        ))}
+      </section>
+
+      <LayerCard>
+        <LayerCard.Secondary className="justify-between gap-2">
+          <h2 className="text-sm font-medium text-foreground">
+            Active Edge Services
+          </h2>
+          <Badge appearance="dot" variant="success">
+            3 healthy
+          </Badge>
+        </LayerCard.Secondary>
+        <LayerCard.Primary className="gap-0 p-0">
+          {SAMPLE_SERVICES.map((service, index) => (
+            <div
+              key={service.name}
+              className={
+                index < SAMPLE_SERVICES.length - 1
+                  ? "flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3"
+                  : "flex flex-wrap items-center justify-between gap-3 px-4 py-3"
+              }
+            >
+              <div className="min-w-0">
+                <div className="font-mono text-xs font-medium text-foreground">
+                  {service.name}
+                </div>
+                <div className="font-mono text-[11px] text-muted-foreground">
+                  {service.commit}
+                </div>
+              </div>
+              <div className="flex items-center gap-3">
+                <span className="text-xs text-muted-foreground">
+                  {service.region}
+                </span>
+                <span className="font-mono text-xs text-foreground tabular-nums">
+                  {service.latency}
+                </span>
+                <Badge appearance="dot" variant={service.variant}>
+                  {service.status}
+                </Badge>
+              </div>
+            </div>
+          ))}
+        </LayerCard.Primary>
+      </LayerCard>
+    </ConsoleShell>
+  );
+}
+
+function ExpandedCustomConsoleDemo() {
+  const [activeNavId, setActiveNavId] = React.useState("overview");
+
+  return (
+    <ConsoleShell
+      embedded
+      defaultSidebarOpen
       workspaceName="northstar-ops"
       environment="Staging"
       navGroups={customNavGroups}
-      activeView={view}
-      onActiveViewChange={setView}
-      renderView={(activeId) => {
-        if (activeId !== "compute") return undefined;
-        return (
-          <LayerCard>
-            <LayerCard.Secondary className="justify-between">
-              <h2 className="text-sm font-medium text-foreground">
-                Regional Compute Pool
-              </h2>
-              <Badge appearance="dot" variant="success">
-                12 / 12 healthy
-              </Badge>
-            </LayerCard.Secondary>
-            <LayerCard.Primary className="gap-3">
-              <p className="text-sm text-muted-foreground">
-                Pass a <code className="font-mono text-xs text-foreground">renderView</code>{" "}
-                callback to mount your own route content inside the shell while
-                keeping the built-in overview, deployments, and analytics views
-                as fallbacks.
-              </p>
-              <div className="flex flex-wrap items-center gap-2">
-                <Button
-                  size="sm"
-                  variant="secondary"
-                  onClick={() => setView("overview")}
-                >
-                  Switch to Overview
-                </Button>
-                <Button
-                  size="sm"
-                  variant="secondary"
-                  onClick={() => setView("deployments")}
-                >
-                  Inspect Releases
-                </Button>
-              </div>
-            </LayerCard.Primary>
-          </LayerCard>
-        );
-      }}
-    />
+      footerItems={SAMPLE_FOOTER_ITEMS}
+      activeNavId={activeNavId}
+      onNavSelect={(item) => setActiveNavId(item.id)}
+      headerActions={
+        <Button variant="secondary" size="sm">
+          Invite
+        </Button>
+      }
+    >
+      <LayerCard>
+        <LayerCard.Secondary className="justify-between gap-2">
+          <h2 className="text-sm font-medium text-foreground">
+            Route Canvas Slot
+          </h2>
+          <Badge variant="neutral">children</Badge>
+        </LayerCard.Secondary>
+        <LayerCard.Primary className="gap-2.5">
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            Mount your Next.js App Router{" "}
+            <code className="font-mono text-xs text-foreground">children</code>{" "}
+            or React Router{" "}
+            <code className="font-mono text-xs text-foreground">
+              &lt;Outlet /&gt;
+            </code>{" "}
+            directly inside{" "}
+            <code className="font-mono text-xs text-foreground">
+              ConsoleShell
+            </code>
+            . Pass{" "}
+            <code className="font-mono text-xs text-foreground">
+              renderNavLink
+            </code>{" "}
+            or{" "}
+            <code className="font-mono text-xs text-foreground">href</code> on
+            items to wire native client-side navigation.
+          </p>
+        </LayerCard.Primary>
+      </LayerCard>
+    </ConsoleShell>
   );
 }
 
 const doc: ComponentDoc = {
   slug: "console-shell",
-  usage: `import { ConsoleShell } from "@/components/ui/console-shell";
+  usage: `import { ConsoleShell, type ConsoleNavGroup } from "@/components/ui/console-shell";
 
-export function DashboardPage() {
+export default function ConsoleLayout({
+  navGroups,
+  children,
+}: {
+  navGroups: ConsoleNavGroup[];
+  children: React.ReactNode;
+}) {
   return (
     <ConsoleShell
       workspaceName="acme-cloud"
       environment="Production"
-    />
+      navGroups={navGroups}
+      activeNavId="overview"
+    >
+      {children}
+    </ConsoleShell>
   );
 }`,
   hero: {
-    title: "Developer Console Shell",
+    title: "Developer Console Application Shell",
     description:
-      "Full-page responsive developer console composing a collapsible Sidebar, ⌘K CommandPalette, PageHeader, 4-up StatCard KPI row with sparklines, Recharts traffic AreaChart, and a searchable Deployments DataTable.",
+      "Lightweight, router-agnostic developer console shell composing a collapsible icon-rail Sidebar, top utility bar, ⌘K CommandPalette, and a children workspace canvas. Clicking sidebar items updates active highlight while keeping a single page.",
     layout: "flush",
     expandable: true,
-    code: `import { ConsoleShell } from "@/components/ui/console-shell";
+    code: `import * as React from "react";
+import { ConsoleShell, type ConsoleNavGroup } from "@/components/ui/console-shell";
+import { LayerCard } from "@/components/ui/layer-card";
 
-export function DeveloperConsole() {
+export function DeveloperConsoleLayout({
+  navGroups,
+  children,
+}: {
+  navGroups: ConsoleNavGroup[];
+  children?: React.ReactNode;
+}) {
+  const [activeNavId, setActiveNavId] = React.useState("overview");
+
   return (
     <ConsoleShell
       embedded
       workspaceName="acme-cloud"
       environment="Production"
-    />
+      navGroups={navGroups}
+      activeNavId={activeNavId}
+      onNavSelect={(item) => setActiveNavId(item.id)}
+    >
+      {children ?? (
+        <LayerCard>
+          <LayerCard.Secondary>Overview</LayerCard.Secondary>
+          <LayerCard.Primary>Your dashboard route content.</LayerCard.Primary>
+        </LayerCard>
+      )}
+    </ConsoleShell>
   );
 }`,
-    render: () => (
-      <ConsoleShell
-        embedded
-        workspaceName="acme-cloud"
-        environment="Production"
-      />
-    ),
+    render: () => <ConsoleShellHeroDemo />,
   },
   examples: [
     {
-      id: "controlled-custom-view",
-      title: "Controlled Navigation & Custom Views",
+      id: "expanded-custom-shell",
+      title: "Expanded Sidebar & Custom Header Actions",
       description:
-        "Supply custom navGroups, control activeView from your router, and return custom JSX from renderView while letting built-in views fall through.",
+        "Supply custom navGroups, defaultSidebarOpen, and headerActions while rendering your route page directly through children.",
       layout: "flush",
       expandable: true,
       code: `import * as React from "react";
+import { Button } from "@/components/ui/button";
 import { ConsoleShell, type ConsoleNavGroup } from "@/components/ui/console-shell";
-import { LayerCard } from "@/components/ui/layer-card";
 
-export function CustomRouteConsole({ navGroups }: { navGroups: ConsoleNavGroup[] }) {
-  const [view, setView] = React.useState("compute");
+export function CustomConsoleShell({
+  navGroups,
+  children,
+}: {
+  navGroups: ConsoleNavGroup[];
+  children: React.ReactNode;
+}) {
+  const [activeNavId, setActiveNavId] = React.useState("overview");
 
   return (
     <ConsoleShell
       embedded
+      defaultSidebarOpen
       workspaceName="northstar-ops"
       environment="Staging"
       navGroups={navGroups}
-      activeView={view}
-      onActiveViewChange={setView}
-      renderView={(activeId) => {
-        if (activeId !== "compute") return undefined;
-        return (
-          <LayerCard>
-            <LayerCard.Secondary>Regional Compute Pool</LayerCard.Secondary>
-            <LayerCard.Primary>Custom view content</LayerCard.Primary>
-          </LayerCard>
-        );
-      }}
-    />
+      activeNavId={activeNavId}
+      onNavSelect={(item) => setActiveNavId(item.id)}
+      headerActions={<Button variant="secondary" size="sm">Invite</Button>}
+    >
+      {children}
+    </ConsoleShell>
   );
 }`,
-      render: () => <CustomViewConsoleDemo />,
-    },
-    {
-      id: "deployments-focus",
-      title: "Starting on Deployments View",
-      description:
-        "Pass defaultView=\"deployments\" along with custom KPIs, traffic, or deployment rows to open directly on the searchable DataTable view.",
-      layout: "flush",
-      expandable: true,
-      code: `import {
-  ConsoleShell,
-  DEFAULT_CONSOLE_DEPLOYMENTS,
-  DEFAULT_CONSOLE_KPIS,
-  DEFAULT_CONSOLE_TRAFFIC,
-} from "@/components/ui/console-shell";
-
-export function DeploymentsConsole() {
-  return (
-    <ConsoleShell
-      embedded
-      defaultView="deployments"
-      kpis={DEFAULT_CONSOLE_KPIS}
-      traffic={DEFAULT_CONSOLE_TRAFFIC}
-      deployments={DEFAULT_CONSOLE_DEPLOYMENTS}
-    />
-  );
-}`,
-      render: () => (
-        <ConsoleShell
-          embedded
-          defaultView="deployments"
-          kpis={DEFAULT_CONSOLE_KPIS}
-          traffic={DEFAULT_CONSOLE_TRAFFIC}
-          deployments={DEFAULT_CONSOLE_DEPLOYMENTS}
-        />
-      ),
+      render: () => <ExpandedCustomConsoleDemo />,
     },
   ],
   exports: [
     "ConsoleShell",
-    "DEFAULT_CONSOLE_KPIS",
-    "DEFAULT_CONSOLE_TRAFFIC",
-    "DEFAULT_CONSOLE_DEPLOYMENTS",
     "ConsoleShellProps",
     "ConsoleNavGroup",
     "ConsoleNavItem",
-    "ConsoleKpi",
-    "ConsoleTrafficPoint",
-    "ConsoleDeployment",
-    "ConsoleDeploymentStatus",
+    "ConsoleCommandAction",
+    "ConsoleNavLinkRenderProps",
   ],
   api: [
     {
       name: "ConsoleShell",
       description:
-        "Complete responsive console layout block with sidebar navigation, command palette quick-jump, KPI cards, timeseries AreaChart, and searchable deployments DataTable.",
+        "Responsive developer console application shell with collapsible icon-rail sidebar, top utility bar, ⌘K command palette, and children workspace slot.",
       props: [
         {
           name: "workspaceName",
           type: "string",
-          default: '"acme-cloud"',
+          default: '"Workspace"',
           description:
             "Workspace name displayed in the sidebar header and top utility breadcrumb.",
         },
         {
+          name: "workspaceIcon",
+          type: "React.ReactNode",
+          description:
+            "Optional custom icon displayed inside the sidebar workspace badge.",
+        },
+        {
           name: "environment",
           type: "string",
-          default: '"Production"',
           description:
-            "Environment status label displayed in the top bar and PageHeader badge.",
+            "Optional environment status badge displayed in the top utility bar.",
+        },
+        {
+          name: "title",
+          type: "string",
+          description:
+            "Explicit section title shown in the top utility bar. Defaults to the active nav item label.",
         },
         {
           name: "navGroups",
           type: "ConsoleNavGroup[]",
+          default: "[]",
           description:
-            "Grouped sidebar navigation sections. Defaults to Platform and Operations groups.",
+            "Grouped sidebar navigation sections. Items support href, isActive, badge, shortcut, and onClick.",
         },
         {
-          name: "activeView",
+          name: "footerItems",
+          type: "ConsoleNavItem[]",
+          default: "[]",
+          description:
+            "Secondary navigation items rendered in the sidebar footer.",
+        },
+        {
+          name: "activeNavId",
           type: "string",
           description:
-            "Controlled active navigation view id (pairs with onActiveViewChange).",
+            "Active navigation item ID (typically derived from your router pathname).",
         },
         {
-          name: "defaultView",
-          type: "string",
-          default: '"overview"',
-          description: "Initial active view id when uncontrolled.",
-        },
-        {
-          name: "onActiveViewChange",
-          type: "(viewId: string) => void",
+          name: "onNavSelect",
+          type: "(item: ConsoleNavItem) => void",
           description:
-            "Callback fired when the user switches views via the sidebar or CommandPalette.",
+            "Optional callback fired when a nav item is clicked in the sidebar or selected via ⌘K.",
         },
         {
-          name: "kpis",
-          type: "ConsoleKpi[]",
-          default: "DEFAULT_CONSOLE_KPIS",
+          name: "renderNavLink",
+          type: "(item: ConsoleNavItem, props: ConsoleNavLinkRenderProps) => React.ReactNode",
           description:
-            "Array of KPI metrics rendered inside the 4-column StatCard row.",
+            "Optional adapter for mounting Next.js Link or React Router Link on sidebar items.",
         },
         {
-          name: "traffic",
-          type: "ConsoleTrafficPoint[]",
-          default: "DEFAULT_CONSOLE_TRAFFIC",
+          name: "headerActions",
+          type: "React.ReactNode",
           description:
-            "Timeseries points plotted in the Recharts AreaChart inside ChartContainer.",
+            "Optional controls rendered in the top bar next to the ⌘K quick-jump button.",
         },
         {
-          name: "deployments",
-          type: "ConsoleDeployment[]",
-          default: "DEFAULT_CONSOLE_DEPLOYMENTS",
+          name: "commandActions",
+          type: "ConsoleCommandAction[]",
           description:
-            "Deployment rows rendered inside the searchable and sortable DataTable.",
+            "Optional action commands listed under Actions inside the ⌘K Command Palette.",
         },
         {
-          name: "onDeploy",
-          type: "() => void",
-          description:
-            "Custom handler for the primary Deploy release button. When omitted, appends a simulated Building deployment row.",
-        },
-        {
-          name: "renderView",
-          type: "(viewId: string) => React.ReactNode",
-          description:
-            "Optional view renderer for custom routes; returning undefined falls back to the built-in console view.",
+          name: "children",
+          type: "React.ReactNode",
+          description: "Main workspace page content rendered inside SidebarInset.",
         },
         {
           name: "embedded",
           type: "boolean",
           default: "false",
           description:
-            "Renders cleanly inside a bordered showcase frame without forcing full-viewport min-h-svh height and defaults global keyboard shortcuts off.",
+            "Renders inside a bordered showcase frame without forcing full-viewport min-h-svh height and defaults global keyboard shortcuts off.",
+        },
+        {
+          name: "defaultSidebarOpen",
+          type: "boolean",
+          default: "!embedded",
+          description: "Initial expanded state of the desktop sidebar rail.",
         },
         {
           name: "enableShortcuts",
@@ -337,10 +581,10 @@ export function DeploymentsConsole() {
     },
   ],
   notes: [
-    "Set embedded={true} when displaying ConsoleShell inside documentation frames, marketing previews, or split panes so it avoids min-h-svh overflow and does not hijack global ⌘K / ⌘B shortcuts.",
-    "In full-page app mode (embedded={false}, the default), pressing ⌘K / Ctrl+K opens the quick-jump CommandPalette and ⌘B / Ctrl+B collapses the Sidebar into an icon rail with Base UI tooltips.",
-    "Only one primary button (Deploy release) appears per view in keeping with Kumi's emphasis rule; secondary controls use the default secondary or ghost variants.",
-    "All chart series, KPI deltas, sparklines, and status badges consume semantic CSS variables so light and dark themes work automatically with zero dark: classes.",
+    "ConsoleShell is a pure application shell: it ships zero hardcoded mock navigation, charts, or tables, keeping installed dependencies minimal.",
+    "Wire your router by setting activeNavId from usePathname() / useLocation() and passing href or renderNavLink on nav items.",
+    "Set embedded={true} when displaying ConsoleShell inside documentation frames or previews so it avoids min-h-svh overflow and does not hijack global ⌘K / ⌘B shortcuts.",
+    "Tapping a sidebar link on mobile automatically dismisses the overlay drawer.",
   ],
 };
 

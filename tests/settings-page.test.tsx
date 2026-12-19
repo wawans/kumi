@@ -1,201 +1,220 @@
 import * as React from "react";
 import { renderToString } from "react-dom/server";
-import { render, screen, within } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import {
-  DEFAULT_API_TOKENS,
   SettingsPage,
+  SettingsRow,
+  SettingsSection,
+  SettingsTabPanel,
+  SettingsTabs,
 } from "@/components/ui/settings-page";
+import { Switch } from "@/components/ui/switch";
 
 describe("SettingsPage", () => {
   it("renders cleanly on the server via renderToString", () => {
     const html = renderToString(
       <SettingsPage
-        workspaceName="Acme Cloud"
-        workspaceSlug="acme-cloud"
-        initialTokens={DEFAULT_API_TOKENS}
-      />,
+        title="Workspace Settings"
+        badge={<Badge variant="success">Active</Badge>}
+        description="Manage workspace configuration."
+      >
+        <SettingsTabs
+          defaultValue="general"
+          tabs={[
+            { id: "general", label: "General" },
+            { id: "tokens", label: "API Tokens", badge: 2 },
+            { id: "danger", label: "Danger Zone" },
+          ]}
+        >
+          <SettingsTabPanel value="general">
+            <SettingsSection title="Profile">
+              <SettingsRow
+                label="Display name"
+                description="Shown across console menus."
+                control={<Button size="sm">Edit</Button>}
+              />
+            </SettingsSection>
+          </SettingsTabPanel>
+        </SettingsTabs>
+      </SettingsPage>,
     );
 
     expect(html).toContain('data-slot="settings-page"');
+    expect(html).toContain('data-slot="settings-section"');
+    expect(html).toContain('data-slot="settings-row"');
     expect(html).toContain("Workspace Settings");
-    expect(html).toContain("General");
     expect(html).toContain("API Tokens");
-    expect(html).toContain("Danger Zone");
   });
 
-  it("switches across General, API Tokens, and Danger Zone tabs", async () => {
+  it("switches across SettingsTabs panels and fires onValueChange", async () => {
     const user = userEvent.setup();
-    const onTabChange = vi.fn();
+    const onValueChange = vi.fn();
 
-    render(<SettingsPage onTabChange={onTabChange} />);
+    render(
+      <SettingsPage title="Workspace Settings">
+        <SettingsTabs
+          defaultValue="general"
+          onValueChange={onValueChange}
+          tabs={[
+            { id: "general", label: "General" },
+            { id: "tokens", label: "API Tokens", badge: 3 },
+            { id: "danger", label: "Danger Zone" },
+          ]}
+        >
+          <SettingsTabPanel value="general">
+            <SettingsSection title="General Profile">
+              <p>General content</p>
+            </SettingsSection>
+          </SettingsTabPanel>
+          <SettingsTabPanel value="tokens">
+            <SettingsSection title="Active Tokens">
+              <p>Tokens content</p>
+            </SettingsSection>
+          </SettingsTabPanel>
+          <SettingsTabPanel value="danger">
+            <SettingsSection title="Delete Workspace" tone="danger">
+              <p>Danger content</p>
+            </SettingsSection>
+          </SettingsTabPanel>
+        </SettingsTabs>
+      </SettingsPage>,
+    );
 
     expect(
-      screen.getByRole("heading", { level: 2, name: "Workspace Profile" }),
+      screen.getByRole("heading", { level: 2, name: "General Profile" }),
     ).toBeInTheDocument();
 
     await user.click(screen.getByRole("tab", { name: /API Tokens/i }));
-    expect(onTabChange).toHaveBeenCalledWith("tokens");
+    expect(onValueChange).toHaveBeenCalledWith("tokens");
     expect(
-      screen.getByRole("heading", { level: 2, name: "Create API Token" }),
+      screen.getByRole("heading", { level: 2, name: "Active Tokens" }),
     ).toBeInTheDocument();
 
     await user.click(screen.getByRole("tab", { name: /Danger Zone/i }));
-    expect(onTabChange).toHaveBeenCalledWith("danger");
-    expect(
-      screen.getByRole("heading", { level: 2, name: "Delete Workspace" }),
-    ).toBeInTheDocument();
-
-    await user.click(screen.getByRole("tab", { name: /General/i }));
-    expect(onTabChange).toHaveBeenCalledWith("general");
-    expect(
-      screen.getByRole("heading", { level: 2, name: "Workspace Profile" }),
-    ).toBeInTheDocument();
-  });
-
-  it("saves edited general settings and shows confirmation banner", async () => {
-    const user = userEvent.setup();
-    const onSaveGeneral = vi.fn();
-
-    render(<SettingsPage onSaveGeneral={onSaveGeneral} />);
-
-    const nameInput = screen.getByRole("textbox", { name: /Workspace name/i });
-    const regionInput = screen.getByRole("textbox", {
-      name: /Primary region/i,
+    expect(onValueChange).toHaveBeenCalledWith("danger");
+    const dangerHeading = screen.getByRole("heading", {
+      level: 2,
+      name: "Delete Workspace",
     });
-
-    await user.clear(nameInput);
-    await user.type(nameInput, "Kumi Production");
-    await user.clear(regionInput);
-    await user.type(regionInput, "fra1 (EU Central)");
-
-    await user.click(screen.getByRole("button", { name: "Save changes" }));
-
-    expect(onSaveGeneral).toHaveBeenCalledTimes(1);
-    expect(onSaveGeneral).toHaveBeenCalledWith(
-      expect.objectContaining({
-        workspaceName: "Kumi Production",
-        region: "fra1 (EU Central)",
-      }),
-    );
-    expect(screen.getByText("Settings saved")).toBeInTheDocument();
+    expect(dangerHeading).toBeInTheDocument();
     expect(
-      screen.getByText(
-        /Saved settings for "Kumi Production" in fra1 \(EU Central\)\./i,
-      ),
-    ).toBeInTheDocument();
+      dangerHeading.closest('[data-slot="settings-section"]'),
+    ).toHaveAttribute("data-tone", "danger");
   });
 
-  it("creates and revokes API tokens interactively", async () => {
-    const user = userEvent.setup();
-    const onCreateToken = vi.fn();
-    const onRevokeToken = vi.fn();
+  it("wraps SettingsTabs list in a horizontally scrollable container to prevent mobile overflow", () => {
+    const { container } = render(
+      <SettingsPage title="Workspace Settings">
+        <SettingsTabs
+          defaultValue="general"
+          tabs={[
+            { id: "general", label: "General" },
+            { id: "tokens", label: "API Tokens", badge: 2 },
+            { id: "danger", label: "Danger Zone" },
+          ]}
+        >
+          <SettingsTabPanel value="general">
+            <SettingsSection title="Profile">
+              <p>Body</p>
+            </SettingsSection>
+          </SettingsTabPanel>
+        </SettingsTabs>
+      </SettingsPage>,
+    );
 
-    render(
+    const scrollWrapper = container.querySelector(
+      '[data-slot="settings-tabs-scroll"]',
+    );
+    const tabsList = container.querySelector('[data-slot="tabs-list"]');
+    expect(scrollWrapper?.className).toContain("overflow-x-auto");
+    expect(scrollWrapper?.className).toContain("max-w-full");
+    expect(tabsList?.className).toContain("min-w-full");
+  });
+
+  it("supports tabless composition with SettingsSection footer and SettingsRow controls", async () => {
+    const user = userEvent.setup();
+    const onSave = vi.fn();
+
+    const { container } = render(
       <SettingsPage
-        defaultTab="tokens"
-        onCreateToken={onCreateToken}
-        onRevokeToken={onRevokeToken}
-      />,
+        title="Notifications"
+        description="Configure operational email alerts."
+      >
+        <SettingsSection
+          title="Email Preferences"
+          meta="Instant"
+          footer={
+            <Button variant="primary" size="sm" onClick={onSave}>
+              Save preferences
+            </Button>
+          }
+        >
+          <SettingsRow
+            label="Weekly digest"
+            description="Receive a summary every Monday."
+            control={<Switch aria-label="Weekly digest" defaultChecked />}
+          />
+        </SettingsSection>
+      </SettingsPage>,
     );
 
-    const tokenNameInput = screen.getByRole("textbox", { name: /Token name/i });
-    const createBtn = screen.getByRole("button", { name: "Create token" });
-    expect(createBtn).toBeDisabled();
-
-    await user.type(tokenNameInput, "Staging Release Bot");
-    expect(createBtn).toBeEnabled();
-    await user.click(createBtn);
-
-    expect(onCreateToken).toHaveBeenCalledTimes(1);
-    expect(onCreateToken).toHaveBeenCalledWith(
-      expect.objectContaining({
-        name: "Staging Release Bot",
-        status: "Active",
-      }),
-    );
     expect(
-      screen.getByText('API token "Staging Release Bot" created'),
+      container.querySelector('[data-slot="settings-section-footer"]'),
     ).toBeInTheDocument();
 
-    // Find the created token row and reveal/revoke it
-    const tokenRows = document.querySelectorAll(
-      '[data-slot="settings-token-row"]',
-    );
-    const createdRow = tokenRows[0] as HTMLElement;
-    expect(within(createdRow).getByText("Staging Release Bot")).toBeInTheDocument();
-
-    const revealBtn = within(createdRow).getByRole("button", {
-      name: "Reveal value",
-    });
-    await user.click(revealBtn);
-    expect(
-      within(createdRow).getByRole("button", { name: "Hide value" }),
-    ).toBeInTheDocument();
-
-    const revokeBtn = within(createdRow).getByRole("button", {
-      name: "Revoke",
-    });
-    await user.click(revokeBtn);
-
-    expect(onRevokeToken).toHaveBeenCalledTimes(1);
-    expect(createdRow).toHaveAttribute("data-status", "revoked");
-    expect(
-      within(createdRow).getByRole("button", { name: "Revoked" }),
-    ).toBeDisabled();
+    await user.click(screen.getByRole("button", { name: "Save preferences" }));
+    expect(onSave).toHaveBeenCalledTimes(1);
+    expect(await axe(container)).toHaveNoViolations();
   });
 
-  it("opens DeleteResourceDialog and requires typed workspaceSlug confirmation", async () => {
+  it("has zero axe accessibility violations across tabbed sections", async () => {
     const user = userEvent.setup();
-    const onDeleteWorkspace = vi.fn();
-
-    render(
+    const { container } = render(
       <SettingsPage
-        workspaceSlug="acme-cloud"
-        defaultTab="danger"
-        onDeleteWorkspace={onDeleteWorkspace}
-      />,
+        title="Workspace Settings"
+        description="Configure defaults and access."
+      >
+        <SettingsTabs
+          defaultValue="general"
+          tabs={[
+            { id: "general", label: "General" },
+            { id: "danger", label: "Danger Zone" },
+          ]}
+        >
+          <SettingsTabPanel value="general">
+            <SettingsSection title="Security">
+              <SettingsRow
+                label="Enforce SSO"
+                description="Require identity provider sign-in."
+                control={<Switch aria-label="Enforce SSO" />}
+              />
+            </SettingsSection>
+          </SettingsTabPanel>
+          <SettingsTabPanel value="danger">
+            <SettingsSection
+              title="Delete Workspace"
+              tone="danger"
+              meta={<Badge variant="danger">Irreversible</Badge>}
+            >
+              <SettingsRow
+                label="Remove workspace"
+                description="Destroys all resources."
+                control={<Button variant="destructive" size="sm">Delete</Button>}
+              />
+            </SettingsSection>
+          </SettingsTabPanel>
+        </SettingsTabs>
+      </SettingsPage>,
     );
 
-    const triggerBtn = screen.getByRole("button", { name: "Delete workspace" });
-    await user.click(triggerBtn);
-
-    const dialog = await screen.findByRole("alertdialog");
-    const confirmBtn = within(dialog).getByRole("button", {
-      name: "Delete workspace",
-    });
-    expect(confirmBtn).toBeDisabled();
-
-    const confirmInput = within(dialog).getByPlaceholderText("acme-cloud");
-    await user.type(confirmInput, "acme-cloud");
-    expect(confirmBtn).toBeEnabled();
-
-    await user.click(confirmBtn);
-
-    expect(onDeleteWorkspace).toHaveBeenCalledTimes(1);
-    expect(
-      await screen.findByText(
-        'Workspace "acme-cloud" scheduled for deletion',
-      ),
-    ).toBeInTheDocument();
-  });
-
-  it("has zero axe accessibility violations across all tabs", async () => {
-    const user = userEvent.setup();
-    const { container } = render(<SettingsPage />);
-
-    // General tab
     expect(await axe(container)).toHaveNoViolations();
-
-    // API Tokens tab
-    await user.click(screen.getByRole("tab", { name: /API Tokens/i }));
-    expect(await axe(container)).toHaveNoViolations();
-
-    // Danger Zone tab
-    await user.click(screen.getByRole("tab", { name: /Danger Zone/i }));
+    await user.click(screen.getByRole("tab", { name: "Danger Zone" }));
     expect(await axe(container)).toHaveNoViolations();
   });
 });

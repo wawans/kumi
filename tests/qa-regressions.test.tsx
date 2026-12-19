@@ -281,8 +281,10 @@ describe("[v0.4.0 QA DEF-01 & DEF-03] Mobile block grid containment & embedded C
   });
 
   it("uses @container queries and collapsed sidebar default in embedded ConsoleShell", async () => {
-    const { ConsoleShell } = await import("@/components/ui/console-shell");
-    const { container } = render(<ConsoleShell embedded />);
+    const { default: consoleShellDoc } = await import(
+      "@/pages/components/console-shell"
+    );
+    const { container } = render(<>{consoleShellDoc.hero.render()}</>);
 
     const inset = container.querySelector('[data-slot="sidebar-inset"]');
     expect(inset?.className).toContain("@container");

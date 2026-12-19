@@ -6,18 +6,53 @@ import { describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 
 import {
-  DEFAULT_DOCS_NAV_GROUPS,
   DocsShell,
+  type DocsShellNavGroup,
 } from "@/components/ui/docs-shell";
 
+const TEST_NAV_GROUPS: DocsShellNavGroup[] = [
+  {
+    id: "getting-started",
+    label: "Getting Started",
+    collapsible: false,
+    items: [
+      { id: "overview", title: "Overview", badge: "Guide" },
+      { id: "installation", title: "Installation", badge: "CLI" },
+      { id: "design-tokens", title: "Design Tokens", badge: "Tokens" },
+    ],
+  },
+  {
+    id: "blocks",
+    label: "Full-Page Blocks",
+    collapsible: true,
+    defaultOpen: true,
+    items: [
+      { id: "docs-shell-guide", title: "Docs Shell", badge: "Block" },
+      { id: "console-shell-guide", title: "Console Shell", badge: "Block" },
+    ],
+  },
+];
+
+const SAMPLE_TOC = [
+  { id: "sec-architecture", title: "Layered Architecture" },
+  { id: "sec-quick-start", title: "Quick Start" },
+];
+
 describe("DocsShell", () => {
-  it("renders cleanly on the server via renderToString", () => {
+  it("renders cleanly on the server via renderToString with children and TOC", () => {
     const html = renderToString(
       <DocsShell
         brandName="Kumi Docs"
         version="v0.4.0"
-        navGroups={DEFAULT_DOCS_NAV_GROUPS}
-      />,
+        navGroups={TEST_NAV_GROUPS}
+        activeNavId="overview"
+        toc={SAMPLE_TOC}
+      >
+        <h1>Overview</h1>
+        <section id="sec-architecture">
+          <h2>Layered Architecture</h2>
+        </section>
+      </DocsShell>,
     );
 
     expect(html).toContain('data-slot="docs-shell"');
@@ -27,7 +62,11 @@ describe("DocsShell", () => {
   });
 
   it("supports embedded showcase mode without min-h-svh and collapses sidebar by default", () => {
-    const { container } = render(<DocsShell embedded />);
+    const { container } = render(
+      <DocsShell embedded navGroups={TEST_NAV_GROUPS} activeNavId="overview">
+        <h1>Overview</h1>
+      </DocsShell>,
+    );
     const root = container.querySelector('[data-slot="docs-shell"]');
     const wrapper = container.querySelector('[data-slot="sidebar-wrapper"]');
     const inset = container.querySelector('[data-slot="sidebar-inset"]');
@@ -38,17 +77,29 @@ describe("DocsShell", () => {
     expect(inset?.className).toContain("@container");
   });
 
-  it("navigates across collapsible sidebar groups and updates breadcrumbs & heading", async () => {
+  it("updates active highlight and breadcrumbs across collapsible sidebar groups while keeping children", async () => {
     const user = userEvent.setup();
-    const onActivePageChange = vi.fn();
+    const onNavSelect = vi.fn();
 
-    const { container } = render(
-      <DocsShell
-        embedded
-        defaultSidebarOpen
-        onActivePageChange={onActivePageChange}
-      />,
-    );
+    function ControlledDocsShell() {
+      const [activeId, setActiveId] = React.useState("overview");
+      return (
+        <DocsShell
+          embedded
+          defaultSidebarOpen
+          navGroups={TEST_NAV_GROUPS}
+          activeNavId={activeId}
+          onNavSelect={(item) => {
+            onNavSelect(item.id);
+            setActiveId(item.id);
+          }}
+        >
+          <div data-testid="single-doc-page">Single page article content</div>
+        </DocsShell>
+      );
+    }
+
+    const { container } = render(<ControlledDocsShell />);
 
     const nav = screen.getByRole("navigation", {
       name: "Documentation navigation",
@@ -61,14 +112,12 @@ describe("DocsShell", () => {
     expect(overviewBtn).toHaveAttribute("aria-current", "page");
     expect(
       container.querySelector('[data-slot="docs-shell"]'),
-    ).toHaveAttribute("data-page", "overview");
+    ).toHaveAttribute("data-active-nav", "overview");
 
     await user.click(docsShellBtn);
-    expect(onActivePageChange).toHaveBeenCalledWith("docs-shell-guide");
+    expect(onNavSelect).toHaveBeenCalledWith("docs-shell-guide");
     expect(docsShellBtn).toHaveAttribute("aria-current", "page");
-    expect(
-      screen.getByRole("heading", { level: 1, name: /Docs Shell/i }),
-    ).toBeInTheDocument();
+    expect(screen.getByTestId("single-doc-page")).toBeInTheDocument();
 
     const breadcrumbNav = screen.getByRole("navigation", {
       name: "Breadcrumb",
@@ -77,10 +126,20 @@ describe("DocsShell", () => {
     expect(within(breadcrumbNav).getByText("Docs Shell")).toBeVisible();
   });
 
-  it("opens the Documentation Command Palette and navigates to searched pages", async () => {
+  it("opens the Documentation Command Palette and fires onNavSelect", async () => {
     const user = userEvent.setup();
+    const onNavSelect = vi.fn();
 
-    render(<DocsShell embedded />);
+    render(
+      <DocsShell
+        embedded
+        navGroups={TEST_NAV_GROUPS}
+        activeNavId="overview"
+        onNavSelect={(item) => onNavSelect(item.id)}
+      >
+        <h1>Overview</h1>
+      </DocsShell>,
+    );
 
     await user.click(
       screen.getByRole("button", { name: "Search documentation" }),
@@ -89,19 +148,11 @@ describe("DocsShell", () => {
     const dialog = await screen.findByRole("dialog", {
       name: "Documentation Command Palette",
     });
-    expect(dialog).toBeInTheDocument();
-
-    const input = within(dialog).getByPlaceholderText(
-      "Search guides, components, or blocks…",
-    );
+    const input = within(dialog).getByPlaceholderText("Search documentation…");
     await user.type(input, "Design Tokens");
+    await user.click(await within(dialog).findByText("Design Tokens"));
 
-    const tokensOption = await within(dialog).findByText("Design Tokens");
-    await user.click(tokensOption);
-
-    expect(
-      screen.getByRole("heading", { level: 1, name: /Design Tokens/i }),
-    ).toBeInTheDocument();
+    expect(onNavSelect).toHaveBeenCalledWith("design-tokens");
   });
 
   it("scopes light/dark theme toggle strictly to the DocsShell container", async () => {
@@ -109,7 +160,9 @@ describe("DocsShell", () => {
     const onThemeChange = vi.fn();
 
     const { container } = render(
-      <DocsShell embedded onThemeChange={onThemeChange} />,
+      <DocsShell embedded navGroups={TEST_NAV_GROUPS} onThemeChange={onThemeChange}>
+        <h1>Overview</h1>
+      </DocsShell>,
     );
     const root = container.querySelector('[data-slot="docs-shell"]');
 
@@ -127,47 +180,85 @@ describe("DocsShell", () => {
     expect(document.documentElement.classList.contains("dark")).toBe(false);
   });
 
-  it("supports TableOfContents selection, Prev/Next pagination, and custom renderPage", async () => {
+  it("supports TableOfContents selection and Prev/Next pager slots", async () => {
     const user = userEvent.setup();
+    const onTocSelect = vi.fn();
+    const onPrev = vi.fn();
+    const onNext = vi.fn();
 
     render(
       <DocsShell
         embedded
-        renderPage={(page) =>
-          page.id === "installation" ? (
-            <div data-testid="custom-install-view">Custom Install Content</div>
-          ) : undefined
-        }
-      />,
+        navGroups={TEST_NAV_GROUPS}
+        activeNavId="installation"
+        toc={SAMPLE_TOC}
+        onTocSelect={onTocSelect}
+        prevPage={{ title: "Overview", onClick: onPrev }}
+        nextPage={{ title: "Design Tokens", onClick: onNext }}
+      >
+        <h1>Installation</h1>
+        <section id="sec-architecture">
+          <h2>Layered Architecture</h2>
+        </section>
+        <section id="sec-quick-start">
+          <h2>Quick Start</h2>
+        </section>
+      </DocsShell>,
     );
 
-    // Activate a TOC section
     const tocNav = screen.getByRole("navigation", { name: "On this page" });
     const quickStartToc = within(tocNav).getByRole("button", {
       name: "Quick Start",
     });
     await user.click(quickStartToc);
+    expect(onTocSelect).toHaveBeenCalledWith("sec-quick-start");
     expect(quickStartToc).toHaveAttribute("aria-current", "location");
 
-    // Advance via pagination footer to Installation (triggers custom renderPage)
     const pager = screen.getByRole("navigation", { name: "Page pagination" });
-    await user.click(within(pager).getByRole("button", { name: /Next.*Installation/i }));
-    expect(screen.getByTestId("custom-install-view")).toBeVisible();
-
-    // Return via Previous button
-    await user.click(within(pager).getByRole("button", { name: /Previous.*Overview/i }));
-    expect(
-      screen.getByRole("heading", { level: 1, name: /Overview/i }),
-    ).toBeInTheDocument();
+    await user.click(
+      within(pager).getByRole("button", { name: /Previous.*Overview/i }),
+    );
+    await user.click(
+      within(pager).getByRole("button", { name: /Next.*Design Tokens/i }),
+    );
+    expect(onPrev).toHaveBeenCalledTimes(1);
+    expect(onNext).toHaveBeenCalledTimes(1);
   });
 
   it("has zero axe accessibility violations in embedded light and dark modes", async () => {
     const { container, rerender } = render(
-      <DocsShell embedded defaultSidebarOpen />,
+      <DocsShell
+        embedded
+        defaultSidebarOpen
+        navGroups={TEST_NAV_GROUPS}
+        activeNavId="overview"
+        toc={SAMPLE_TOC}
+      >
+        <h1>Overview</h1>
+        <section id="sec-architecture">
+          <h2>Layered Architecture</h2>
+          <p>Surface hierarchy summary.</p>
+        </section>
+      </DocsShell>,
     );
     expect(await axe(container)).toHaveNoViolations();
 
-    rerender(<DocsShell embedded defaultSidebarOpen theme="dark" />);
+    rerender(
+      <DocsShell
+        embedded
+        defaultSidebarOpen
+        navGroups={TEST_NAV_GROUPS}
+        activeNavId="overview"
+        theme="dark"
+        toc={SAMPLE_TOC}
+      >
+        <h1>Overview</h1>
+        <section id="sec-architecture">
+          <h2>Layered Architecture</h2>
+          <p>Surface hierarchy summary.</p>
+        </section>
+      </DocsShell>,
+    );
     expect(await axe(container)).toHaveNoViolations();
   });
 });

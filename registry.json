@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "kumi",
-  "homepage": "https://github.com/wawans/kumi",
+  "homepage": "https://wawans.github.io/kumi/",
   "items": [
     {
       "name": "utils",
@@ -1422,23 +1422,17 @@
       "name": "console-shell",
       "type": "registry:block",
       "title": "Console Shell",
-      "description": "Full-page developer dashboard shell composing Sidebar, CommandPalette, PageHeader, 4-up StatCard KPI row, Recharts timeseries chart, and DataTable.",
+      "description": "Responsive developer console application shell composing a collapsible icon-rail Sidebar, top utility bar, ⌘K CommandPalette, and a router-agnostic children workspace.",
       "dependencies": [
-        "@phosphor-icons/react",
-        "recharts"
+        "@phosphor-icons/react"
       ],
       "registryDependencies": [
         "@kumi/utils",
         "@kumi/badge",
         "@kumi/button",
-        "@kumi/chart",
         "@kumi/command-palette",
-        "@kumi/data-table",
         "@kumi/kbd",
-        "@kumi/layer-card",
-        "@kumi/page-header",
-        "@kumi/sidebar",
-        "@kumi/stat-card"
+        "@kumi/sidebar"
       ],
       "files": [
         {
@@ -1451,22 +1445,18 @@
       "name": "docs-shell",
       "type": "registry:block",
       "title": "Docs Shell",
-      "description": "Full-page documentation and component showcase shell composing collapsible Sidebar groups, sticky Breadcrumbs header, CommandPalette search, scoped light/dark preview toggle, Shiki CodeHighlighted blocks, right-hand TableOfContents, and Prev/Next pagination.",
+      "description": "Router-agnostic documentation application shell composing collapsible Sidebar groups, sticky Breadcrumbs header, ⌘K CommandPalette, scoped light/dark theme toggle, children canvas, TableOfContents rail, and Prev/Next slots.",
       "dependencies": [
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
         "@kumi/utils",
-        "@kumi/alert",
         "@kumi/badge",
         "@kumi/breadcrumbs",
         "@kumi/button",
-        "@kumi/code-highlighted",
         "@kumi/collapsible",
         "@kumi/command-palette",
         "@kumi/kbd",
-        "@kumi/layer-card",
-        "@kumi/page-header",
         "@kumi/separator",
         "@kumi/sidebar",
         "@kumi/table-of-contents"
@@ -1482,24 +1472,12 @@
       "name": "settings-page",
       "type": "registry:block",
       "title": "Settings Page",
-      "description": "Settings and API tokens workspace composing PageHeader, Tabs (General, API Tokens, Danger Zone), LayerCard, Field, SensitiveInput, ClipboardText, and DeleteResourceDialog.",
-      "dependencies": [
-        "@phosphor-icons/react"
-      ],
+      "description": "Composable settings workspace shell combining PageHeader, optional SettingsTabs/SettingsTabPanel navigation, LayerCard-backed SettingsSection cards, and responsive SettingsRow controls.",
       "registryDependencies": [
         "@kumi/utils",
         "@kumi/badge",
-        "@kumi/banner",
-        "@kumi/button",
-        "@kumi/clipboard-text",
-        "@kumi/delete-resource",
-        "@kumi/field",
-        "@kumi/inline-copy-text",
-        "@kumi/input",
         "@kumi/layer-card",
         "@kumi/page-header",
-        "@kumi/sensitive-input",
-        "@kumi/switch",
         "@kumi/tabs"
       ],
       "files": [

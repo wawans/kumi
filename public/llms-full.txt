@@ -2116,20 +2116,30 @@ export function Example({ repos }: { repos: ArtifactRepo[] }) {
 - Registry: `@kumi/console-shell` (`registry:block`)
 - Category: Blocks
 - Install: `pnpm dlx shadcn@latest add @kumi/console-shell`
-- Description: Full-page developer dashboard shell composing Sidebar, CommandPalette, PageHeader, 4-up StatCard KPI row, Recharts timeseries chart, and DataTable.
-- Dependencies: `@phosphor-icons/react`, `recharts`
-- Registry Dependencies: `@kumi/utils`, `@kumi/badge`, `@kumi/button`, `@kumi/chart`, `@kumi/command-palette`, `@kumi/data-table`, `@kumi/kbd`, `@kumi/layer-card`, `@kumi/page-header`, `@kumi/sidebar`, `@kumi/stat-card`
-- Exports: `DEFAULT_CONSOLE_KPIS`, `DEFAULT_CONSOLE_TRAFFIC`, `DEFAULT_CONSOLE_DEPLOYMENTS`, `ConsoleShell`
+- Description: Responsive developer console application shell composing a collapsible icon-rail Sidebar, top utility bar, ⌘K CommandPalette, and a router-agnostic children workspace.
+- Dependencies: `@phosphor-icons/react`
+- Registry Dependencies: `@kumi/utils`, `@kumi/badge`, `@kumi/button`, `@kumi/command-palette`, `@kumi/kbd`, `@kumi/sidebar`
+- Exports: `ConsoleShell`
 
 ```tsx
-import { ConsoleShell } from "@/components/ui/console-shell";
+import { ConsoleShell, type ConsoleNavGroup } from "@/components/ui/console-shell";
 
-export function DashboardPage() {
+export default function ConsoleLayout({
+  navGroups,
+  children,
+}: {
+  navGroups: ConsoleNavGroup[];
+  children: React.ReactNode;
+}) {
   return (
     <ConsoleShell
       workspaceName="acme-cloud"
       environment="Production"
-    />
+      navGroups={navGroups}
+      activeNavId="overview"
+    >
+      {children}
+    </ConsoleShell>
   );
 }
 ```
@@ -2140,21 +2150,30 @@ export function DashboardPage() {
 - Registry: `@kumi/docs-shell` (`registry:block`)
 - Category: Blocks
 - Install: `pnpm dlx shadcn@latest add @kumi/docs-shell`
-- Description: Full-page documentation and component showcase shell composing collapsible Sidebar groups, sticky Breadcrumbs header, CommandPalette search, scoped light/dark preview toggle, Shiki CodeHighlighted blocks, right-hand TableOfContents, and Prev/Next pagination.
+- Description: Router-agnostic documentation application shell composing collapsible Sidebar groups, sticky Breadcrumbs header, ⌘K CommandPalette, scoped light/dark theme toggle, children canvas, TableOfContents rail, and Prev/Next slots.
 - Dependencies: `@phosphor-icons/react`
-- Registry Dependencies: `@kumi/utils`, `@kumi/alert`, `@kumi/badge`, `@kumi/breadcrumbs`, `@kumi/button`, `@kumi/code-highlighted`, `@kumi/collapsible`, `@kumi/command-palette`, `@kumi/kbd`, `@kumi/layer-card`, `@kumi/page-header`, `@kumi/separator`, `@kumi/sidebar`, `@kumi/table-of-contents`
-- Exports: `DEFAULT_DOCS_NAV_GROUPS`, `DocsShell`
+- Registry Dependencies: `@kumi/utils`, `@kumi/badge`, `@kumi/breadcrumbs`, `@kumi/button`, `@kumi/collapsible`, `@kumi/command-palette`, `@kumi/kbd`, `@kumi/separator`, `@kumi/sidebar`, `@kumi/table-of-contents`
+- Exports: `DocsShell`
 
 ```tsx
-import { DocsShell } from "@/components/ui/docs-shell";
+import { DocsShell, type DocsShellNavGroup } from "@/components/ui/docs-shell";
 
-export default function DocsLayoutPage() {
+export default function DocsLayout({
+  navGroups,
+  children,
+}: {
+  navGroups: DocsShellNavGroup[];
+  children: React.ReactNode;
+}) {
   return (
     <DocsShell
       brandName="Acme Docs"
       version="v1.0.0"
-      subtitle="Component & API reference"
-    />
+      navGroups={navGroups}
+      activeNavId="overview"
+    >
+      {children}
+    </DocsShell>
   );
 }
 ```
@@ -2165,22 +2184,33 @@ export default function DocsLayoutPage() {
 - Registry: `@kumi/settings-page` (`registry:block`)
 - Category: Blocks
 - Install: `pnpm dlx shadcn@latest add @kumi/settings-page`
-- Description: Settings and API tokens workspace composing PageHeader, Tabs (General, API Tokens, Danger Zone), LayerCard, Field, SensitiveInput, ClipboardText, and DeleteResourceDialog.
-- Dependencies: `@phosphor-icons/react`
-- Registry Dependencies: `@kumi/utils`, `@kumi/badge`, `@kumi/banner`, `@kumi/button`, `@kumi/clipboard-text`, `@kumi/delete-resource`, `@kumi/field`, `@kumi/inline-copy-text`, `@kumi/input`, `@kumi/layer-card`, `@kumi/page-header`, `@kumi/sensitive-input`, `@kumi/switch`, `@kumi/tabs`
-- Exports: `DEFAULT_API_TOKENS`, `SettingsPage`
+- Description: Composable settings workspace shell combining PageHeader, optional SettingsTabs/SettingsTabPanel navigation, LayerCard-backed SettingsSection cards, and responsive SettingsRow controls.
+- Dependencies: none
+- Registry Dependencies: `@kumi/utils`, `@kumi/badge`, `@kumi/layer-card`, `@kumi/page-header`, `@kumi/tabs`
+- Exports: `SettingsPage`, `SettingsTabs`, `SettingsTabPanel`, `SettingsSection`, `SettingsRow`
 
 ```tsx
-import { SettingsPage } from "@/components/ui/settings-page";
+import {
+  SettingsPage,
+  SettingsRow,
+  SettingsSection,
+} from "@/components/ui/settings-page";
+import { Switch } from "@/components/ui/switch";
 
-export function WorkspaceSettingsRoute() {
+export function AccountSettingsPage() {
   return (
     <SettingsPage
-      workspaceName="Acme Cloud"
-      workspaceSlug="acme-cloud"
-      onSaveGeneral={(values) => console.log("Saved", values)}
-      onDeleteWorkspace={() => console.log("Deleted")}
-    />
+      title="Account Settings"
+      description="Manage profile defaults and notification preferences."
+    >
+      <SettingsSection title="Notifications">
+        <SettingsRow
+          label="Weekly digest"
+          description="Receive a summary every Monday."
+          control={<Switch aria-label="Weekly digest" defaultChecked />}
+        />
+      </SettingsSection>
+    </SettingsPage>
   );
 }
 ```
@@ -2194,13 +2224,21 @@ export function WorkspaceSettingsRoute() {
 - Description: Master-detail resource inspector composing ResourceList, search filter, slide-over Sheet drawer, Overview/Config/Diff Tabs, CodeHighlighted, and DiffViewer.
 - Dependencies: `@phosphor-icons/react`
 - Registry Dependencies: `@kumi/utils`, `@kumi/badge`, `@kumi/button`, `@kumi/code-highlighted`, `@kumi/diff-viewer`, `@kumi/empty`, `@kumi/inline-copy-text`, `@kumi/input-group`, `@kumi/resource-list`, `@kumi/sheet`, `@kumi/table`, `@kumi/tabs`
-- Exports: `DEFAULT_INSPECTOR_RESOURCES`, `ResourceInspector`
+- Exports: `ResourceInspector`
 
 ```tsx
-import { ResourceInspector } from "@/components/ui/resource-inspector";
+import {
+  ResourceInspector,
+  type InspectorResource,
+} from "@/components/ui/resource-inspector";
 
-export function Example() {
-  return <ResourceInspector />;
+export function Example({ resources }: { resources: InspectorResource[] }) {
+  return (
+    <ResourceInspector
+      title="Production Resources"
+      resources={resources}
+    />
+  );
 }
 ```
 

@@ -7,137 +7,204 @@ import { axe } from "vitest-axe";
 
 import {
   ConsoleShell,
-  DEFAULT_CONSOLE_DEPLOYMENTS,
-  DEFAULT_CONSOLE_KPIS,
-  DEFAULT_CONSOLE_TRAFFIC,
+  type ConsoleNavGroup,
+  type ConsoleNavItem,
 } from "@/components/ui/console-shell";
 
+const TEST_NAV_GROUPS: ConsoleNavGroup[] = [
+  {
+    label: "Platform",
+    items: [
+      { id: "overview", label: "Overview", shortcut: "G O" },
+      { id: "deployments", label: "Deployments", badge: "6", shortcut: "G D" },
+      { id: "analytics", label: "Analytics", shortcut: "G A" },
+    ],
+  },
+  {
+    label: "Operations",
+    items: [
+      { id: "domains", label: "Domains", shortcut: "G M" },
+      { id: "logs", label: "Runtime Logs", shortcut: "G L" },
+    ],
+  },
+];
+
+const TEST_FOOTER_ITEMS: ConsoleNavItem[] = [
+  { id: "settings", label: "Settings", shortcut: "G S" },
+];
+
 describe("ConsoleShell", () => {
-  it("renders cleanly on the server via renderToString", () => {
+  it("renders cleanly on the server via renderToString with children", () => {
     const html = renderToString(
       <ConsoleShell
         workspaceName="acme-cloud"
         environment="Production"
-        kpis={DEFAULT_CONSOLE_KPIS}
-        traffic={DEFAULT_CONSOLE_TRAFFIC}
-        deployments={DEFAULT_CONSOLE_DEPLOYMENTS}
-      />,
+        navGroups={TEST_NAV_GROUPS}
+        footerItems={TEST_FOOTER_ITEMS}
+        activeNavId="overview"
+      >
+        <h1>Workspace Overview</h1>
+        <p>Primary route canvas</p>
+      </ConsoleShell>,
     );
 
     expect(html).toContain('data-slot="console-shell"');
     expect(html).toContain("acme-cloud");
-    expect(html).toContain("Requests (24h)");
-    expect(html).toContain("1.48M");
-    expect(html).toContain("api-gateway");
+    expect(html).toContain("Workspace Overview");
+    expect(html).toContain("Primary route canvas");
   });
 
-  it("supports embedded showcase mode without min-h-svh", () => {
-    const { container } = render(<ConsoleShell embedded />);
+  it("supports embedded showcase mode without min-h-svh and collapses sidebar by default", () => {
+    const { container } = render(
+      <ConsoleShell
+        embedded
+        navGroups={TEST_NAV_GROUPS}
+        activeNavId="overview"
+      >
+        <div>Single page content</div>
+      </ConsoleShell>,
+    );
     const root = container.querySelector('[data-slot="console-shell"]');
+    const sidebar = container.querySelector('[data-slot="sidebar"]');
+    const inset = container.querySelector('[data-slot="sidebar-inset"]');
 
     expect(root).toHaveAttribute("data-embedded", "true");
     expect(root?.className).not.toContain("min-h-svh");
+    expect(sidebar).toHaveAttribute("data-state", "collapsed");
+    expect(inset?.className).toContain("@container");
   });
 
-  it("updates the active view when clicking sidebar navigation items", async () => {
+  it("fires onNavSelect and updates active highlight while preserving single-page children", async () => {
     const user = userEvent.setup();
-    const onActiveViewChange = vi.fn();
+    const onNavSelect = vi.fn();
 
-    const { container } = render(
-      <ConsoleShell embedded onActiveViewChange={onActiveViewChange} />,
-    );
+    function ControlledShell() {
+      const [activeId, setActiveId] = React.useState("overview");
+      return (
+        <ConsoleShell
+          embedded
+          defaultSidebarOpen
+          navGroups={TEST_NAV_GROUPS}
+          footerItems={TEST_FOOTER_ITEMS}
+          activeNavId={activeId}
+          onNavSelect={(item) => {
+            onNavSelect(item.id);
+            setActiveId(item.id);
+          }}
+        >
+          <div data-testid="single-page-body">Static single page body</div>
+        </ConsoleShell>
+      );
+    }
+
+    const { container } = render(<ControlledShell />);
 
     const nav = screen.getByRole("navigation", { name: "Console navigation" });
     const overviewBtn = within(nav).getByRole("button", { name: "Overview" });
     const deploymentsBtn = within(nav).getByRole("button", {
       name: "Deployments",
     });
-    const analyticsBtn = within(nav).getByRole("button", { name: "Analytics" });
 
     expect(overviewBtn).toHaveAttribute("aria-current", "page");
     expect(
       container.querySelector('[data-slot="console-shell"]'),
-    ).toHaveAttribute("data-view", "overview");
+    ).toHaveAttribute("data-active-nav", "overview");
 
     await user.click(deploymentsBtn);
-    expect(onActiveViewChange).toHaveBeenCalledWith("deployments");
+    expect(onNavSelect).toHaveBeenCalledWith("deployments");
     expect(deploymentsBtn).toHaveAttribute("aria-current", "page");
-    expect(
-      screen.getByRole("heading", { level: 1, name: /Deployments/i }),
-    ).toBeInTheDocument();
-    expect(
-      screen.queryByRole("region", { name: "Key metrics" }),
-    ).not.toBeInTheDocument();
-
-    await user.click(analyticsBtn);
-    expect(onActiveViewChange).toHaveBeenCalledWith("analytics");
-    expect(
-      screen.getByRole("heading", { level: 1, name: /Analytics/i }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("region", { name: "Key metrics" }),
-    ).toBeInTheDocument();
+    expect(overviewBtn).not.toHaveAttribute("aria-current");
+    expect(screen.getByTestId("single-page-body")).toBeInTheDocument();
   });
 
-  it("opens the Command Palette and navigates via quick jump", async () => {
+  it("supports native router link rendering via href", () => {
+    render(
+      <ConsoleShell
+        embedded
+        defaultSidebarOpen
+        activeNavId="deployments"
+        navGroups={[
+          {
+            label: "Platform",
+            items: [
+              { id: "overview", label: "Overview", href: "/overview" },
+              { id: "deployments", label: "Deployments", href: "/deployments" },
+            ],
+          },
+        ]}
+      >
+        <div>Routed content</div>
+      </ConsoleShell>,
+    );
+
+    const nav = screen.getByRole("navigation", { name: "Console navigation" });
+    const deploymentsLink = within(nav).getByRole("link", {
+      name: "Deployments",
+    });
+    expect(deploymentsLink).toHaveAttribute("href", "/deployments");
+    expect(deploymentsLink).toHaveAttribute("aria-current", "page");
+  });
+
+  it("opens the Command Palette and invokes navigation and custom command actions", async () => {
     const user = userEvent.setup();
+    const onNavSelect = vi.fn();
+    const onDeploy = vi.fn();
 
-    render(<ConsoleShell embedded />);
+    render(
+      <ConsoleShell
+        embedded
+        navGroups={TEST_NAV_GROUPS}
+        footerItems={TEST_FOOTER_ITEMS}
+        activeNavId="overview"
+        onNavSelect={(item) => onNavSelect(item.id)}
+        commandActions={[
+          {
+            id: "deploy",
+            label: "Trigger new deployment",
+            shortcut: "⌘D",
+            onSelect: onDeploy,
+          },
+        ]}
+      >
+        <div>Shell canvas</div>
+      </ConsoleShell>,
+    );
 
-    const trigger = screen.getByRole("button", { name: /Quick jump/i });
-    await user.click(trigger);
-
+    await user.click(screen.getByRole("button", { name: /Quick jump/i }));
     const dialog = await screen.findByRole("dialog", {
       name: "Console Command Palette",
     });
-    expect(dialog).toBeInTheDocument();
 
     const input = within(dialog).getByPlaceholderText(
-      "Jump to view or run an action…",
+      "Jump to section or run an action…",
     );
     await user.type(input, "Domains");
+    await user.click(await within(dialog).findByText("Domains"));
+    expect(onNavSelect).toHaveBeenCalledWith("domains");
 
-    const domainsOption = await within(dialog).findByText("Go to Domains");
-    await user.click(domainsOption);
-
-    expect(
-      screen.getByRole("heading", { level: 1, name: /Domains/i }),
-    ).toBeInTheDocument();
-  });
-
-  it("filters deployment rows via DataTable search", async () => {
-    const user = userEvent.setup();
-
-    render(<ConsoleShell embedded />);
-
-    const searchInput = screen.getByRole("textbox", {
-      name: "Filter deployments…",
+    await user.click(screen.getByRole("button", { name: /Quick jump/i }));
+    const dialog2 = await screen.findByRole("dialog", {
+      name: "Console Command Palette",
     });
-
-    expect(screen.getByText("api-gateway")).toBeInTheDocument();
-    expect(screen.getByText("billing-webhooks")).toBeInTheDocument();
-
-    await user.type(searchInput, "billing");
-
-    expect(screen.getByText("billing-webhooks")).toBeInTheDocument();
-    expect(screen.queryByText("api-gateway")).not.toBeInTheDocument();
-
-    await user.click(screen.getByRole("button", { name: "Clear search" }));
-    expect(screen.getByText("api-gateway")).toBeInTheDocument();
-  });
-
-  it("appends a new deployment row when clicking Deploy release", async () => {
-    const user = userEvent.setup();
-
-    render(<ConsoleShell embedded />);
-
-    expect(screen.queryByText("Just now")).not.toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Deploy release" }));
-    expect(screen.getByText("Just now")).toBeInTheDocument();
+    await user.click(
+      await within(dialog2).findByText("Trigger new deployment"),
+    );
+    expect(onDeploy).toHaveBeenCalledTimes(1);
   });
 
   it("has zero axe accessibility violations", async () => {
-    const { container } = render(<ConsoleShell embedded />);
+    const { container } = render(
+      <ConsoleShell
+        embedded
+        defaultSidebarOpen
+        navGroups={TEST_NAV_GROUPS}
+        footerItems={TEST_FOOTER_ITEMS}
+        activeNavId="overview"
+      >
+        <h1>Overview</h1>
+        <p>Console workspace content.</p>
+      </ConsoleShell>,
+    );
 
     expect(await axe(container)).toHaveNoViolations();
   });
