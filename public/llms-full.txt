@@ -1,9 +1,9 @@
-# Kumi UI (v0.4.0) — Full LLM Reference
+# Kumi UI (v0.5.0) — Full LLM Reference
 
 > Copy-paste UI component registry (shadcn/ui-compatible) for compact dashboards and developer tools.
-> v0.4.0 — 72 registry items (2 foundation items, 60 UI components, and 10 blocks) built on Base UI (@base-ui/react), Tailwind CSS v4, and Phosphor icons (@phosphor-icons/react). MIT licensed.
-> Site: https://wawans.github.io/kumi
-> Compact index: https://wawans.github.io/kumi/llms.txt
+> v0.5.0 — 72 registry items (2 foundation items, 60 UI components, and 10 blocks) built on Base UI (@base-ui/react), Tailwind CSS v4, and Phosphor icons (@phosphor-icons/react). MIT licensed.
+> Site: https://kumi-ui.pages.dev
+> Compact index: https://kumi-ui.pages.dev/llms.txt
 
 ## 1. Quick Install & shadcn MCP Setup
 
@@ -12,7 +12,7 @@ Register the `@kumi` namespace in `components.json`:
 ```json
 {
   "registries": {
-    "@kumi": "https://wawans.github.io/kumi/r/{name}.json"
+    "@kumi": "https://kumi-ui.pages.dev/r/{name}.json"
   }
 }
 ```
@@ -21,7 +21,7 @@ CLI commands:
 
 ```bash
 # 1. Register @kumi namespace
-pnpm dlx shadcn@latest registry add @kumi=https://wawans.github.io/kumi/r/{name}.json
+pnpm dlx shadcn@latest registry add @kumi=https://kumi-ui.pages.dev/r/{name}.json
 
 # 2. Install OKLCH theme tokens + portal isolation rule
 pnpm dlx shadcn@latest add @kumi/theme
@@ -120,7 +120,7 @@ Once `@kumi` is registered in `components.json` and `shadcn mcp init` is configu
 
 ### Button (`@kumi/button`)
 
-- URL: https://wawans.github.io/kumi/components/button
+- URL: https://kumi-ui.pages.dev/components/button
 - Registry: `@kumi/button` (`registry:ui`)
 - Category: Inputs & Forms
 - Install: `pnpm dlx shadcn@latest add @kumi/button`
@@ -139,7 +139,7 @@ export function Example() {
 
 ### Button Group (`@kumi/button-group`)
 
-- URL: https://wawans.github.io/kumi/components/button-group
+- URL: https://kumi-ui.pages.dev/components/button-group
 - Registry: `@kumi/button-group` (`registry:ui`)
 - Category: Inputs & Forms
 - Install: `pnpm dlx shadcn@latest add @kumi/button-group`
@@ -165,7 +165,7 @@ export function Example() {
 
 ### Input (`@kumi/input`)
 
-- URL: https://wawans.github.io/kumi/components/input
+- URL: https://kumi-ui.pages.dev/components/input
 - Registry: `@kumi/input` (`registry:ui`)
 - Category: Inputs & Forms
 - Install: `pnpm dlx shadcn@latest add @kumi/input`
@@ -184,7 +184,7 @@ export function Example() {
 
 ### Input Group (`@kumi/input-group`)
 
-- URL: https://wawans.github.io/kumi/components/input-group
+- URL: https://kumi-ui.pages.dev/components/input-group
 - Registry: `@kumi/input-group` (`registry:ui`)
 - Category: Inputs & Forms
 - Install: `pnpm dlx shadcn@latest add @kumi/input-group`
@@ -215,7 +215,7 @@ export function Example() {
 
 ### Textarea (`@kumi/textarea`)
 
-- URL: https://wawans.github.io/kumi/components/textarea
+- URL: https://kumi-ui.pages.dev/components/textarea
 - Registry: `@kumi/textarea` (`registry:ui`)
 - Category: Inputs & Forms
 - Install: `pnpm dlx shadcn@latest add @kumi/textarea`
@@ -234,7 +234,7 @@ export function Example() {
 
 ### Label (`@kumi/label`)
 
-- URL: https://wawans.github.io/kumi/components/label
+- URL: https://kumi-ui.pages.dev/components/label
 - Registry: `@kumi/label` (`registry:ui`)
 - Category: Inputs & Forms
 - Install: `pnpm dlx shadcn@latest add @kumi/label`
@@ -259,7 +259,7 @@ export function Example() {
 
 ### Field (`@kumi/field`)
 
-- URL: https://wawans.github.io/kumi/components/field
+- URL: https://kumi-ui.pages.dev/components/field
 - Registry: `@kumi/field` (`registry:ui`)
 - Category: Inputs & Forms
 - Install: `pnpm dlx shadcn@latest add @kumi/field`
@@ -283,7 +283,7 @@ export function Example() {
 
 ### Checkbox (`@kumi/checkbox`)
 
-- URL: https://wawans.github.io/kumi/components/checkbox
+- URL: https://kumi-ui.pages.dev/components/checkbox
 - Registry: `@kumi/checkbox` (`registry:ui`)
 - Category: Inputs & Forms
 - Install: `pnpm dlx shadcn@latest add @kumi/checkbox`
@@ -307,7 +307,7 @@ export function Example() {
 
 ### Radio Group (`@kumi/radio-group`)
 
-- URL: https://wawans.github.io/kumi/components/radio-group
+- URL: https://kumi-ui.pages.dev/components/radio-group
 - Registry: `@kumi/radio-group` (`registry:ui`)
 - Category: Inputs & Forms
 - Install: `pnpm dlx shadcn@latest add @kumi/radio-group`
@@ -338,7 +338,7 @@ export function Example() {
 
 ### Switch (`@kumi/switch`)
 
-- URL: https://wawans.github.io/kumi/components/switch
+- URL: https://kumi-ui.pages.dev/components/switch
 - Registry: `@kumi/switch` (`registry:ui`)
 - Category: Inputs & Forms
 - Install: `pnpm dlx shadcn@latest add @kumi/switch`
@@ -362,7 +362,7 @@ export function Example() {
 
 ### Slider (`@kumi/slider`)
 
-- URL: https://wawans.github.io/kumi/components/slider
+- URL: https://kumi-ui.pages.dev/components/slider
 - Registry: `@kumi/slider` (`registry:ui`)
 - Category: Inputs & Forms
 - Install: `pnpm dlx shadcn@latest add @kumi/slider`
@@ -396,7 +396,7 @@ export function Example() {
 
 ### Sensitive Input (`@kumi/sensitive-input`)
 
-- URL: https://wawans.github.io/kumi/components/sensitive-input
+- URL: https://kumi-ui.pages.dev/components/sensitive-input
 - Registry: `@kumi/sensitive-input` (`registry:ui`)
 - Category: Inputs & Forms
 - Install: `pnpm dlx shadcn@latest add @kumi/sensitive-input`
@@ -415,7 +415,7 @@ export function Example() {
 
 ### Tag Input (`@kumi/tag-input`)
 
-- URL: https://wawans.github.io/kumi/components/tag-input
+- URL: https://kumi-ui.pages.dev/components/tag-input
 - Registry: `@kumi/tag-input` (`registry:ui`)
 - Category: Inputs & Forms
 - Install: `pnpm dlx shadcn@latest add @kumi/tag-input`
@@ -434,7 +434,7 @@ export function Example() {
 
 ### Select (`@kumi/select`)
 
-- URL: https://wawans.github.io/kumi/components/select
+- URL: https://kumi-ui.pages.dev/components/select
 - Registry: `@kumi/select` (`registry:ui`)
 - Category: Selection & Search
 - Install: `pnpm dlx shadcn@latest add @kumi/select`
@@ -470,7 +470,7 @@ export function Example() {
 
 ### Combobox (`@kumi/combobox`)
 
-- URL: https://wawans.github.io/kumi/components/combobox
+- URL: https://kumi-ui.pages.dev/components/combobox
 - Registry: `@kumi/combobox` (`registry:ui`)
 - Category: Selection & Search
 - Install: `pnpm dlx shadcn@latest add @kumi/combobox`
@@ -512,7 +512,7 @@ export function Example() {
 
 ### Autocomplete (`@kumi/autocomplete`)
 
-- URL: https://wawans.github.io/kumi/components/autocomplete
+- URL: https://kumi-ui.pages.dev/components/autocomplete
 - Registry: `@kumi/autocomplete` (`registry:ui`)
 - Category: Selection & Search
 - Install: `pnpm dlx shadcn@latest add @kumi/autocomplete`
@@ -554,7 +554,7 @@ export function Example() {
 
 ### Command Palette (`@kumi/command-palette`)
 
-- URL: https://wawans.github.io/kumi/components/command-palette
+- URL: https://kumi-ui.pages.dev/components/command-palette
 - Registry: `@kumi/command-palette` (`registry:ui`)
 - Category: Selection & Search
 - Install: `pnpm dlx shadcn@latest add @kumi/command-palette`
@@ -598,7 +598,7 @@ export function Example() {
 
 ### Date Picker (`@kumi/date-picker`)
 
-- URL: https://wawans.github.io/kumi/components/date-picker
+- URL: https://kumi-ui.pages.dev/components/date-picker
 - Registry: `@kumi/date-picker` (`registry:ui`)
 - Category: Selection & Search
 - Install: `pnpm dlx shadcn@latest add @kumi/date-picker`
@@ -620,7 +620,7 @@ export function Example() {
 
 ### Card (`@kumi/card`)
 
-- URL: https://wawans.github.io/kumi/components/card
+- URL: https://kumi-ui.pages.dev/components/card
 - Registry: `@kumi/card` (`registry:ui`)
 - Category: Layout & Surfaces
 - Install: `pnpm dlx shadcn@latest add @kumi/card`
@@ -659,7 +659,7 @@ export function Example() {
 
 ### Layer Card (`@kumi/layer-card`)
 
-- URL: https://wawans.github.io/kumi/components/layer-card
+- URL: https://kumi-ui.pages.dev/components/layer-card
 - Registry: `@kumi/layer-card` (`registry:ui`)
 - Category: Layout & Surfaces
 - Install: `pnpm dlx shadcn@latest add @kumi/layer-card`
@@ -685,7 +685,7 @@ export function Example() {
 
 ### Grid (`@kumi/grid`)
 
-- URL: https://wawans.github.io/kumi/components/grid
+- URL: https://kumi-ui.pages.dev/components/grid
 - Registry: `@kumi/grid` (`registry:ui`)
 - Category: Layout & Surfaces
 - Install: `pnpm dlx shadcn@latest add @kumi/grid`
@@ -710,7 +710,7 @@ export function Example() {
 
 ### Separator (`@kumi/separator`)
 
-- URL: https://wawans.github.io/kumi/components/separator
+- URL: https://kumi-ui.pages.dev/components/separator
 - Registry: `@kumi/separator` (`registry:ui`)
 - Category: Layout & Surfaces
 - Install: `pnpm dlx shadcn@latest add @kumi/separator`
@@ -735,7 +735,7 @@ export function Example() {
 
 ### Scroll Area (`@kumi/scroll-area`)
 
-- URL: https://wawans.github.io/kumi/components/scroll-area
+- URL: https://kumi-ui.pages.dev/components/scroll-area
 - Registry: `@kumi/scroll-area` (`registry:ui`)
 - Category: Layout & Surfaces
 - Install: `pnpm dlx shadcn@latest add @kumi/scroll-area`
@@ -758,7 +758,7 @@ export function Example() {
 
 ### Collapsible (`@kumi/collapsible`)
 
-- URL: https://wawans.github.io/kumi/components/collapsible
+- URL: https://kumi-ui.pages.dev/components/collapsible
 - Registry: `@kumi/collapsible` (`registry:ui`)
 - Category: Layout & Surfaces
 - Install: `pnpm dlx shadcn@latest add @kumi/collapsible`
@@ -790,7 +790,7 @@ export function Example() {
 
 ### Accordion (`@kumi/accordion`)
 
-- URL: https://wawans.github.io/kumi/components/accordion
+- URL: https://kumi-ui.pages.dev/components/accordion
 - Registry: `@kumi/accordion` (`registry:ui`)
 - Category: Layout & Surfaces
 - Install: `pnpm dlx shadcn@latest add @kumi/accordion`
@@ -823,7 +823,7 @@ export function Example() {
 
 ### Sidebar (`@kumi/sidebar`)
 
-- URL: https://wawans.github.io/kumi/components/sidebar
+- URL: https://kumi-ui.pages.dev/components/sidebar
 - Registry: `@kumi/sidebar` (`registry:ui`)
 - Category: Navigation
 - Install: `pnpm dlx shadcn@latest add @kumi/sidebar`
@@ -873,7 +873,7 @@ export function Example() {
 
 ### Tabs (`@kumi/tabs`)
 
-- URL: https://wawans.github.io/kumi/components/tabs
+- URL: https://kumi-ui.pages.dev/components/tabs
 - Registry: `@kumi/tabs` (`registry:ui`)
 - Category: Navigation
 - Install: `pnpm dlx shadcn@latest add @kumi/tabs`
@@ -901,7 +901,7 @@ export function Example() {
 
 ### Breadcrumbs (`@kumi/breadcrumbs`)
 
-- URL: https://wawans.github.io/kumi/components/breadcrumbs
+- URL: https://kumi-ui.pages.dev/components/breadcrumbs
 - Registry: `@kumi/breadcrumbs` (`registry:ui`)
 - Category: Navigation
 - Install: `pnpm dlx shadcn@latest add @kumi/breadcrumbs`
@@ -939,7 +939,7 @@ export function Example() {
 
 ### Pagination (`@kumi/pagination`)
 
-- URL: https://wawans.github.io/kumi/components/pagination
+- URL: https://kumi-ui.pages.dev/components/pagination
 - Registry: `@kumi/pagination` (`registry:ui`)
 - Category: Navigation
 - Install: `pnpm dlx shadcn@latest add @kumi/pagination`
@@ -984,7 +984,7 @@ export function Example() {
 
 ### Link (`@kumi/link`)
 
-- URL: https://wawans.github.io/kumi/components/link
+- URL: https://kumi-ui.pages.dev/components/link
 - Registry: `@kumi/link` (`registry:ui`)
 - Category: Navigation
 - Install: `pnpm dlx shadcn@latest add @kumi/link`
@@ -1010,7 +1010,7 @@ export function Example() {
 
 ### Table of Contents (`@kumi/table-of-contents`)
 
-- URL: https://wawans.github.io/kumi/components/table-of-contents
+- URL: https://kumi-ui.pages.dev/components/table-of-contents
 - Registry: `@kumi/table-of-contents` (`registry:ui`)
 - Category: Navigation
 - Install: `pnpm dlx shadcn@latest add @kumi/table-of-contents`
@@ -1050,7 +1050,7 @@ export function Example() {
 
 ### Dialog (`@kumi/dialog`)
 
-- URL: https://wawans.github.io/kumi/components/dialog
+- URL: https://kumi-ui.pages.dev/components/dialog
 - Registry: `@kumi/dialog` (`registry:ui`)
 - Category: Overlays & Actions
 - Install: `pnpm dlx shadcn@latest add @kumi/dialog`
@@ -1092,7 +1092,7 @@ export function Example() {
 
 ### Layer Dialog (`@kumi/layer-dialog`)
 
-- URL: https://wawans.github.io/kumi/components/layer-dialog
+- URL: https://kumi-ui.pages.dev/components/layer-dialog
 - Registry: `@kumi/layer-dialog` (`registry:ui`)
 - Category: Overlays & Actions
 - Install: `pnpm dlx shadcn@latest add @kumi/layer-dialog`
@@ -1124,7 +1124,7 @@ export function Example() {
 
 ### Sheet (`@kumi/sheet`)
 
-- URL: https://wawans.github.io/kumi/components/sheet
+- URL: https://kumi-ui.pages.dev/components/sheet
 - Registry: `@kumi/sheet` (`registry:ui`)
 - Category: Overlays & Actions
 - Install: `pnpm dlx shadcn@latest add @kumi/sheet`
@@ -1170,7 +1170,7 @@ export function Example() {
 
 ### Popover (`@kumi/popover`)
 
-- URL: https://wawans.github.io/kumi/components/popover
+- URL: https://kumi-ui.pages.dev/components/popover
 - Registry: `@kumi/popover` (`registry:ui`)
 - Category: Overlays & Actions
 - Install: `pnpm dlx shadcn@latest add @kumi/popover`
@@ -1204,7 +1204,7 @@ export function Example() {
 
 ### Dropdown Menu (`@kumi/dropdown-menu`)
 
-- URL: https://wawans.github.io/kumi/components/dropdown-menu
+- URL: https://kumi-ui.pages.dev/components/dropdown-menu
 - Registry: `@kumi/dropdown-menu` (`registry:ui`)
 - Category: Overlays & Actions
 - Install: `pnpm dlx shadcn@latest add @kumi/dropdown-menu`
@@ -1240,7 +1240,7 @@ export function Example() {
 
 ### Context Menu (`@kumi/context-menu`)
 
-- URL: https://wawans.github.io/kumi/components/context-menu
+- URL: https://kumi-ui.pages.dev/components/context-menu
 - Registry: `@kumi/context-menu` (`registry:ui`)
 - Category: Overlays & Actions
 - Install: `pnpm dlx shadcn@latest add @kumi/context-menu`
@@ -1281,7 +1281,7 @@ export function Example() {
 
 ### Toolbar (`@kumi/toolbar`)
 
-- URL: https://wawans.github.io/kumi/components/toolbar
+- URL: https://kumi-ui.pages.dev/components/toolbar
 - Registry: `@kumi/toolbar` (`registry:ui`)
 - Category: Overlays & Actions
 - Install: `pnpm dlx shadcn@latest add @kumi/toolbar`
@@ -1315,7 +1315,7 @@ export function Example() {
 
 ### Alert (`@kumi/alert`)
 
-- URL: https://wawans.github.io/kumi/components/alert
+- URL: https://kumi-ui.pages.dev/components/alert
 - Registry: `@kumi/alert` (`registry:ui`)
 - Category: Data & Feedback
 - Install: `pnpm dlx shadcn@latest add @kumi/alert`
@@ -1338,7 +1338,7 @@ export function Example() {
 
 ### Banner (`@kumi/banner`)
 
-- URL: https://wawans.github.io/kumi/components/banner
+- URL: https://kumi-ui.pages.dev/components/banner
 - Registry: `@kumi/banner` (`registry:ui`)
 - Category: Data & Feedback
 - Install: `pnpm dlx shadcn@latest add @kumi/banner`
@@ -1364,7 +1364,7 @@ export function Example() {
 
 ### Badge (`@kumi/badge`)
 
-- URL: https://wawans.github.io/kumi/components/badge
+- URL: https://kumi-ui.pages.dev/components/badge
 - Registry: `@kumi/badge` (`registry:ui`)
 - Category: Data & Feedback
 - Install: `pnpm dlx shadcn@latest add @kumi/badge`
@@ -1383,7 +1383,7 @@ export function Example() {
 
 ### Avatar (`@kumi/avatar`)
 
-- URL: https://wawans.github.io/kumi/components/avatar
+- URL: https://kumi-ui.pages.dev/components/avatar
 - Registry: `@kumi/avatar` (`registry:ui`)
 - Category: Data & Feedback
 - Install: `pnpm dlx shadcn@latest add @kumi/avatar`
@@ -1407,7 +1407,7 @@ export function Example() {
 
 ### Stat Card (`@kumi/stat-card`)
 
-- URL: https://wawans.github.io/kumi/components/stat-card
+- URL: https://kumi-ui.pages.dev/components/stat-card
 - Registry: `@kumi/stat-card` (`registry:ui`)
 - Category: Data & Feedback
 - Install: `pnpm dlx shadcn@latest add @kumi/stat-card`
@@ -1452,7 +1452,7 @@ export function Example() {
 
 ### Table (`@kumi/table`)
 
-- URL: https://wawans.github.io/kumi/components/table
+- URL: https://kumi-ui.pages.dev/components/table
 - Registry: `@kumi/table` (`registry:ui`)
 - Category: Data & Feedback
 - Install: `pnpm dlx shadcn@latest add @kumi/table`
@@ -1493,7 +1493,7 @@ export function Example() {
 
 ### Progress (`@kumi/progress`)
 
-- URL: https://wawans.github.io/kumi/components/progress
+- URL: https://kumi-ui.pages.dev/components/progress
 - Registry: `@kumi/progress` (`registry:ui`)
 - Category: Data & Feedback
 - Install: `pnpm dlx shadcn@latest add @kumi/progress`
@@ -1512,7 +1512,7 @@ export function Example() {
 
 ### Meter (`@kumi/meter`)
 
-- URL: https://wawans.github.io/kumi/components/meter
+- URL: https://kumi-ui.pages.dev/components/meter
 - Registry: `@kumi/meter` (`registry:ui`)
 - Category: Data & Feedback
 - Install: `pnpm dlx shadcn@latest add @kumi/meter`
@@ -1531,7 +1531,7 @@ export function Example() {
 
 ### Loader (`@kumi/loader`)
 
-- URL: https://wawans.github.io/kumi/components/loader
+- URL: https://kumi-ui.pages.dev/components/loader
 - Registry: `@kumi/loader` (`registry:ui`)
 - Category: Data & Feedback
 - Install: `pnpm dlx shadcn@latest add @kumi/loader`
@@ -1550,7 +1550,7 @@ export function Example() {
 
 ### Skeleton (`@kumi/skeleton`)
 
-- URL: https://wawans.github.io/kumi/components/skeleton
+- URL: https://kumi-ui.pages.dev/components/skeleton
 - Registry: `@kumi/skeleton` (`registry:ui`)
 - Category: Data & Feedback
 - Install: `pnpm dlx shadcn@latest add @kumi/skeleton`
@@ -1574,7 +1574,7 @@ export function Example() {
 
 ### Toast (`@kumi/toast`)
 
-- URL: https://wawans.github.io/kumi/components/toast
+- URL: https://kumi-ui.pages.dev/components/toast
 - Registry: `@kumi/toast` (`registry:ui`)
 - Category: Data & Feedback
 - Install: `pnpm dlx shadcn@latest add @kumi/toast`
@@ -1613,7 +1613,7 @@ export function SaveButton() {
 
 ### Tooltip (`@kumi/tooltip`)
 
-- URL: https://wawans.github.io/kumi/components/tooltip
+- URL: https://kumi-ui.pages.dev/components/tooltip
 - Registry: `@kumi/tooltip` (`registry:ui`)
 - Category: Data & Feedback
 - Install: `pnpm dlx shadcn@latest add @kumi/tooltip`
@@ -1646,7 +1646,7 @@ export function Example() {
 
 ### Empty (`@kumi/empty`)
 
-- URL: https://wawans.github.io/kumi/components/empty
+- URL: https://kumi-ui.pages.dev/components/empty
 - Registry: `@kumi/empty` (`registry:ui`)
 - Category: Data & Feedback
 - Install: `pnpm dlx shadcn@latest add @kumi/empty`
@@ -1675,7 +1675,7 @@ export function Example() {
 
 ### Text (`@kumi/text`)
 
-- URL: https://wawans.github.io/kumi/components/text
+- URL: https://kumi-ui.pages.dev/components/text
 - Registry: `@kumi/text` (`registry:ui`)
 - Category: Data & Feedback
 - Install: `pnpm dlx shadcn@latest add @kumi/text`
@@ -1699,7 +1699,7 @@ export function Example() {
 
 ### Kbd (`@kumi/kbd`)
 
-- URL: https://wawans.github.io/kumi/components/kbd
+- URL: https://kumi-ui.pages.dev/components/kbd
 - Registry: `@kumi/kbd` (`registry:ui`)
 - Category: Data & Feedback
 - Install: `pnpm dlx shadcn@latest add @kumi/kbd`
@@ -1722,7 +1722,7 @@ export function Example() {
 
 ### Clipboard Text (`@kumi/clipboard-text`)
 
-- URL: https://wawans.github.io/kumi/components/clipboard-text
+- URL: https://kumi-ui.pages.dev/components/clipboard-text
 - Registry: `@kumi/clipboard-text` (`registry:ui`)
 - Category: Utilities & Code
 - Install: `pnpm dlx shadcn@latest add @kumi/clipboard-text`
@@ -1746,7 +1746,7 @@ export function Example() {
 
 ### Inline Copy Text (`@kumi/inline-copy-text`)
 
-- URL: https://wawans.github.io/kumi/components/inline-copy-text
+- URL: https://kumi-ui.pages.dev/components/inline-copy-text
 - Registry: `@kumi/inline-copy-text` (`registry:ui`)
 - Category: Utilities & Code
 - Install: `pnpm dlx shadcn@latest add @kumi/inline-copy-text`
@@ -1770,7 +1770,7 @@ export function Example() {
 
 ### Code Highlighted (`@kumi/code-highlighted`)
 
-- URL: https://wawans.github.io/kumi/components/code-highlighted
+- URL: https://kumi-ui.pages.dev/components/code-highlighted
 - Registry: `@kumi/code-highlighted` (`registry:ui`)
 - Category: Utilities & Code
 - Install: `pnpm dlx shadcn@latest add @kumi/code-highlighted`
@@ -1799,7 +1799,7 @@ export function Example() {
 
 ### Diff Viewer (`@kumi/diff-viewer`)
 
-- URL: https://wawans.github.io/kumi/components/diff-viewer
+- URL: https://kumi-ui.pages.dev/components/diff-viewer
 - Registry: `@kumi/diff-viewer` (`registry:ui`)
 - Category: Utilities & Code
 - Install: `pnpm dlx shadcn@latest add @kumi/diff-viewer`
@@ -1830,7 +1830,7 @@ export function Example() {
 
 ### File Tree (`@kumi/file-tree`)
 
-- URL: https://wawans.github.io/kumi/components/file-tree
+- URL: https://kumi-ui.pages.dev/components/file-tree
 - Registry: `@kumi/file-tree` (`registry:ui`)
 - Category: Utilities & Code
 - Install: `pnpm dlx shadcn@latest add @kumi/file-tree`
@@ -1864,7 +1864,7 @@ export function Example() {
 
 ### Chart (`@kumi/chart`)
 
-- URL: https://wawans.github.io/kumi/components/chart
+- URL: https://kumi-ui.pages.dev/components/chart
 - Registry: `@kumi/chart` (`registry:ui`)
 - Category: Utilities & Code
 - Install: `pnpm dlx shadcn@latest add @kumi/chart`
@@ -1902,7 +1902,7 @@ export function Example({ data }: { data: { time: string; requests: number }[] }
 
 ### Flow (`@kumi/flow`)
 
-- URL: https://wawans.github.io/kumi/components/flow
+- URL: https://kumi-ui.pages.dev/components/flow
 - Registry: `@kumi/flow` (`registry:ui`)
 - Category: Utilities & Code
 - Install: `pnpm dlx shadcn@latest add @kumi/flow`
@@ -1932,7 +1932,7 @@ export function Example() {
 
 ### Page Header (`@kumi/page-header`)
 
-- URL: https://wawans.github.io/kumi/blocks/page-header
+- URL: https://kumi-ui.pages.dev/blocks/page-header
 - Registry: `@kumi/page-header` (`registry:block`)
 - Category: Blocks
 - Install: `pnpm dlx shadcn@latest add @kumi/page-header`
@@ -1973,7 +1973,7 @@ export function Example() {
 
 ### Resource List (`@kumi/resource-list`)
 
-- URL: https://wawans.github.io/kumi/blocks/resource-list
+- URL: https://kumi-ui.pages.dev/blocks/resource-list
 - Registry: `@kumi/resource-list` (`registry:block`)
 - Category: Blocks
 - Install: `pnpm dlx shadcn@latest add @kumi/resource-list`
@@ -2012,7 +2012,7 @@ export function Example() {
 
 ### Delete Resource (`@kumi/delete-resource`)
 
-- URL: https://wawans.github.io/kumi/blocks/delete-resource
+- URL: https://kumi-ui.pages.dev/blocks/delete-resource
 - Registry: `@kumi/delete-resource` (`registry:block`)
 - Category: Blocks
 - Install: `pnpm dlx shadcn@latest add @kumi/delete-resource`
@@ -2041,7 +2041,7 @@ export function Example() {
 
 ### Data Table (`@kumi/data-table`)
 
-- URL: https://wawans.github.io/kumi/blocks/data-table
+- URL: https://kumi-ui.pages.dev/blocks/data-table
 - Registry: `@kumi/data-table` (`registry:block`)
 - Category: Blocks
 - Install: `pnpm dlx shadcn@latest add @kumi/data-table`
@@ -2087,7 +2087,7 @@ export function Example({ data }: { data: Service[] }) {
 
 ### Artifacts (`@kumi/artifacts`)
 
-- URL: https://wawans.github.io/kumi/blocks/artifacts
+- URL: https://kumi-ui.pages.dev/blocks/artifacts
 - Registry: `@kumi/artifacts` (`registry:block`)
 - Category: Blocks
 - Install: `pnpm dlx shadcn@latest add @kumi/artifacts`
@@ -2112,7 +2112,7 @@ export function Example({ repos }: { repos: ArtifactRepo[] }) {
 
 ### Console Shell (`@kumi/console-shell`)
 
-- URL: https://wawans.github.io/kumi/blocks/console-shell
+- URL: https://kumi-ui.pages.dev/blocks/console-shell
 - Registry: `@kumi/console-shell` (`registry:block`)
 - Category: Blocks
 - Install: `pnpm dlx shadcn@latest add @kumi/console-shell`
@@ -2146,7 +2146,7 @@ export default function ConsoleLayout({
 
 ### Docs Shell (`@kumi/docs-shell`)
 
-- URL: https://wawans.github.io/kumi/blocks/docs-shell
+- URL: https://kumi-ui.pages.dev/blocks/docs-shell
 - Registry: `@kumi/docs-shell` (`registry:block`)
 - Category: Blocks
 - Install: `pnpm dlx shadcn@latest add @kumi/docs-shell`
@@ -2180,7 +2180,7 @@ export default function DocsLayout({
 
 ### Settings Page (`@kumi/settings-page`)
 
-- URL: https://wawans.github.io/kumi/blocks/settings-page
+- URL: https://kumi-ui.pages.dev/blocks/settings-page
 - Registry: `@kumi/settings-page` (`registry:block`)
 - Category: Blocks
 - Install: `pnpm dlx shadcn@latest add @kumi/settings-page`
@@ -2217,7 +2217,7 @@ export function AccountSettingsPage() {
 
 ### Resource Inspector (`@kumi/resource-inspector`)
 
-- URL: https://wawans.github.io/kumi/blocks/resource-inspector
+- URL: https://kumi-ui.pages.dev/blocks/resource-inspector
 - Registry: `@kumi/resource-inspector` (`registry:block`)
 - Category: Blocks
 - Install: `pnpm dlx shadcn@latest add @kumi/resource-inspector`
@@ -2244,7 +2244,7 @@ export function Example({ resources }: { resources: InspectorResource[] }) {
 
 ### Form Patterns (`@kumi/form-patterns`)
 
-- URL: https://wawans.github.io/kumi/blocks/form-patterns
+- URL: https://kumi-ui.pages.dev/blocks/form-patterns
 - Registry: `@kumi/form-patterns` (`registry:block`)
 - Category: Blocks
 - Install: `pnpm dlx shadcn@latest add @kumi/form-patterns`

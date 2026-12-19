@@ -2,7 +2,7 @@
   "name": "kumi",
   "description": "Copy-paste UI component registry (shadcn/ui-compatible) for compact dashboards and developer tools, built on Base UI, Tailwind CSS v4, and Phosphor icons.",
   "private": true,
-  "version": "0.4.0",
+  "version": "0.5.0",
   "license": "MIT",
   "homepage": "https://kumi-ui.pages.dev/",
   "repository": {

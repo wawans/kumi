@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-19
+
+### Breaking Changes
+- **blocks:** `ConsoleShell` and `DocsShell` now render route content via `children` with `activeNavId`, `onNavSelect`, `href`, and `renderNavLink` props (plus `toc`, `prevPage`, and `nextPage` on `DocsShell`), replacing the previous multi-view/mock dataset props (`kpis`, `traffic`, `deployments`, `renderView`, `activeView`, `renderPage`, `activePageId`, `DocsShellPage.sections`, and `DEFAULT_CONSOLE_*` / `DEFAULT_DOCS_*` exports). ([`8372707`](https://github.com/wawans/kumi/commit/8372707daa95a83582b8b4d4e51747c80a70ed89))
+- **blocks:** `SettingsPage` is now a composable layout shell (`SettingsPage`, `SettingsTabs`, `SettingsTabPanel`, `SettingsSection`, `SettingsRow`) instead of a fixed 3-tab SaaS form, and removes `DEFAULT_API_TOKENS`. ([`8372707`](https://github.com/wawans/kumi/commit/8372707daa95a83582b8b4d4e51747c80a70ed89))
+- **blocks:** `ResourceInspector`, `ConsoleShell`, and `DocsShell` remove `DEFAULT_*` fixture exports and default `resources`, `navGroups`, and `footerItems` to `[]`. ([`8372707`](https://github.com/wawans/kumi/commit/8372707daa95a83582b8b4d4e51747c80a70ed89))
+
+### Changed
+- **Updated Registry Items:** `@kumi/console-shell`, `@kumi/docs-shell`, `@kumi/settings-page`, `@kumi/resource-inspector`
+- **blocks:** simplify app shells and blocks to composable, fixture-free APIs ([`8372707`](https://github.com/wawans/kumi/commit/8372707daa95a83582b8b4d4e51747c80a70ed89))
+- **hosting:** migrate canonical docs and registry URLs to Cloudflare Pages (`https://kumi-ui.pages.dev/` and `https://kumi-ui.pages.dev/r/{name}.json`) with explicit CORS and cache headers in `public/_headers` ([`2954174`](https://github.com/wawans/kumi/commit/29541749f68aac8bd167550b805fbee9c9c63cdb))
+
 ## [0.4.0] - 2026-12-18
 
 ### Added
@@ -72,7 +84,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Agent Skill:** Installable `skills/kumi/` skill (`agentskills.io` format) with component catalog and `DESIGN.md` conventions.
 - **GitHub Pages Deployment:** Automated docs and registry (`public/r/*.json`) deployment workflow (`.github/workflows/deploy-pages.yml`).
 
-[unreleased]: https://github.com/wawans/kumi/compare/v0.4.0...HEAD
+[unreleased]: https://github.com/wawans/kumi/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/wawans/kumi/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/wawans/kumi/compare/v0.2.0...v0.4.0
 [0.2.0]: https://github.com/wawans/kumi/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/wawans/kumi/releases/tag/v0.1.0
